@@ -1,0 +1,11 @@
+# gate: 12-links
+# tree: afbb92bcaa53398361a114bab13968e8eafa9a68
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: bash -c python3 -I -B packaging/check_links.py --self-test && git ls-files -z -- '*.md' '*.rs' | python3 -I -B packaging/check_links.py --root . --code-paths --files-from -
+# exit: 1
+# seconds: 0
+
+check-links self-test passed
+check-links: 250 files, 700 relative links checked, 1 broken, 0 I/O errors
+docs/engineering/SUPPLY_CHAIN.md:60: broken link #license-pass-code-tree-afbb92bc-2026-12-05 (no such heading or anchor)

@@ -1,0 +1,24 @@
+3303  1796373000.000110 execve("/usr/bin/parcelbin", ["parcelbin", "--serve"], 0x7ffd77c1a3c8 /* 15 vars */) = 0 <0.000480>
+3303  1796373000.000593 brk(NULL) = 0x5602ac3e7000 <0.000007>
+3303  1796373000.000723 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fa4410c1000 <0.000009>
+3303  1796373000.000793 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000011>
+3303  1796373000.000943 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+3303  1796373000.001043 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+3303  1796373000.001163 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7fa4410b9000 <0.000010>
+3303  1796373000.001243 close(3</etc/ld.so.cache>) = 0 <0.000005>
+3303  1796373000.001383 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+3303  1796373000.001443 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+3303  1796373000.001553 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+3303  1796373000.001643 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7fa440c00000 <0.000011>
+3303  1796373000.001773 mmap(0x7fa440c28000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7fa440c28000 <0.000016>
+3303  1796373000.001843 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+3303  1796373000.001993 set_tid_address(0x7fa4410ada10) = 3303 <0.000004>
+3303  1796373000.002093 geteuid() = 1001 <0.000003>
+3303  1796373000.002213 openat(AT_FDCWD, "/etc/parcelbin/parcelbin.conf", O_RDONLY|O_CLOEXEC) = 3</etc/parcelbin/parcelbin.conf> <0.000018>
+3303  1796373000.002293 read(3</etc/parcelbin/parcelbin.conf>, "log=/var/lib/parcelbin/parcelbin.log\nlisten=127.0.0.1:7788\n", 4096) = 59 <0.000008>
+3303  1796373000.002433 read(3</etc/parcelbin/parcelbin.conf>, "", 4096) = 0 <0.000004>
+3303  1796373000.002493 close(3</etc/parcelbin/parcelbin.conf>) = 0 <0.000005>
+3303  1796373000.002603 openat(AT_FDCWD, "/var/lib/parcelbin/parcelbin.log", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0640) = -1 EACCES (Permission denied) <0.000019>
+3303  1796373000.002693 write(2</dev/pts/0>, "parcelbin: cannot open log file /var/lib/parcelbin/parcelbin.log: Permission denied\n", 84) = 84 <0.000012>
+3303  1796373000.002823 exit_group(1) = ?
+3303  1796373000.002863 +++ exited with 1 +++

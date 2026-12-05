@@ -1,0 +1,144 @@
+{
+  "capture_id": "cap-0123456789abcdef",
+  "coverage": {
+    "capture": "complete",
+    "parse": "complete",
+    "reasons": []
+  },
+  "findings": [
+    {
+      "alternatives": [
+        "Another unresolved failure preceded the same termination (RF-D005): connect of inet:127.0.0.1:6379 failed with ECONNREFUSED (e8).",
+        "The termination has a cause that leaves no system-call evidence (argument validation, internal logic, data from another source).",
+        "Programs probe optional files (local overrides, per-user configuration, caches) and continue with defaults when they are absent.",
+        "Search paths are tried in order; a failure is harmless when another location succeeds."
+      ],
+      "assumptions": [
+        "Events of one process appear in program order.",
+        "No other process changed the outcome between the failure and the termination (no signal sent to this process by another process, and no abnormal termination of one of its children, was recorded in between)."
+      ],
+      "confidence": "verified",
+      "coverage_limited": false,
+      "errno": "ENOENT",
+      "id": "RF-D002@e12",
+      "kind": "diagnosis",
+      "missing_context": [
+        "Whether the file is required is not recorded in the trace.",
+        "The program's error message is not recorded (write payloads are redacted)."
+      ],
+      "next_steps": [
+        "Check whether /etc/sample/sampled.conf should exist on this host and which package or deployment step provides it.",
+        "Compare against a known-good run (`runfoil diff` or `runfoil baseline compare`)."
+      ],
+      "outcome": "failed",
+      "rank": 1,
+      "root_cause": {
+        "confidence": "hypothesis",
+        "statement": "The missing file /etc/sample/sampled.conf is a possible cause of the abnormal termination of p1, which exited with status 78 (e15). No later successful alternative was observed. This is a hypothesis that needs an independent check: 1 other unresolved failure(s) preceded the same termination."
+      },
+      "rule_id": "RF-D002",
+      "rule_version": 2,
+      "severity": "high",
+      "statement": "p1 (pid 4100, /opt/sample/bin/sampled): openat of /etc/sample/sampled.conf failed with ENOENT (e12). No later successful open, exec or probe of the same or a related file name (such as a .default or .local variant) was observed in this process.",
+      "supporting_events": [
+        "e12",
+        "e13",
+        "e15"
+      ],
+      "supporting_events_total": 3,
+      "symptoms": [
+        {
+          "events": [
+            "e13"
+          ],
+          "statement": "p1 wrote to standard error (fd 2) 1 time after the failure and before terminating; the message text is not recorded (payloads are redacted)."
+        },
+        {
+          "events": [
+            "e15"
+          ],
+          "statement": "p1 exited with status 78. By convention, status 78 is EX_CONFIG in sysexits.h (configuration error); this is a hint, not evidence."
+        }
+      ],
+      "target": "/etc/sample/sampled.conf",
+      "title": "Missing configuration file: /etc/sample/sampled.conf",
+      "why_it_matters": "A required file or configuration that cannot be opened usually stops the program or makes it fall back to unintended defaults."
+    },
+    {
+      "alternatives": [
+        "Clients try several addresses (IPv6 then IPv4, several servers) and use the first that answers.",
+        "C libraries probe local daemons (for example a name-service cache socket) that are often not running."
+      ],
+      "assumptions": [
+        "Events of one process appear in program order."
+      ],
+      "confidence": "verified",
+      "coverage_limited": false,
+      "errno": "ECONNREFUSED",
+      "id": "RF-D005@e8",
+      "kind": "observation",
+      "missing_context": [
+        "Whether the remote service was running, filtered or unreachable is not recorded in the trace.",
+        "p1 later exited with status 78 (e15); another failure (e12) was selected as the primary root-cause candidate for that termination."
+      ],
+      "next_steps": [
+        "Check that something is listening at inet:127.0.0.1:6379 (`ss -ltnp`, `ss -lxp`) and reachable from the traced host."
+      ],
+      "outcome": "failed",
+      "rank": 2,
+      "root_cause": null,
+      "rule_id": "RF-D005",
+      "rule_version": 2,
+      "severity": "medium",
+      "statement": "p1 (pid 4100, /opt/sample/bin/sampled): connect of inet:127.0.0.1:6379 failed with ECONNREFUSED (e8). No later successful connect to the same endpoint, or to another address on the same port, was observed in this process.",
+      "supporting_events": [
+        "e8"
+      ],
+      "supporting_events_total": 1,
+      "symptoms": [],
+      "target": "inet:127.0.0.1:6379",
+      "title": "Connection failed: inet:127.0.0.1:6379",
+      "why_it_matters": "A connection the program needs was refused, timed out or could not be established; dependent features fail or the program exits."
+    },
+    {
+      "alternatives": [
+        "Programs create logs, caches, lock files and outputs as part of normal work."
+      ],
+      "assumptions": [
+        "Descriptor-to-path resolution follows the documented runtime rules (direct `-y` annotations, otherwise the establishing open)."
+      ],
+      "confidence": "verified",
+      "coverage_limited": false,
+      "errno": null,
+      "id": "RF-B004@e4",
+      "kind": "observation",
+      "missing_context": [],
+      "next_steps": [
+        "Check that the created path is an expected output of the program."
+      ],
+      "outcome": "completed",
+      "rank": 3,
+      "root_cause": null,
+      "rule_id": "RF-B004",
+      "rule_version": 2,
+      "severity": "info",
+      "statement": "p1 (pid 4100, /opt/sample/bin/sampled) established /var/lib/sample/state.db as a new name (exclusive create (O_CREAT|O_EXCL)): openat of /var/lib/sample/state.db succeeded (e4).",
+      "supporting_events": [
+        "e4"
+      ],
+      "supporting_events_total": 1,
+      "symptoms": [],
+      "target": "/var/lib/sample/state.db",
+      "title": "New file created: /var/lib/sample/state.db",
+      "why_it_matters": "New files are the durable artifacts of a run and show where a program writes."
+    }
+  ],
+  "format": "runfoil-diagnosis",
+  "format_version": 1,
+  "ranking_policy": "Findings are ordered by (1) category group: missing executable, configuration or dependency; then permission and resource failures; then failed child initialization; then connection failures; then abnormal termination; then evidence coverage; then behavioral observations; (2) severity, high first; (3) confidence of the statement, verified first (verified, derived, correlated, hypothesis, unknown); (4) sequence number of the anchor event, earliest first; (5) rule ID; (6) target text; (7) process instance. At most max_rendered_findings findings are rendered; the remainder is counted in suppressed. The incomplete-evidence finding (RF-D009) is always rendered when it applies: if it ranks outside the cap, it takes the last rendered slot.",
+  "ruleset_version": "2",
+  "suppressed": {
+    "count": 0,
+    "reason": null
+  }
+}

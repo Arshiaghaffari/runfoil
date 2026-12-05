@@ -1,0 +1,19 @@
+# gate: 03-clippy-linux-musl
+# tree: afbb92bcaa53398361a114bab13968e8eafa9a68
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: cargo clippy --workspace --all-targets --all-features --locked --offline --target x86_64-unknown-linux-musl -- -D warnings
+# exit: 0
+# seconds: 4
+
+    Checking runfoil-core v0.1.0 (<repo>/crates/runfoil-core)
+    Checking runfoil-acceptance v0.1.0 (<repo>/crates/runfoil-acceptance)
+    Checking runfoil-strace v0.1.0 (<repo>/crates/runfoil-strace)
+    Checking runfoil-runtime v0.1.0 (<repo>/crates/runfoil-runtime)
+    Checking runfoil-evidence v0.1.0 (<repo>/crates/runfoil-evidence)
+    Checking runfoil-capture v0.1.0 (<repo>/crates/runfoil-capture)
+    Checking runfoil-analysis v0.1.0 (<repo>/crates/runfoil-analysis)
+    Checking runfoil-compare v0.1.0 (<repo>/crates/runfoil-compare)
+    Checking runfoil-report v0.1.0 (<repo>/crates/runfoil-report)
+    Checking runfoil v0.1.0 (<repo>/crates/runfoil-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.30s

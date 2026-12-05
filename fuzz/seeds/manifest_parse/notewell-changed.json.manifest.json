@@ -1,0 +1,24 @@
+{
+  "format": "runfoil-manifest",
+  "format_version": 1,
+  "evidence": {
+    "file": "notewell-changed.json",
+    "sha256": "caf28e9ab5f858051d32302ebcaf41dfca948627b2553515fc91224836475c95",
+    "bytes": 29668,
+    "format": "runfoil-evidence",
+    "format_version": 1
+  },
+  "capture_id": "cap-2a4c8e813ee28385",
+  "event_count": 24,
+  "process_count": 2,
+  "completeness": {
+    "capture": "complete",
+    "parse": "complete",
+    "reasons": []
+  },
+  "producer": {
+    "name": "runfoil",
+    "version": "0.1.0"
+  },
+  "digest_preimage": "exact-file-bytes"
+}

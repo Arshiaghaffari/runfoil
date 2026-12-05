@@ -1,0 +1,25 @@
+NOTICE: LOCAL VERIFICATION ARCHIVE - NO REDISTRIBUTION PERMISSION
+==================================================================
+
+This archive was built with `scripts/package.sh --local-unlicensed`. Its name ends in
+`-local-unlicensed` for that reason.
+
+The source tree this archive was built from contained no license that the packer
+accepts. Therefore:
+
+* no permission to copy, redistribute, sublicense or publish this archive or anything in
+  it has been granted;
+* the archive exists only so that the packaging can be verified locally (checksum,
+  extraction into a fresh directory, member and permission listing, content scan,
+  offline acceptance runner and the README quickstart);
+* it must not be attached to a release, uploaded to a package registry or published in
+  any other way.
+
+A missing permission to redistribute is a release blocker. A redistributable archive is
+built without `--local-unlicensed` once a non-empty LICENSE file exists and Cargo.toml
+declares the license; `scripts/package.sh` refuses to build one before that.
+
+Third-party crates compiled into bin/runfoil and bin/runfoil-acceptance, and the Rust
+standard library linked into both, remain under their own licenses.
+THIRD_PARTY_LICENSES.txt in this archive collects the license files those crates ship and
+the toolchain's notice for the standard library, and lists the components without one.

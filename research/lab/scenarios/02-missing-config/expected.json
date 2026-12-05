@@ -1,0 +1,119 @@
+{
+  "id": "02",
+  "title": "missing-config",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "input.strace"
+  ],
+  "mode": "single",
+  "assertion": "A failed configuration access is reported with its exact errno, and requiredness is tied to the available context.",
+  "expected": {
+    "root_exit_code": 78,
+    "coverage": "complete",
+    "parse": "complete",
+    "process_count": 1,
+    "events": [
+      {
+        "line": 1,
+        "syscall": "execve",
+        "target": "/usr/bin/brewlog",
+        "outcome": "completed"
+      },
+      {
+        "line": 4,
+        "syscall": "access",
+        "target": "/etc/ld.so.preload",
+        "outcome": "failed",
+        "errno": "ENOENT"
+      },
+      {
+        "line": 16,
+        "syscall": "openat",
+        "target": "/etc/brewlog/brewlog.conf",
+        "outcome": "failed",
+        "errno": "ENOENT"
+      },
+      {
+        "line": 17,
+        "syscall": "openat",
+        "target": "/usr/lib/brewlog/brewlog.conf.default",
+        "outcome": "failed",
+        "errno": "ENOENT",
+        "note": "vendor default also absent: no alternative configuration was opened"
+      },
+      {
+        "line": 18,
+        "syscall": "write",
+        "target": "fd 2 (/dev/pts/1)",
+        "outcome": "completed",
+        "bytes": 93
+      },
+      {
+        "line": 20,
+        "kind": "exit",
+        "exit_code": 78
+      }
+    ],
+    "diagnoses": [
+      {
+        "category": "missing_configuration",
+        "target": "/etc/brewlog/brewlog.conf",
+        "errno": "ENOENT",
+        "outcome": "failed",
+        "observation_confidence": "verified",
+        "root_cause_allowed": true,
+        "root_cause_confidence_one_of": [
+          "hypothesis",
+          "correlated"
+        ],
+        "root_cause_allowed_because": "no later successful open of any alternative configuration (the vendor default also fails), followed by a stderr write and exit status 78",
+        "lines": [
+          16,
+          17,
+          18,
+          20
+        ]
+      }
+    ],
+    "diagnoses_may_also_include": [
+      {
+        "category": "abnormal_termination",
+        "note": "non-zero exit 78 reported as a symptom is acceptable; it must rank below the configuration diagnosis"
+      }
+    ],
+    "must_not": [
+      {
+        "target": "/etc/ld.so.preload",
+        "kind": "diagnosis"
+      },
+      {
+        "category": "missing_dependency"
+      },
+      {
+        "category": "permission_denied"
+      },
+      {
+        "root_cause_confidence": "verified",
+        "note": "the trace cannot prove requiredness; root cause is at most a hypothesis/correlated"
+      },
+      {
+        "claim": "compromise"
+      },
+      {
+        "claim": "malicious"
+      },
+      {
+        "claim": "intrusion"
+      },
+      {
+        "claim": "attack"
+      },
+      {
+        "claim": "backdoor"
+      },
+      {
+        "claim": "exploit"
+      }
+    ]
+  }
+}

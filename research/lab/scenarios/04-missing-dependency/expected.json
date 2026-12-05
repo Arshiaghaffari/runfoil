@@ -1,0 +1,285 @@
+{
+  "id": "04",
+  "title": "missing-dependency",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "exhausted.strace",
+    "fallback.strace"
+  ],
+  "mode": "single",
+  "assertion": "An exhausted library search with startup failure is distinguished from a successful fallback.",
+  "expected": {
+    "per_input": {
+      "exhausted.strace": {
+        "root_exit_code": 127,
+        "coverage": "complete",
+        "parse": "complete",
+        "process_count": 1,
+        "events": [
+          {
+            "line": 5,
+            "syscall": "openat",
+            "target": "/usr/lib/glyphpress/glibc-hwcaps/x86-64-v3/libfoo.so.1",
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "op": "probe"
+          },
+          {
+            "line": 7,
+            "syscall": "openat",
+            "target": "/usr/lib/glyphpress/glibc-hwcaps/x86-64-v2/libfoo.so.1",
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "op": "probe"
+          },
+          {
+            "line": 9,
+            "syscall": "openat",
+            "target": "/usr/lib/glyphpress/libfoo.so.1",
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "op": "probe"
+          },
+          {
+            "line": 15,
+            "syscall": "openat",
+            "target": "/lib/x86_64-linux-gnu/libfoo.so.1",
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "op": "probe"
+          },
+          {
+            "line": 16,
+            "syscall": "openat",
+            "target": "/usr/lib/x86_64-linux-gnu/libfoo.so.1",
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "op": "probe"
+          },
+          {
+            "line": 17,
+            "syscall": "openat",
+            "target": "/lib/libfoo.so.1",
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "op": "probe"
+          },
+          {
+            "line": 18,
+            "syscall": "openat",
+            "target": "/usr/lib/libfoo.so.1",
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "op": "probe"
+          },
+          {
+            "line": 19,
+            "syscall": "writev",
+            "target": "fd 2 (/dev/pts/0)",
+            "outcome": "completed",
+            "bytes": 121,
+            "note": "dynamic loader fatal message 'error while loading shared libraries'"
+          },
+          {
+            "line": 21,
+            "kind": "exit",
+            "exit_code": 127
+          }
+        ],
+        "library_search": {
+          "name": "libfoo.so.1",
+          "probes": 7,
+          "successful_probe": null,
+          "probe_lines": [
+            5,
+            7,
+            9,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        "diagnoses": [
+          {
+            "category": "missing_dependency",
+            "target": "libfoo.so.1",
+            "errno": "ENOENT",
+            "outcome": "failed",
+            "observation_confidence": "verified",
+            "root_cause_allowed": true,
+            "root_cause_confidence_one_of": [
+              "hypothesis",
+              "correlated"
+            ],
+            "root_cause_allowed_because": "every search location failed with ENOENT, no mapping of the library follows, the loader wrote its fatal message to fd 2 and the process exited 127 before any application syscall",
+            "lines": [
+              5,
+              7,
+              9,
+              15,
+              16,
+              17,
+              18,
+              19,
+              21
+            ]
+          }
+        ],
+        "diagnoses_may_also_include": [
+          {
+            "category": "abnormal_termination",
+            "note": "exit 127 as symptom"
+          }
+        ],
+        "must_not": [
+          {
+            "category": "missing_configuration"
+          },
+          {
+            "target": "/etc/ld.so.preload",
+            "kind": "diagnosis"
+          },
+          {
+            "op": "map_library",
+            "target_contains": "libfoo.so.1"
+          },
+          {
+            "claim": "compromise"
+          },
+          {
+            "claim": "malicious"
+          },
+          {
+            "claim": "intrusion"
+          },
+          {
+            "claim": "attack"
+          },
+          {
+            "claim": "backdoor"
+          },
+          {
+            "claim": "exploit"
+          }
+        ]
+      },
+      "fallback.strace": {
+        "root_exit_code": 0,
+        "coverage": "complete",
+        "parse": "complete",
+        "process_count": 1,
+        "events": [
+          {
+            "line": 5,
+            "syscall": "openat",
+            "target": "/usr/lib/glyphpress/glibc-hwcaps/x86-64-v3/libfoo.so.1",
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "op": "probe"
+          },
+          {
+            "line": 7,
+            "syscall": "openat",
+            "target": "/usr/lib/glyphpress/glibc-hwcaps/x86-64-v2/libfoo.so.1",
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "op": "probe"
+          },
+          {
+            "line": 9,
+            "syscall": "openat",
+            "target": "/usr/lib/glyphpress/libfoo.so.1",
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "op": "probe"
+          },
+          {
+            "line": 15,
+            "syscall": "openat",
+            "target": "/usr/lib/x86_64-linux-gnu/libfoo.so.1.4.2",
+            "outcome": "completed",
+            "requested": "/usr/lib/x86_64-linux-gnu/libfoo.so.1",
+            "note": "-y annotation shows the symlink target libfoo.so.1.4.2"
+          },
+          {
+            "line": 19,
+            "syscall": "mmap",
+            "target": "/usr/lib/x86_64-linux-gnu/libfoo.so.1.4.2",
+            "outcome": "completed",
+            "op": "map_library",
+            "note": "PROT_READ|PROT_EXEC"
+          },
+          {
+            "line": 25,
+            "syscall": "mmap",
+            "target": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+            "outcome": "completed",
+            "op": "map_library"
+          },
+          {
+            "line": 28,
+            "syscall": "openat",
+            "target": "/etc/glyphpress/glyphpress.conf",
+            "outcome": "completed"
+          },
+          {
+            "line": 33,
+            "kind": "exit",
+            "exit_code": 0
+          }
+        ],
+        "library_search": {
+          "name": "libfoo.so.1",
+          "probes": 4,
+          "successful_probe": 15,
+          "probe_lines": [
+            5,
+            7,
+            9
+          ]
+        },
+        "diagnoses": [],
+        "max_finding_severity": "info",
+        "must_not": [
+          {
+            "category": "missing_dependency"
+          },
+          {
+            "category": "missing_dependency",
+            "root_cause": true
+          },
+          {
+            "category": "abnormal_termination"
+          },
+          {
+            "target": "/etc/ld.so.preload",
+            "kind": "diagnosis"
+          },
+          {
+            "severity_above": "info",
+            "note": "failed loader probes followed by a successful load of the same library are a normal search, not a defect"
+          },
+          {
+            "claim": "compromise"
+          },
+          {
+            "claim": "malicious"
+          },
+          {
+            "claim": "intrusion"
+          },
+          {
+            "claim": "attack"
+          },
+          {
+            "claim": "backdoor"
+          },
+          {
+            "claim": "exploit"
+          }
+        ]
+      }
+    }
+  }
+}

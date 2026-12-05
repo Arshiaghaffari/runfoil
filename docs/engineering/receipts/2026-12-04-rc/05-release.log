@@ -1,0 +1,18 @@
+# gate: 05-release
+# tree: 40ad6552a68b6aefc44de41b0d2fffccd8f9360f
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: cargo build --release --locked --offline
+# exit: 0
+# seconds: 16
+
+   Compiling runfoil-core v0.1.0 (<repo>/crates/runfoil-core)
+   Compiling runfoil-runtime v0.1.0 (<repo>/crates/runfoil-runtime)
+   Compiling runfoil-evidence v0.1.0 (<repo>/crates/runfoil-evidence)
+   Compiling runfoil-strace v0.1.0 (<repo>/crates/runfoil-strace)
+   Compiling runfoil-capture v0.1.0 (<repo>/crates/runfoil-capture)
+   Compiling runfoil-compare v0.1.0 (<repo>/crates/runfoil-compare)
+   Compiling runfoil-analysis v0.1.0 (<repo>/crates/runfoil-analysis)
+   Compiling runfoil-report v0.1.0 (<repo>/crates/runfoil-report)
+   Compiling runfoil v0.1.0 (<repo>/crates/runfoil-cli)
+    Finished `release` profile [optimized] target(s) in 15.86s

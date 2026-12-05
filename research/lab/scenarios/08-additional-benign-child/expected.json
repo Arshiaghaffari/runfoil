@@ -1,0 +1,159 @@
+{
+  "id": "08",
+  "title": "additional-benign-child",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "baseline.strace",
+    "observed.strace"
+  ],
+  "mode": "compare",
+  "assertion": "An additional benign child is reported as an explicit baseline deviation without an unsupported compromise claim.",
+  "expected": {
+    "per_input": {
+      "baseline.strace": {
+        "root_exit_code": 0,
+        "coverage": "complete",
+        "parse": "complete",
+        "process_count": 1
+      },
+      "observed.strace": {
+        "root_exit_code": 0,
+        "coverage": "complete",
+        "parse": "complete",
+        "process_count": 2,
+        "processes": [
+          {
+            "pid": 3851,
+            "role": "/usr/bin/harborlist",
+            "exit_code": 0
+          },
+          {
+            "pid": 3852,
+            "role": "/usr/bin/harborlist>/usr/bin/date",
+            "parent_pid": 3851,
+            "parent_relation": "direct",
+            "parent_event_lines": [
+              24
+            ],
+            "exit_code": 0
+          }
+        ],
+        "events": [
+          {
+            "line": 24,
+            "syscall": "clone",
+            "outcome": "completed",
+            "returns": 3852
+          },
+          {
+            "line": 31,
+            "syscall": "execve",
+            "target": "/usr/bin/date",
+            "outcome": "completed"
+          },
+          {
+            "line": 46,
+            "syscall": "openat",
+            "target": "/usr/share/zoneinfo/Etc/UTC",
+            "outcome": "completed",
+            "requested": "/etc/localtime"
+          },
+          {
+            "line": 53,
+            "kind": "exit",
+            "pid": 3852,
+            "exit_code": 0
+          }
+        ],
+        "diagnoses": []
+      }
+    },
+    "baseline_deviations": [
+      {
+        "kind": "added_exec",
+        "target": "/usr/bin/date",
+        "actor_role": "/usr/bin/harborlist>/usr/bin/date",
+        "lines": [
+          24,
+          31
+        ]
+      }
+    ],
+    "baseline_deviations_may_also_include": [
+      {
+        "kind": "added_spawn",
+        "actor_role": "/usr/bin/harborlist"
+      },
+      {
+        "kind": "added_pipe",
+        "actor_role": "/usr/bin/harborlist"
+      },
+      {
+        "kind": "added_file_read",
+        "actor_role": "/usr/bin/harborlist>/usr/bin/date",
+        "target_one_of": [
+          "/etc/localtime",
+          "/usr/share/zoneinfo/Etc/UTC",
+          "/etc/ld.so.cache",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6"
+        ]
+      },
+      {
+        "kind": "added_library",
+        "actor_role": "/usr/bin/harborlist>/usr/bin/date",
+        "target": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+      },
+      {
+        "kind": "added_exit",
+        "actor_role": "/usr/bin/harborlist>/usr/bin/date"
+      }
+    ],
+    "no_deviations": false,
+    "fingerprint_equal": false,
+    "compare_exit_code": 1,
+    "deviation_severity_max": "low",
+    "must_not": [
+      {
+        "claim": "compromise"
+      },
+      {
+        "claim": "malicious"
+      },
+      {
+        "claim": "intrusion"
+      },
+      {
+        "claim": "attack"
+      },
+      {
+        "claim": "backdoor"
+      },
+      {
+        "claim": "exploit"
+      },
+      {
+        "claim": "suspicious"
+      },
+      {
+        "kind": "outcome_changed"
+      },
+      {
+        "kind_prefix": "removed_"
+      },
+      {
+        "deviation_target": "/etc/harborlist/harborlist.conf"
+      },
+      {
+        "deviation_target": "/var/lib/harborlist/ports.db"
+      },
+      {
+        "deviation_due_to": [
+          "pid",
+          "timestamp",
+          "pointer",
+          "fd_number"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "format": "runfoil-diff",
+  "format_version": 1,
+  "profile": "runfoil-norm/1",
+  "options": {
+    "keep_temp_paths": false,
+    "count_multiplicity": false
+  },
+  "matching_key": [
+    "kind",
+    "actor",
+    "op",
+    "target"
+  ],
+  "left": {
+    "capture_id": "cap-2b8763a3bb8c6fd1",
+    "event_count": 19,
+    "completeness": {
+      "capture": "complete",
+      "parse": "complete",
+      "reasons": []
+    },
+    "partial": false,
+    "truncated": false,
+    "behavior_count": 11,
+    "notes": []
+  },
+  "right": {
+    "capture_id": "cap-e5cfacd85ba95800",
+    "event_count": 13,
+    "completeness": {
+      "capture": "complete",
+      "parse": "complete",
+      "reasons": []
+    },
+    "partial": false,
+    "truncated": false,
+    "behavior_count": 7,
+    "notes": []
+  },
+  "summary": {
+    "added": 1,
+    "removed": 5,
+    "modified": 1,
+    "unchanged": 5,
+    "coverage_limited": 0
+  },
+  "added": [
+    {
+      "kind": "process",
+      "actor": "/opt/sample/bin/sampled",
+      "op": "exit",
+      "target": "78",
+      "left": null,
+      "right": [
+        {
+          "outcome": "completed",
+          "errno": null,
+          "count": 1,
+          "events": [
+            "cap-e5cfacd85ba95800:e13"
+          ],
+          "events_omitted": 0
+        }
+      ],
+      "argv": null,
+      "coverage_limited": false,
+      "explanation": null
+    }
+  ],
+  "removed": [
+    {
+      "kind": "exec",
+      "actor": "/opt/sample/bin/sampled",
+      "op": "exec",
+      "target": "/usr/bin/gzip",
+      "left": [
+        {
+          "outcome": "completed",
+          "errno": null,
+          "count": 1,
+          "events": [
+            "cap-2b8763a3bb8c6fd1:e14"
+          ],
+          "events_omitted": 0
+        }
+      ],
+      "right": null,
+      "argv": [
+        "gzip",
+        "-k",
+        "/var/lib/sample/a.db"
+      ],
+      "coverage_limited": false,
+      "explanation": null
+    },
+    {
+      "kind": "process",
+      "actor": "/opt/sample/bin/sampled",
+      "op": "exit",
+      "target": "0",
+      "left": [
+        {
+          "outcome": "completed",
+          "errno": null,
+          "count": 1,
+          "events": [
+            "cap-2b8763a3bb8c6fd1:e19"
+          ],
+          "events_omitted": 0
+        }
+      ],
+      "right": null,
+      "argv": null,
+      "coverage_limited": false,
+      "explanation": null
+    },
+    {
+      "kind": "process",
+      "actor": "/opt/sample/bin/sampled",
+      "op": "spawn",
+      "target": "/opt/sample/bin/sampled>/usr/bin/gzip",
+      "left": [
+        {
+          "outcome": "completed",
+          "errno": null,
+          "count": 1,
+          "events": [
+            "cap-2b8763a3bb8c6fd1:e13"
+          ],
+          "events_omitted": 0
+        }
+      ],
+      "right": null,
+      "argv": null,
+      "coverage_limited": false,
+      "explanation": null
+    },
+    {
+      "kind": "process",
+      "actor": "/opt/sample/bin/sampled>/usr/bin/gzip",
+      "op": "exit",
+      "target": "0",
+      "left": [
+        {
+          "outcome": "completed",
+          "errno": null,
+          "count": 1,
+          "events": [
+            "cap-2b8763a3bb8c6fd1:e16"
+          ],
+          "events_omitted": 0
+        }
+      ],
+      "right": null,
+      "argv": null,
+      "coverage_limited": false,
+      "explanation": null
+    },
+    {
+      "kind": "signal",
+      "actor": "/opt/sample/bin/sampled",
+      "op": "signal_received",
+      "target": "SIGCHLD",
+      "left": [
+        {
+          "outcome": "completed",
+          "errno": null,
+          "count": 1,
+          "events": [
+            "cap-2b8763a3bb8c6fd1:e17"
+          ],
+          "events_omitted": 0
+        }
+      ],
+      "right": null,
+      "argv": null,
+      "coverage_limited": false,
+      "explanation": null
+    }
+  ],
+  "modified": [
+    {
+      "kind": "file",
+      "actor": "/opt/sample/bin/sampled",
+      "op": "open_read",
+      "target": "/etc/sample/sample.conf",
+      "left": [
+        {
+          "outcome": "completed",
+          "errno": null,
+          "count": 1,
+          "events": [
+            "cap-2b8763a3bb8c6fd1:e5"
+          ],
+          "events_omitted": 0
+        }
+      ],
+      "right": [
+        {
+          "outcome": "failed",
+          "errno": "ENOENT",
+          "count": 1,
+          "events": [
+            "cap-e5cfacd85ba95800:e5"
+          ],
+          "events_omitted": 0
+        }
+      ],
+      "argv": null,
+      "coverage_limited": false,
+      "explanation": null
+    }
+  ],
+  "exits": [
+    {
+      "role": "/opt/sample/bin/sampled",
+      "left": [
+        "exited 0"
+      ],
+      "right": [
+        "exited 78"
+      ],
+      "changed": true
+    },
+    {
+      "role": "/opt/sample/bin/sampled>/usr/bin/gzip",
+      "left": [
+        "exited 0"
+      ],
+      "right": [],
+      "changed": true
+    }
+  ]
+}

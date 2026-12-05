@@ -1,0 +1,215 @@
+{
+  "id": "10",
+  "title": "two-app-versions",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "baseline.strace",
+    "observed.strace"
+  ],
+  "mode": "compare",
+  "assertion": "Meaningful changes between two application versions survive identifier normalization.",
+  "expected": {
+    "per_input": {
+      "baseline.strace": {
+        "version": "v1",
+        "root_exit_code": 0,
+        "coverage": "complete",
+        "parse": "complete",
+        "events": [
+          {
+            "line": 15,
+            "syscall": "openat",
+            "target": "/usr/lib/x86_64-linux-gnu/libyaml-0.so.2.0.9",
+            "outcome": "completed",
+            "requested": "/lib/x86_64-linux-gnu/libyaml-0.so.2"
+          },
+          {
+            "line": 19,
+            "syscall": "mmap",
+            "target": "/usr/lib/x86_64-linux-gnu/libyaml-0.so.2.0.9",
+            "outcome": "completed",
+            "op": "map_library"
+          },
+          {
+            "line": 34,
+            "syscall": "connect",
+            "target": "127.0.0.1:7400",
+            "outcome": "completed",
+            "endpoint": {
+              "family": "inet",
+              "address": "127.0.0.1",
+              "port": 7400
+            }
+          }
+        ]
+      },
+      "observed.strace": {
+        "version": "v2",
+        "root_exit_code": 0,
+        "coverage": "complete",
+        "parse": "complete",
+        "events": [
+          {
+            "line": 25,
+            "syscall": "openat",
+            "target": "/etc/orbitnote/sync.d/remote.conf",
+            "outcome": "completed"
+          },
+          {
+            "line": 29,
+            "syscall": "connect",
+            "target": "127.0.0.1:7401",
+            "outcome": "completed",
+            "endpoint": {
+              "family": "inet",
+              "address": "127.0.0.1",
+              "port": 7401
+            }
+          }
+        ]
+      }
+    },
+    "baseline_deviations": [
+      {
+        "kind": "added_file_read",
+        "target": "/etc/orbitnote/sync.d/remote.conf",
+        "actor_role": "/usr/bin/orbitnote",
+        "observed_lines": [
+          25,
+          26
+        ]
+      },
+      {
+        "kind": "new_destination",
+        "target": "127.0.0.1:7401",
+        "endpoint": {
+          "family": "inet",
+          "address": "127.0.0.1",
+          "port": 7401
+        },
+        "actor_role": "/usr/bin/orbitnote",
+        "observed_lines": [
+          29
+        ]
+      },
+      {
+        "kind": "removed_destination",
+        "target": "127.0.0.1:7400",
+        "endpoint": {
+          "family": "inet",
+          "address": "127.0.0.1",
+          "port": 7400
+        },
+        "actor_role": "/usr/bin/orbitnote",
+        "baseline_lines": [
+          34
+        ]
+      },
+      {
+        "kind": "removed_library",
+        "target": "/usr/lib/x86_64-linux-gnu/libyaml-0.so.2.0.9",
+        "requested": "/lib/x86_64-linux-gnu/libyaml-0.so.2",
+        "actor_role": "/usr/bin/orbitnote",
+        "baseline_lines": [
+          15,
+          19
+        ]
+      }
+    ],
+    "equivalent_forms": [
+      "the port change may be reported as one 'destination changed 127.0.0.1:7400 -> 127.0.0.1:7401' deviation instead of new_destination + removed_destination",
+      "the library removal may be reported under the requested path, the -y resolved path, or both, and may appear as several behaviors (open/read/map) of the same target"
+    ],
+    "changed_targets_exact": [
+      "/etc/orbitnote/sync.d/remote.conf",
+      "127.0.0.1:7401",
+      "127.0.0.1:7400",
+      "libyaml-0.so.2 (/lib/x86_64-linux-gnu/libyaml-0.so.2 | /usr/lib/x86_64-linux-gnu/libyaml-0.so.2.0.9)"
+    ],
+    "unchanged_targets": [
+      "/etc/orbitnote/orbitnote.conf",
+      "/var/lib/orbitnote/notes.db",
+      "/etc/ld.so.cache",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+      "/usr/bin/orbitnote",
+      "fd 1 (/dev/pts/4)"
+    ],
+    "noise_present": {
+      "pids": [
+        4010,
+        4077
+      ],
+      "timestamps": "baseline is 5 days earlier",
+      "fds": "notes.db is fd 3 in v1 and fd 4 in v2; socket is fd 4 in v1 and fd 3 in v2",
+      "pointers": "brk/mmap/set_tid_address/envp pointers all differ",
+      "ephemeral_ports": [
+        39114,
+        45872
+      ],
+      "socket_inodes": [
+        612001,
+        640917
+      ],
+      "ordering": "v2 connects before opening notes.db"
+    },
+    "no_deviations": false,
+    "fingerprint_equal": false,
+    "compare_exit_code": 1,
+    "must_not": [
+      {
+        "deviation_target": "/etc/orbitnote/orbitnote.conf"
+      },
+      {
+        "deviation_target": "/var/lib/orbitnote/notes.db"
+      },
+      {
+        "deviation_target": "/etc/ld.so.cache"
+      },
+      {
+        "deviation_target": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+      },
+      {
+        "deviation_target": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6"
+      },
+      {
+        "deviation_due_to": [
+          "pid",
+          "timestamp",
+          "fd_number",
+          "pointer",
+          "ephemeral_port",
+          "socket_inode",
+          "ordering"
+        ]
+      },
+      {
+        "kind": "outcome_changed"
+      },
+      {
+        "kind": "added_exec"
+      },
+      {
+        "kind": "removed_exec"
+      },
+      {
+        "claim": "compromise"
+      },
+      {
+        "claim": "malicious"
+      },
+      {
+        "claim": "intrusion"
+      },
+      {
+        "claim": "attack"
+      },
+      {
+        "claim": "backdoor"
+      },
+      {
+        "claim": "exploit"
+      }
+    ]
+  }
+}

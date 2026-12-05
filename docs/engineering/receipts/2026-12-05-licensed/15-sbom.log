@@ -1,0 +1,90 @@
+# gate: 15-sbom
+# tree: afbb92bcaa53398361a114bab13968e8eafa9a68
+# cwd: <repo>
+# command: scripts/sbom.sh --out <scratch>/sbom-host --target aarch64-apple-darwin; same with --target x86_64-unknown-linux-musl; host repeated into <scratch>/sbom-host2
+# exit: 0, 0, 0
+
+=== sbom-host aarch64-apple-darwin
+sbom.sh: cargo-cyclonedx-cyclonedx 0.5.10
+sbom.sh: cargo cyclonedx --format json --spec-version 1.5 --target aarch64-apple-darwin (offline, temporary copy)
+runfoil: CycloneDX 1.5, 66 components (38 crates.io, 8 workspace, 20 Rust toolchain), 47 dependency entries
+  workspace components without a license: none
+   32  MIT OR Apache-2.0
+    2  Apache-2.0 OR MIT
+    2  MIT
+    1  (MIT OR Apache-2.0) AND Unicode-3.0
+    1  Unlicense OR MIT
+  ok: purls present, crates.io licenses present, closure matches cargo metadata
+runfoil-acceptance: CycloneDX 1.5, 94 components (74 crates.io, 0 workspace, 20 Rust toolchain), 75 dependency entries
+  workspace components without a license: none
+   45  MIT OR Apache-2.0
+   14  MIT
+    7  Apache-2.0 OR MIT
+    2  Unlicense OR MIT
+    1  (MIT OR Apache-2.0) AND Unicode-3.0
+    1  Apache-2.0
+    1  Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+    1  BSD-2-Clause OR Apache-2.0 OR MIT
+    1  MIT-0
+    1  Zlib
+  ok: purls present, crates.io licenses present, closure matches cargo metadata
+sbom.sh: wrote <scratch>/sbom-host/runfoil.cdx.json and <scratch>/sbom-host/runfoil-acceptance.cdx.json
+rc=0
+=== sbom-musl x86_64-unknown-linux-musl
+sbom.sh: cargo-cyclonedx-cyclonedx 0.5.10
+sbom.sh: cargo cyclonedx --format json --spec-version 1.5 --target x86_64-unknown-linux-musl (offline, temporary copy)
+runfoil: CycloneDX 1.5, 68 components (38 crates.io, 8 workspace, 22 Rust toolchain), 47 dependency entries
+  workspace components without a license: none
+   32  MIT OR Apache-2.0
+    2  Apache-2.0 OR MIT
+    2  MIT
+    1  (MIT OR Apache-2.0) AND Unicode-3.0
+    1  Unlicense OR MIT
+  ok: purls present, crates.io licenses present, closure matches cargo metadata
+runfoil-acceptance: CycloneDX 1.5, 97 components (75 crates.io, 0 workspace, 22 Rust toolchain), 76 dependency entries
+  workspace components without a license: none
+   45  MIT OR Apache-2.0
+   14  MIT
+    7  Apache-2.0 OR MIT
+    2  Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+    2  Unlicense OR MIT
+    1  (MIT OR Apache-2.0) AND Unicode-3.0
+    1  Apache-2.0
+    1  BSD-2-Clause OR Apache-2.0 OR MIT
+    1  MIT-0
+    1  Zlib
+  ok: purls present, crates.io licenses present, closure matches cargo metadata
+sbom.sh: wrote <scratch>/sbom-musl/runfoil.cdx.json and <scratch>/sbom-musl/runfoil-acceptance.cdx.json
+rc=0
+=== sbom-host2 aarch64-apple-darwin
+sbom.sh: cargo-cyclonedx-cyclonedx 0.5.10
+sbom.sh: cargo cyclonedx --format json --spec-version 1.5 --target aarch64-apple-darwin (offline, temporary copy)
+runfoil: CycloneDX 1.5, 66 components (38 crates.io, 8 workspace, 20 Rust toolchain), 47 dependency entries
+  workspace components without a license: none
+   32  MIT OR Apache-2.0
+    2  Apache-2.0 OR MIT
+    2  MIT
+    1  (MIT OR Apache-2.0) AND Unicode-3.0
+    1  Unlicense OR MIT
+  ok: purls present, crates.io licenses present, closure matches cargo metadata
+runfoil-acceptance: CycloneDX 1.5, 94 components (74 crates.io, 0 workspace, 20 Rust toolchain), 75 dependency entries
+  workspace components without a license: none
+   45  MIT OR Apache-2.0
+   14  MIT
+    7  Apache-2.0 OR MIT
+    2  Unlicense OR MIT
+    1  (MIT OR Apache-2.0) AND Unicode-3.0
+    1  Apache-2.0
+    1  Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+    1  BSD-2-Clause OR Apache-2.0 OR MIT
+    1  MIT-0
+    1  Zlib
+  ok: purls present, crates.io licenses present, closure matches cargo metadata
+sbom.sh: wrote <scratch>/sbom-host2/runfoil.cdx.json and <scratch>/sbom-host2/runfoil-acceptance.cdx.json
+rc=0
+
+repeat: runfoil.cdx.json and runfoil-acceptance.cdx.json byte-identical
+5ff692a576369383c170057753aa66a107e9b0e5bd2a47d2ce73d818e9f1be3f  sbom-host/runfoil-acceptance.cdx.json
+3f46db88d3271416d97b26cb002e29d1ea9205d1f6368bb1f032157756a96f26  sbom-host/runfoil.cdx.json
+2928d662aec5e0d56d125856d830ef8207315cf858b71dd1eae7cc796cfb66e0  sbom-musl/runfoil-acceptance.cdx.json
+a41a0a978be57d156cf19f9610b99c82f5eb560ed11e4454c8a28c0d6f64080c  sbom-musl/runfoil.cdx.json

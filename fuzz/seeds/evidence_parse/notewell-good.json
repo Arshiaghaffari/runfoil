@@ -1,0 +1,1844 @@
+{
+  "format": "runfoil-evidence",
+  "format_version": 1,
+  "capture": {
+    "capture_id": "cap-5677e84b8e513a70",
+    "source": {
+      "kind": "strace_import",
+      "name": "notewell-good.strace",
+      "sha256": "8678a60071a9c5cd99b03aa6bb864337d42c52d2a68163756b73171519bb96c0",
+      "bytes": 3672
+    },
+    "created_at": "2025-12-04T00:00:00Z",
+    "producer": {
+      "name": "runfoil",
+      "version": "0.1.0"
+    },
+    "timestamp_format": "epoch",
+    "redaction": {
+      "profile": "runfoil-redact/1",
+      "payloads": true,
+      "env_values": true,
+      "home_paths": false,
+      "redacted_values": 6
+    },
+    "completeness": {
+      "capture": "complete",
+      "parse": "complete",
+      "reasons": []
+    },
+    "live": null
+  },
+  "accounting": {
+    "input_bytes": 3672,
+    "bytes_read": 3672,
+    "input_lines": 33,
+    "blank_lines": 0,
+    "lines_parsed": 33,
+    "tracer_message_lines": 0,
+    "lines_malformed": 0,
+    "lines_dropped": 0,
+    "events_total": 32,
+    "events_complete": 32,
+    "events_partial": 0,
+    "events_unknown_syscall": 0,
+    "events_dropped": 0,
+    "resumed_pairs": 1,
+    "warnings_total": 0,
+    "warnings_retained": 0,
+    "truncated": false,
+    "stop_reason": "eof"
+  },
+  "limits": {
+    "max_input_bytes": 268435456,
+    "max_line_bytes": 65536,
+    "max_events": 2000000,
+    "max_pending_calls": 65536,
+    "max_processes": 65536,
+    "max_nesting": 16,
+    "max_elements": 64,
+    "max_string_bytes": 4096,
+    "max_warnings": 100,
+    "max_evidence_bytes": 805306368
+  },
+  "warnings": [],
+  "processes": [
+    {
+      "id": "p1",
+      "pid": 4242,
+      "generation": 0,
+      "tasks": [
+        4242
+      ],
+      "parent": {
+        "process": null,
+        "relation": "unknown",
+        "event": null
+      },
+      "first_event": "e1",
+      "last_event": "e32",
+      "exec_events": [
+        "e1"
+      ],
+      "executable": "/usr/local/bin/notewell",
+      "exit": {
+        "kind": "exited",
+        "code": 0,
+        "signal": null,
+        "core_dumped": false,
+        "event": "e32"
+      }
+    },
+    {
+      "id": "p2",
+      "pid": 4243,
+      "generation": 0,
+      "tasks": [
+        4243
+      ],
+      "parent": {
+        "process": "p1",
+        "relation": "direct",
+        "event": "e22"
+      },
+      "first_event": "e24",
+      "last_event": "e28",
+      "exec_events": [
+        "e24"
+      ],
+      "executable": "/usr/bin/gzip",
+      "exit": {
+        "kind": "exited",
+        "code": 0,
+        "signal": null,
+        "core_dumped": false,
+        "event": "e28"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "seq": 1,
+      "source": [
+        {
+          "line": 1,
+          "byte_start": 0,
+          "byte_end": 180
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.100000",
+        "kind": "epoch",
+        "micros": 1733300000100000
+      },
+      "kind": "syscall",
+      "family": "process",
+      "name": "execve",
+      "args": [
+        {
+          "t": "str",
+          "v": "/usr/local/bin/notewell",
+          "truncated": false
+        },
+        {
+          "t": "array",
+          "v": [
+            {
+              "t": "str",
+              "v": "notewell",
+              "truncated": false
+            },
+            {
+              "t": "str",
+              "v": "--profile",
+              "truncated": false
+            },
+            {
+              "t": "str",
+              "v": "daily",
+              "truncated": false
+            },
+            {
+              "t": "str",
+              "v": "--password=[REDACTED]",
+              "truncated": false
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "t": "omitted",
+          "note": "12 vars"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 412,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": true,
+      "notes": []
+    },
+    {
+      "id": "e2",
+      "seq": 2,
+      "source": [
+        {
+          "line": 2,
+          "byte_start": 181,
+          "byte_end": 242
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.100600",
+        "kind": "epoch",
+        "micros": 1733300000100600
+      },
+      "kind": "syscall",
+      "family": "memory",
+      "name": "brk",
+      "args": [
+        {
+          "t": "sym",
+          "v": "NULL"
+        }
+      ],
+      "ret": {
+        "raw": "0x55d0c2a3e000",
+        "value": 94355107078144,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 8,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e3",
+      "seq": 3,
+      "source": [
+        {
+          "line": 3,
+          "byte_start": 243,
+          "byte_end": 356
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.100700",
+        "kind": "epoch",
+        "micros": 1733300000100700
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "openat",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AT_FDCWD"
+        },
+        {
+          "t": "str",
+          "v": "/etc/ld.so.cache",
+          "truncated": false
+        },
+        {
+          "t": "flags",
+          "v": [
+            "O_RDONLY",
+            "O_CLOEXEC"
+          ]
+        }
+      ],
+      "ret": {
+        "raw": "3",
+        "value": 3,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": "/etc/ld.so.cache",
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 15,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e4",
+      "seq": 4,
+      "source": [
+        {
+          "line": 4,
+          "byte_start": 357,
+          "byte_end": 466
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.100800",
+        "kind": "epoch",
+        "micros": 1733300000100800
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "fstat",
+      "args": [
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/etc/ld.so.cache"
+        },
+        {
+          "t": "struct",
+          "v": [
+            {
+              "k": "st_mode",
+              "v": {
+                "t": "flags",
+                "v": [
+                  "S_IFREG",
+                  "0644"
+                ]
+              }
+            },
+            {
+              "k": "st_size",
+              "v": {
+                "t": "int",
+                "v": 27346
+              }
+            }
+          ],
+          "truncated": true
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 6,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e5",
+      "seq": 5,
+      "source": [
+        {
+          "line": 5,
+          "byte_start": 467,
+          "byte_end": 584
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.100900",
+        "kind": "epoch",
+        "micros": 1733300000100900
+      },
+      "kind": "syscall",
+      "family": "memory",
+      "name": "mmap",
+      "args": [
+        {
+          "t": "sym",
+          "v": "NULL"
+        },
+        {
+          "t": "int",
+          "v": 27346
+        },
+        {
+          "t": "sym",
+          "v": "PROT_READ"
+        },
+        {
+          "t": "sym",
+          "v": "MAP_PRIVATE"
+        },
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/etc/ld.so.cache"
+        },
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": {
+        "raw": "0x7f3c1a2b4000",
+        "value": 139896113807360,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 10,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e6",
+      "seq": 6,
+      "source": [
+        {
+          "line": 6,
+          "byte_start": 585,
+          "byte_end": 650
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.101000",
+        "kind": "epoch",
+        "micros": 1733300000101000
+      },
+      "kind": "syscall",
+      "family": "descriptor",
+      "name": "close",
+      "args": [
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/etc/ld.so.cache"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 5,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e7",
+      "seq": 7,
+      "source": [
+        {
+          "line": 7,
+          "byte_start": 651,
+          "byte_end": 798
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.101100",
+        "kind": "epoch",
+        "micros": 1733300000101100
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "openat",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AT_FDCWD"
+        },
+        {
+          "t": "str",
+          "v": "/lib/x86_64-linux-gnu/libc.so.6",
+          "truncated": false
+        },
+        {
+          "t": "flags",
+          "v": [
+            "O_RDONLY",
+            "O_CLOEXEC"
+          ]
+        }
+      ],
+      "ret": {
+        "raw": "3",
+        "value": 3,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 14,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e8",
+      "seq": 8,
+      "source": [
+        {
+          "line": 8,
+          "byte_start": 799,
+          "byte_end": 959
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.101200",
+        "kind": "epoch",
+        "micros": 1733300000101200
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "read",
+      "args": [
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+        },
+        {
+          "t": "redacted",
+          "reason": "payload",
+          "len": 32
+        },
+        {
+          "t": "int",
+          "v": 832
+        }
+      ],
+      "ret": {
+        "raw": "832",
+        "value": 832,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 7,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": true,
+      "notes": []
+    },
+    {
+      "id": "e9",
+      "seq": 9,
+      "source": [
+        {
+          "line": 9,
+          "byte_start": 960,
+          "byte_end": 1112
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.101300",
+        "kind": "epoch",
+        "micros": 1733300000101300
+      },
+      "kind": "syscall",
+      "family": "memory",
+      "name": "mmap",
+      "args": [
+        {
+          "t": "sym",
+          "v": "NULL"
+        },
+        {
+          "t": "int",
+          "v": 2264656
+        },
+        {
+          "t": "sym",
+          "v": "PROT_READ"
+        },
+        {
+          "t": "flags",
+          "v": [
+            "MAP_PRIVATE",
+            "MAP_DENYWRITE"
+          ]
+        },
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+        },
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": {
+        "raw": "0x7f3c1a000000",
+        "value": 139896110972928,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 11,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e10",
+      "seq": 10,
+      "source": [
+        {
+          "line": 10,
+          "byte_start": 1113,
+          "byte_end": 1197
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.101400",
+        "kind": "epoch",
+        "micros": 1733300000101400
+      },
+      "kind": "syscall",
+      "family": "descriptor",
+      "name": "close",
+      "args": [
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 5,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e11",
+      "seq": 11,
+      "source": [
+        {
+          "line": 11,
+          "byte_start": 1198,
+          "byte_end": 1333
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.102000",
+        "kind": "epoch",
+        "micros": 1733300000102000
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "openat",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AT_FDCWD"
+        },
+        {
+          "t": "str",
+          "v": "/etc/notewell/notewell.conf",
+          "truncated": false
+        },
+        {
+          "t": "flags",
+          "v": [
+            "O_RDONLY",
+            "O_CLOEXEC"
+          ]
+        }
+      ],
+      "ret": {
+        "raw": "3",
+        "value": 3,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": "/etc/notewell/notewell.conf",
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 20,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e12",
+      "seq": 12,
+      "source": [
+        {
+          "line": 12,
+          "byte_start": 1334,
+          "byte_end": 1480
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.102100",
+        "kind": "epoch",
+        "micros": 1733300000102100
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "read",
+      "args": [
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/etc/notewell/notewell.conf"
+        },
+        {
+          "t": "redacted",
+          "reason": "payload",
+          "len": 58
+        },
+        {
+          "t": "int",
+          "v": 4096
+        }
+      ],
+      "ret": {
+        "raw": "58",
+        "value": 58,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 9,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": true,
+      "notes": []
+    },
+    {
+      "id": "e13",
+      "seq": 13,
+      "source": [
+        {
+          "line": 13,
+          "byte_start": 1481,
+          "byte_end": 1557
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.102200",
+        "kind": "epoch",
+        "micros": 1733300000102200
+      },
+      "kind": "syscall",
+      "family": "descriptor",
+      "name": "close",
+      "args": [
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/etc/notewell/notewell.conf"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 4,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e14",
+      "seq": 14,
+      "source": [
+        {
+          "line": 14,
+          "byte_start": 1558,
+          "byte_end": 1708
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.102300",
+        "kind": "epoch",
+        "micros": 1733300000102300
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "newfstatat",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AT_FDCWD"
+        },
+        {
+          "t": "str",
+          "v": "/home/alice/.notewell.local.conf",
+          "truncated": false
+        },
+        {
+          "t": "hex",
+          "v": "0x7ffd5e8a0f00"
+        },
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": {
+        "raw": "-1",
+        "value": -1,
+        "errno": "ENOENT",
+        "errno_text": "No such file or directory",
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "failed",
+      "duration_us": 8,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e15",
+      "seq": 15,
+      "source": [
+        {
+          "line": 15,
+          "byte_start": 1709,
+          "byte_end": 1854
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.102400",
+        "kind": "epoch",
+        "micros": 1733300000102400
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "openat",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AT_FDCWD"
+        },
+        {
+          "t": "str",
+          "v": "/var/lib/notewell/daily.db",
+          "truncated": false
+        },
+        {
+          "t": "flags",
+          "v": [
+            "O_RDWR",
+            "O_CREAT",
+            "O_CLOEXEC"
+          ]
+        },
+        {
+          "t": "num",
+          "v": "0600"
+        }
+      ],
+      "ret": {
+        "raw": "4",
+        "value": 4,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": "/var/lib/notewell/daily.db",
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 31,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e16",
+      "seq": 16,
+      "source": [
+        {
+          "line": 16,
+          "byte_start": 1855,
+          "byte_end": 1969
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.102500",
+        "kind": "epoch",
+        "micros": 1733300000102500
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "write",
+      "args": [
+        {
+          "t": "fd",
+          "v": 4,
+          "path": "/var/lib/notewell/daily.db"
+        },
+        {
+          "t": "redacted",
+          "reason": "payload",
+          "len": 29
+        },
+        {
+          "t": "int",
+          "v": 29
+        }
+      ],
+      "ret": {
+        "raw": "29",
+        "value": 29,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 12,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": true,
+      "notes": []
+    },
+    {
+      "id": "e17",
+      "seq": 17,
+      "source": [
+        {
+          "line": 17,
+          "byte_start": 1970,
+          "byte_end": 2045
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.102600",
+        "kind": "epoch",
+        "micros": 1733300000102600
+      },
+      "kind": "syscall",
+      "family": "descriptor",
+      "name": "close",
+      "args": [
+        {
+          "t": "fd",
+          "v": 4,
+          "path": "/var/lib/notewell/daily.db"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 6,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e18",
+      "seq": 18,
+      "source": [
+        {
+          "line": 18,
+          "byte_start": 2046,
+          "byte_end": 2153
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.102700",
+        "kind": "epoch",
+        "micros": 1733300000102700
+      },
+      "kind": "syscall",
+      "family": "network",
+      "name": "socket",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AF_INET"
+        },
+        {
+          "t": "flags",
+          "v": [
+            "SOCK_STREAM",
+            "SOCK_CLOEXEC"
+          ]
+        },
+        {
+          "t": "sym",
+          "v": "IPPROTO_TCP"
+        }
+      ],
+      "ret": {
+        "raw": "5",
+        "value": 5,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": "TCP:[118034]",
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 19,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e19",
+      "seq": 19,
+      "source": [
+        {
+          "line": 19,
+          "byte_start": 2154,
+          "byte_end": 2297
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.102800",
+        "kind": "epoch",
+        "micros": 1733300000102800
+      },
+      "kind": "syscall",
+      "family": "network",
+      "name": "connect",
+      "args": [
+        {
+          "t": "fd",
+          "v": 5,
+          "path": "TCP:[118034]"
+        },
+        {
+          "t": "struct",
+          "v": [
+            {
+              "k": "sa_family",
+              "v": {
+                "t": "sym",
+                "v": "AF_INET"
+              }
+            },
+            {
+              "k": "sin_port",
+              "v": {
+                "t": "call",
+                "name": "htons",
+                "args": [
+                  {
+                    "t": "int",
+                    "v": 7070
+                  }
+                ]
+              }
+            },
+            {
+              "k": "sin_addr",
+              "v": {
+                "t": "call",
+                "name": "inet_addr",
+                "args": [
+                  {
+                    "t": "str",
+                    "v": "127.0.0.1",
+                    "truncated": false
+                  }
+                ]
+              }
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "t": "int",
+          "v": 16
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 90,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e20",
+      "seq": 20,
+      "source": [
+        {
+          "line": 20,
+          "byte_start": 2298,
+          "byte_end": 2499
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.102900",
+        "kind": "epoch",
+        "micros": 1733300000102900
+      },
+      "kind": "syscall",
+      "family": "network",
+      "name": "sendto",
+      "args": [
+        {
+          "t": "fd",
+          "v": 5,
+          "path": "TCP:[127.0.0.1:43122->127.0.0.1:7070]"
+        },
+        {
+          "t": "redacted",
+          "reason": "payload",
+          "len": 76
+        },
+        {
+          "t": "int",
+          "v": 76
+        },
+        {
+          "t": "sym",
+          "v": "MSG_NOSIGNAL"
+        },
+        {
+          "t": "sym",
+          "v": "NULL"
+        },
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": {
+        "raw": "76",
+        "value": 76,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 21,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": true,
+      "notes": []
+    },
+    {
+      "id": "e21",
+      "seq": 21,
+      "source": [
+        {
+          "line": 21,
+          "byte_start": 2500,
+          "byte_end": 2586
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.103000",
+        "kind": "epoch",
+        "micros": 1733300000103000
+      },
+      "kind": "syscall",
+      "family": "descriptor",
+      "name": "close",
+      "args": [
+        {
+          "t": "fd",
+          "v": 5,
+          "path": "TCP:[127.0.0.1:43122->127.0.0.1:7070]"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 10,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e22",
+      "seq": 22,
+      "source": [
+        {
+          "line": 22,
+          "byte_start": 2587,
+          "byte_end": 2736
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.103100",
+        "kind": "epoch",
+        "micros": 1733300000103100
+      },
+      "kind": "syscall",
+      "family": "process",
+      "name": "clone",
+      "args": [
+        {
+          "t": "sym",
+          "v": "NULL"
+        },
+        {
+          "t": "flags",
+          "v": [
+            "CLONE_CHILD_CLEARTID",
+            "CLONE_CHILD_SETTID",
+            "SIGCHLD"
+          ]
+        },
+        {
+          "t": "hex",
+          "v": "0x7f3c1a2b3a10"
+        }
+      ],
+      "ret": {
+        "raw": "4243",
+        "value": 4243,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 120,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e23",
+      "seq": 23,
+      "source": [
+        {
+          "line": 23,
+          "byte_start": 2737,
+          "byte_end": 2790
+        },
+        {
+          "line": 29,
+          "byte_start": 3248,
+          "byte_end": 3358
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.103200",
+        "kind": "epoch",
+        "micros": 1733300000103200
+      },
+      "kind": "syscall",
+      "family": "process",
+      "name": "wait4",
+      "args": [
+        {
+          "t": "int",
+          "v": 4243
+        },
+        {
+          "t": "array",
+          "v": [
+            {
+              "t": "struct",
+              "v": [
+                {
+                  "k": null,
+                  "v": {
+                    "t": "expr",
+                    "v": "WIFEXITED(s) && WEXITSTATUS(s) == 0"
+                  }
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "t": "int",
+          "v": 0
+        },
+        {
+          "t": "sym",
+          "v": "NULL"
+        }
+      ],
+      "ret": {
+        "raw": "4243",
+        "value": 4243,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 1200,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e24",
+      "seq": 24,
+      "source": [
+        {
+          "line": 24,
+          "byte_start": 2791,
+          "byte_end": 2929
+        }
+      ],
+      "task": 4243,
+      "process": "p2",
+      "timestamp": {
+        "raw": "1733300000.103300",
+        "kind": "epoch",
+        "micros": 1733300000103300
+      },
+      "kind": "syscall",
+      "family": "process",
+      "name": "execve",
+      "args": [
+        {
+          "t": "str",
+          "v": "/usr/bin/gzip",
+          "truncated": false
+        },
+        {
+          "t": "array",
+          "v": [
+            {
+              "t": "str",
+              "v": "gzip",
+              "truncated": false
+            },
+            {
+              "t": "str",
+              "v": "-k",
+              "truncated": false
+            },
+            {
+              "t": "str",
+              "v": "/var/lib/notewell/daily.db",
+              "truncated": false
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "t": "omitted",
+          "note": "12 vars"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 390,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e25",
+      "seq": 25,
+      "source": [
+        {
+          "line": 25,
+          "byte_start": 2930,
+          "byte_end": 3080
+        }
+      ],
+      "task": 4243,
+      "process": "p2",
+      "timestamp": {
+        "raw": "1733300000.104000",
+        "kind": "epoch",
+        "micros": 1733300000104000
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "openat",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AT_FDCWD"
+        },
+        {
+          "t": "str",
+          "v": "/var/lib/notewell/daily.db.gz",
+          "truncated": false
+        },
+        {
+          "t": "flags",
+          "v": [
+            "O_WRONLY",
+            "O_CREAT",
+            "O_EXCL"
+          ]
+        },
+        {
+          "t": "num",
+          "v": "0600"
+        }
+      ],
+      "ret": {
+        "raw": "3",
+        "value": 3,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": "/var/lib/notewell/daily.db.gz",
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 25,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e26",
+      "seq": 26,
+      "source": [
+        {
+          "line": 26,
+          "byte_start": 3081,
+          "byte_end": 3159
+        }
+      ],
+      "task": 4243,
+      "process": "p2",
+      "timestamp": {
+        "raw": "1733300000.104100",
+        "kind": "epoch",
+        "micros": 1733300000104100
+      },
+      "kind": "syscall",
+      "family": "descriptor",
+      "name": "close",
+      "args": [
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/var/lib/notewell/daily.db.gz"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 6,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e27",
+      "seq": 27,
+      "source": [
+        {
+          "line": 27,
+          "byte_start": 3160,
+          "byte_end": 3201
+        }
+      ],
+      "task": 4243,
+      "process": "p2",
+      "timestamp": {
+        "raw": "1733300000.104200",
+        "kind": "epoch",
+        "micros": 1733300000104200
+      },
+      "kind": "syscall",
+      "family": "process",
+      "name": "exit_group",
+      "args": [
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": {
+        "raw": "?",
+        "value": null,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "attempted",
+      "duration_us": null,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": [
+        "no_return"
+      ]
+    },
+    {
+      "id": "e28",
+      "seq": 28,
+      "source": [
+        {
+          "line": 28,
+          "byte_start": 3202,
+          "byte_end": 3247
+        }
+      ],
+      "task": 4243,
+      "process": "p2",
+      "timestamp": {
+        "raw": "1733300000.104300",
+        "kind": "epoch",
+        "micros": 1733300000104300
+      },
+      "kind": "exit",
+      "family": "process",
+      "name": "exit",
+      "args": [
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": null,
+      "outcome": "completed",
+      "duration_us": null,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e29",
+      "seq": 29,
+      "source": [
+        {
+          "line": 30,
+          "byte_start": 3359,
+          "byte_end": 3500
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.104500",
+        "kind": "epoch",
+        "micros": 1733300000104500
+      },
+      "kind": "signal",
+      "family": "signal",
+      "name": "SIGCHLD",
+      "args": [
+        {
+          "t": "struct",
+          "v": [
+            {
+              "k": "si_signo",
+              "v": {
+                "t": "sym",
+                "v": "SIGCHLD"
+              }
+            },
+            {
+              "k": "si_code",
+              "v": {
+                "t": "sym",
+                "v": "CLD_EXITED"
+              }
+            },
+            {
+              "k": "si_pid",
+              "v": {
+                "t": "int",
+                "v": 4243
+              }
+            },
+            {
+              "k": "si_uid",
+              "v": {
+                "t": "int",
+                "v": 1000
+              }
+            },
+            {
+              "k": "si_status",
+              "v": {
+                "t": "int",
+                "v": 0
+              }
+            },
+            {
+              "k": "si_utime",
+              "v": {
+                "t": "int",
+                "v": 0
+              }
+            },
+            {
+              "k": "si_stime",
+              "v": {
+                "t": "int",
+                "v": 0
+              }
+            }
+          ],
+          "truncated": false
+        }
+      ],
+      "ret": null,
+      "outcome": "completed",
+      "duration_us": null,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e30",
+      "seq": 30,
+      "source": [
+        {
+          "line": 31,
+          "byte_start": 3501,
+          "byte_end": 3583
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.104600",
+        "kind": "epoch",
+        "micros": 1733300000104600
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "write",
+      "args": [
+        {
+          "t": "fd",
+          "v": 1,
+          "path": "/dev/pts/0"
+        },
+        {
+          "t": "redacted",
+          "reason": "payload",
+          "len": 13
+        },
+        {
+          "t": "int",
+          "v": 13
+        }
+      ],
+      "ret": {
+        "raw": "13",
+        "value": 13,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 15,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": true,
+      "notes": []
+    },
+    {
+      "id": "e31",
+      "seq": 31,
+      "source": [
+        {
+          "line": 32,
+          "byte_start": 3584,
+          "byte_end": 3625
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.104700",
+        "kind": "epoch",
+        "micros": 1733300000104700
+      },
+      "kind": "syscall",
+      "family": "process",
+      "name": "exit_group",
+      "args": [
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": {
+        "raw": "?",
+        "value": null,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "attempted",
+      "duration_us": null,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": [
+        "no_return"
+      ]
+    },
+    {
+      "id": "e32",
+      "seq": 32,
+      "source": [
+        {
+          "line": 33,
+          "byte_start": 3626,
+          "byte_end": 3671
+        }
+      ],
+      "task": 4242,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1733300000.104800",
+        "kind": "epoch",
+        "micros": 1733300000104800
+      },
+      "kind": "exit",
+      "family": "process",
+      "name": "exit",
+      "args": [
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": null,
+      "outcome": "completed",
+      "duration_us": null,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    }
+  ]
+}

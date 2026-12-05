@@ -1,0 +1,165 @@
+# Runfoil @VERSION@ release notes
+
+| | |
+| --- | --- |
+| Version | `@VERSION@` |
+| Target | `@TARGET@` |
+| Archive | `@ARCHIVE_NAME@` |
+| Archive date (`SOURCE_DATE_EPOCH`) | @RELEASE_DATE@ (`@SOURCE_DATE_EPOCH@`) |
+| Source identity | `@SOURCE_ID@` |
+| Toolchain | `@RUSTC_VERSION@` (host `@RUSTC_HOST@`, LLVM @LLVM_VERSION@) |
+| Minimum supported Rust (building from source) | @MSRV@ |
+| `Cargo.lock` SHA-256 | `@CARGO_LOCK_SHA256@` |
+
+Runfoil is an evidence-first Linux runtime diagnostics and defensive investigation CLI. It
+turns `strace` output into redacted, versioned evidence with a detached SHA-256 manifest,
+verifies it, and derives diagnoses, process graphs, reports, exports, semantic diffs,
+fingerprints and baselines from verified evidence only.
+
+## Distribution status
+
+@LICENSE_STATUS@
+
+Other open maintainer actions recorded in this archive: `SECURITY.md` has no private
+vulnerability reporting channel yet, and `CODE_OF_CONDUCT.md` has no contact for conduct
+reports yet.
+
+## Contents
+
+| Path | What it is |
+| --- | --- |
+| `bin/runfoil` | The CLI. |
+| `bin/runfoil-acceptance` | Offline acceptance runner: drives a given `runfoil` binary against the packaged fixtures and schemas. |
+| `README.md`, `docs/` | Quickstart, CLI reference and user documentation. |
+| `schemas/` | JSON Schemas of every machine-readable format, with examples. |
+| `fixtures/acceptance/` | Hand-written **synthetic** strace fixtures and their labels. They are not recordings of a real host. |
+| `scripts/live-gate.sh` | Linux live capture gate (needs `strace` and permitted `ptrace`). |
+| `scripts/check-export.py` | Standard-library validator for the JSONL export. |
+| `THIRD_PARTY_LICENSES.txt` | License texts of the third-party crates compiled into the binaries (part 1) and of the statically linked Rust standard library and, for `*-linux-musl`, its C runtime (part 2): the files each component ships or the toolchain's notice, and, for components that ship none, texts supplied from their upstream sources (marked as supplied). |
+
+The archive checksum (`@ARCHIVE_NAME@.sha256`) and the package receipt (`receipt.json`,
+listing every member with its SHA-256 and mode) are distributed **beside** the archive,
+never inside the bytes they describe.
+
+@THIRD_PARTY_SUMMARY@
+
+## Compatibility
+
+### Platforms
+
+* **Live capture** (`runfoil capture`) requires Linux, an installed `strace` and a host
+  that lets an unprivileged user trace a program the tracer starts itself. `runfoil doctor`
+  reports readiness and never changes host settings. Linux x86_64 is the primary target.
+* **Offline commands** (`import strace`, `verify`, `inspect`, `diagnose`, `report`,
+  `export`, `graph`, `diff`, `fingerprint`, `baseline`, `rules`) work on every platform the
+  binary runs on. This archive contains binaries for `@TARGET@` only.
+
+### Inputs
+
+* `runfoil import strace` reads strace text output, ideally written with
+  `strace -f -ttt -T -y -o trace.txt`. Malformed lines are counted, never guessed.
+* `runfoil capture` runs `strace -f -ttt -T -y -s 256 -o <spool> [--kill-on-exit] -- PROGRAM ARGS...`.
+
+### Formats written and read by this release
+
+Every machine-readable document carries `format` and `format_version`. Readers check them
+before parsing and refuse any version they do not know (for evidence and manifests:
+`unsupported_evidence_version` / `unsupported_manifest_version`); an unknown version is
+never reinterpreted or upgraded silently. JSON Schemas are in `schemas/`.
+
+| Identifier | Version |
+| --- | --- |
+| `runfoil-evidence` | 1 |
+| `runfoil-manifest` | 1 |
+| `runfoil-verify` | 1 |
+| `runfoil-inspect` | 1 |
+| `runfoil-diagnosis` | 1 |
+| `runfoil-graph` | 1 |
+| `runfoil-report` | 1 |
+| `runfoil-export` (JSONL) | `runfoil-export/1` |
+| `runfoil-diff` | 1 |
+| `runfoil-fingerprint` | 1 |
+| `runfoil-fingerprint-comparison` | 1 |
+| `runfoil-baseline` | 1 |
+| `runfoil-baseline-comparison` | 1 |
+| `runfoil-baseline-inspection` | 1 |
+| `runfoil-rules` | 1 |
+| `runfoil-doctor` | 1 |
+| `runfoil-version` | 1 |
+| Normalization profile | `runfoil-norm/1` |
+| Redaction profile | `runfoil-redact/1` |
+| Fingerprint algorithm | `runfoil-fp/1` |
+| Manifest digest | SHA-256 over the exact evidence file bytes |
+| Rule set | version 2 |
+| Capture-ID derivation | `runfoil-capture-id/1` |
+
+`runfoil version --format json` prints the same list from the binary itself, except the
+capture-ID derivation, which `verify` checks and `docs/ARCHITECTURE.md` describes.
+
+Stable within these versions: format names, field names and types, enum values, record
+order of the export, and exit codes. Not stable: human-readable wording (terminal text,
+Markdown and HTML prose, finding statements), and the specific findings a different rule
+set version produces for the same trace (`rule_version` and `ruleset_version` identify
+them). See `docs/OUTPUTS.md` for the full stability statement.
+
+### Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| 0 | Success; no differences; verification passed |
+| 1 | Differences or baseline deviations found |
+| 2 | Usage or operational error |
+| 3 | Verification failed, or evidence refused |
+| 4 | Capture stopped early (timeout, output limit, interrupt) or the tracer failed; partial evidence written |
+| 5 | Tracer unavailable, `ptrace` denied, or launch failed |
+
+The traced program's own exit status is never Runfoil's exit code; it is recorded in the
+evidence (`capture.live.child_exit`).
+
+### Reproducibility
+
+With the same inputs, options and `SOURCE_DATE_EPOCH`, Runfoil writes byte-identical
+evidence, manifests, baselines and analysis outputs. Without `SOURCE_DATE_EPOCH`, the
+recorded creation time is the current time. Live captures also differ in what each run
+measured.
+
+## Migration
+
+* This is the first Runfoil release. No earlier release, evidence format, manifest format
+  or baseline format exists, so there is nothing to migrate. Evidence, baselines and
+  fingerprints written by development builds of this candidate should be re-created
+  (`CHANGELOG.md`, "Changes since earlier development builds").
+* Keep each evidence file next to its manifest (`EVIDENCE.manifest.json`). Analysis
+  refuses evidence whose manifest does not verify, and refuses evidence without a manifest
+  unless unverified input is explicitly allowed.
+* Diffs, fingerprints and baselines record their normalization profile and options.
+  Outputs made with different options or profiles are refused as not comparable
+  (`options_mismatch`, `unknown_profile`, `incompatible`) instead of being compared.
+* A later release that changes any format increments its version, updates the schema and
+  describes the migration in `CHANGELOG.md`.
+
+## Verifying this archive
+
+```sh
+# Linux
+sha256sum -c @ARCHIVE_NAME@.sha256
+# macOS
+shasum -a 256 -c @ARCHIVE_NAME@.sha256
+
+mkdir runfoil-check && tar -xzf @ARCHIVE_NAME@ -C runfoil-check
+cd runfoil-check/*/
+bin/runfoil-acceptance --cli bin/runfoil --fixtures fixtures/acceptance --schemas schemas
+```
+
+The acceptance runner exits 0 when every check passed and 1 when one failed. The
+README quickstart runs against the same extracted binary.
+
+## Known limitations
+
+See `docs/LIMITATIONS.md` and `docs/CAPTURE.md`. In short: capture is strace-based and
+Linux-only; tracing slows system-call-heavy programs; evidence records what the trace
+shows and marks partial coverage instead of inferring what it does not show; SHA-256
+manifests detect changes but do not prove who produced the evidence (`docs/INTEGRITY.md`).
+Whether the Linux live gate (`scripts/live-gate.sh`) passed for this candidate is recorded
+in the project's verification record (`docs/engineering/VERIFICATION.md`, packed as it stood
+when this archive was built), not by this archive itself.

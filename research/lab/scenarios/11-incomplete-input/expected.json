@@ -1,0 +1,253 @@
+{
+  "id": "11",
+  "title": "incomplete-input",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "baseline.strace",
+    "observed.strace"
+  ],
+  "mode": "compare",
+  "assertion": "Partial coverage propagates into findings, comparisons and reports.",
+  "expected": {
+    "per_input": {
+      "baseline.strace": {
+        "root_exit_code": 0,
+        "coverage": "complete",
+        "parse": "complete",
+        "process_count": 2,
+        "events": [
+          {
+            "line": 40,
+            "syscall": "openat",
+            "target": "/var/lib/driftcache/index.new",
+            "outcome": "completed",
+            "op": "create_new",
+            "note": "O_CREAT|O_EXCL success establishes a new file"
+          },
+          {
+            "line": 41,
+            "syscall": "write",
+            "target": "/var/lib/driftcache/index.new",
+            "outcome": "completed",
+            "bytes": 29
+          },
+          {
+            "line": 44,
+            "syscall": "rename",
+            "target": "/var/lib/driftcache/index",
+            "outcome": "completed",
+            "source": "/var/lib/driftcache/index.new"
+          },
+          {
+            "line": 50,
+            "syscall": "connect",
+            "target": "unix:/run/driftcache/notify.sock",
+            "outcome": "completed",
+            "endpoint": {
+              "family": "unix",
+              "address": "/run/driftcache/notify.sock"
+            }
+          },
+          {
+            "line": 46,
+            "kind": "exit",
+            "pid": 4112,
+            "exit_code": 0
+          },
+          {
+            "line": 54,
+            "kind": "exit",
+            "pid": 4111,
+            "exit_code": 0
+          }
+        ]
+      },
+      "observed.strace": {
+        "root_exit_code": null,
+        "root_exit": "unknown (no exit record)",
+        "coverage": "partial",
+        "capture": "partial",
+        "parse": "partial",
+        "completeness_reasons_include": [
+          "process_without_exit",
+          "unfinished_at_eof"
+        ],
+        "accounting": {
+          "input_lines": 41,
+          "final_line_has_newline": false,
+          "truncated": false,
+          "stop_reason": "eof"
+        },
+        "process_count": 2,
+        "processes": [
+          {
+            "pid": 4163,
+            "role": "/usr/bin/driftcache",
+            "exit": "unknown"
+          },
+          {
+            "pid": 4164,
+            "role": "/usr/bin/driftcache>/usr/lib/driftcache/driftcache-compact",
+            "parent_pid": 4163,
+            "parent_relation": "direct",
+            "exit": "unknown"
+          }
+        ],
+        "events": [
+          {
+            "line": 40,
+            "syscall": "openat",
+            "target": "/var/lib/driftcache/index.new",
+            "outcome": "completed",
+            "op": "create_new"
+          },
+          {
+            "line": 23,
+            "syscall": "wait4",
+            "outcome": "attempted",
+            "partial": true,
+            "notes_include": [
+              "unfinished_at_eof"
+            ]
+          },
+          {
+            "line": 41,
+            "syscall": "write",
+            "target": "/var/lib/driftcache/index.new",
+            "outcome_one_of": [
+              "attempted",
+              "unknown",
+              "no_event"
+            ],
+            "note": "final line truncated mid-string with no newline: malformed line or partial event; it never establishes a write"
+          }
+        ],
+        "findings_coverage_limited": true,
+        "report_must_state": "partial coverage (capture and parse)",
+        "must_not": [
+          {
+            "line": 41,
+            "outcome": "completed"
+          },
+          {
+            "claim": "write",
+            "target": "/var/lib/driftcache/index.new",
+            "bytes_positive": true
+          },
+          {
+            "line": 23,
+            "outcome": "failed"
+          },
+          {
+            "category": "abnormal_termination",
+            "note": "a missing exit record is lack of coverage, not a crash"
+          },
+          {
+            "category": "failed_child_initialization"
+          },
+          {
+            "claim": "process exited",
+            "pid": 4163
+          },
+          {
+            "coverage": "complete"
+          }
+        ]
+      }
+    },
+    "baseline_deviations": [
+      {
+        "kind_one_of": [
+          "removed_file_write",
+          "outcome_changed"
+        ],
+        "target": "/var/lib/driftcache/index.new",
+        "actor_role": "/usr/bin/driftcache>/usr/lib/driftcache/driftcache-compact",
+        "coverage_limited": true,
+        "baseline_lines": [
+          41
+        ]
+      },
+      {
+        "kind": "removed_rename",
+        "target": "/var/lib/driftcache/index",
+        "source": "/var/lib/driftcache/index.new",
+        "actor_role": "/usr/bin/driftcache>/usr/lib/driftcache/driftcache-compact",
+        "coverage_limited": true,
+        "baseline_lines": [
+          44
+        ]
+      },
+      {
+        "kind": "removed_destination",
+        "target": "unix:/run/driftcache/notify.sock",
+        "actor_role": "/usr/bin/driftcache",
+        "coverage_limited": true,
+        "baseline_lines": [
+          50,
+          51
+        ]
+      },
+      {
+        "kind": "removed_exit",
+        "target": "exit 0",
+        "actor_role": "/usr/bin/driftcache",
+        "coverage_limited": true,
+        "baseline_lines": [
+          54
+        ]
+      },
+      {
+        "kind": "removed_exit",
+        "target": "exit 0",
+        "actor_role": "/usr/bin/driftcache>/usr/lib/driftcache/driftcache-compact",
+        "coverage_limited": true,
+        "baseline_lines": [
+          46
+        ]
+      }
+    ],
+    "all_removed_deviations_coverage_limited": true,
+    "added_deviations": [],
+    "no_deviations": false,
+    "fingerprint_equal": false,
+    "compare_exit_code": 1,
+    "comparison_must_state": "observed capture is partial; removed behaviors may have occurred after the trace ended",
+    "must_not": [
+      {
+        "kind_prefix": "removed_",
+        "coverage_limited": false
+      },
+      {
+        "kind_prefix": "added_"
+      },
+      {
+        "deviation_target": "/etc/driftcache/driftcache.conf"
+      },
+      {
+        "deviation_target": "/var/lib/driftcache/index (read)"
+      },
+      {
+        "deviation_target": "/usr/lib/driftcache/driftcache-compact (exec)"
+      },
+      {
+        "claim": "compromise"
+      },
+      {
+        "claim": "malicious"
+      },
+      {
+        "claim": "intrusion"
+      },
+      {
+        "claim": "attack"
+      },
+      {
+        "claim": "backdoor"
+      },
+      {
+        "claim": "exploit"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+gate	rc	seconds	command
+01-fmt	0	1	cargo fmt --all -- --check
+02-clippy	0	3	cargo clippy --workspace --all-targets --all-features --locked --offline -- -D warnings
+03-clippy-linux-musl	0	4	cargo clippy --workspace --all-targets --all-features --locked --offline --target x86_64-unknown-linux-musl -- -D warnings
+04-test	0	53	cargo test --workspace --all-targets --all-features --locked --offline --no-fail-fast
+05-release	0	0	cargo build --release --locked --offline
+06-doc	0	2	env RUSTDOCFLAGS=-D warnings cargo doc --workspace --no-deps --all-features --locked --offline
+07-msrv-test	0	77	env CARGO_TARGET_DIR=~/.cache/runfoil/target-msrv cargo +1.88.0 test --workspace --all-targets --all-features --locked --offline
+08-secret-scan	0	1	bash -c git ls-files -z | python3 -I -B scripts/secret-scan.py --allowlist packaging/secret-scan-allowlist.txt --files-from - --report-unused
+09-fuzz-lib	0	1	bash -c cd fuzz && cargo +nightly-2026-12-03 test --locked --offline --lib
+10-acceptance	0	1	~/.cache/runfoil/target/release/runfoil-acceptance --cli ~/.cache/runfoil/target/release/runfoil --fixtures fixtures/acceptance --schemas schemas
+11-script-tests	0	3	python3 -I -B -m unittest discover -s scripts/tests -t scripts/tests -v
+12-links	1	0	bash -c python3 -I -B packaging/check_links.py --self-test && git ls-files -z -- '*.md' '*.rs' | python3 -I -B packaging/check_links.py --root . --code-paths --files-from -
+13-audit	0	4	cargo audit --deny warnings
+13-deny	0	2	cargo deny --locked check

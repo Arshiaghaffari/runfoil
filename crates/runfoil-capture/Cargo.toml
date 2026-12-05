@@ -1,0 +1,24 @@
+[package]
+name = "runfoil-capture"
+description = "Runfoil capture library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+runfoil-core = { workspace = true }
+runfoil-strace = { workspace = true }
+serde = { workspace = true }
+libc = { workspace = true }
+signal-hook = { workspace = true }
+
+[dev-dependencies]
+runfoil-evidence = { workspace = true }
+tempfile = { workspace = true }
+proptest = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

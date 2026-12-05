@@ -1,0 +1,12 @@
+# gate: 13-audit
+# tree: afbb92bcaa53398361a114bab13968e8eafa9a68
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: cargo audit --deny warnings
+# exit: 0
+# seconds: 4
+
+    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`
+      Loaded 1617 security advisories (from ~/.cargo/advisory-db)
+    Updating crates.io index
+    Scanning Cargo.lock for vulnerabilities (142 crate dependencies)

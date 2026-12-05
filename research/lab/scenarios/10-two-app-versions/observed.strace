@@ -1,0 +1,38 @@
+4077  1796377200.000110 execve("/usr/bin/orbitnote", ["orbitnote", "--sync"], 0x7ffe31a4c6f8 /* 14 vars */) = 0 <0.000480>
+4077  1796377200.000593 brk(NULL) = 0x5640d7e45000 <0.000007>
+4077  1796377200.000723 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f27b9f62000 <0.000009>
+4077  1796377200.000793 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000011>
+4077  1796377200.000943 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+4077  1796377200.001043 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+4077  1796377200.001163 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f27b9f5a000 <0.000010>
+4077  1796377200.001243 close(3</etc/ld.so.cache>) = 0 <0.000005>
+4077  1796377200.001383 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libsqlite3.so.0", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6> <0.000013>
+4077  1796377200.001443 read(3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+4077  1796377200.001553 fstat(3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>, {st_mode=S_IFREG|0644, st_size=1534256, ...}) = 0 <0.000006>
+4077  1796377200.001643 mmap(NULL, 1536824, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>, 0) = 0x7f27b9c00000 <0.000011>
+4077  1796377200.001773 mmap(0x7f27b9c0e000, 1060864, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>, 0xe000) = 0x7f27b9c0e000 <0.000016>
+4077  1796377200.001843 close(3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>) = 0 <0.000005>
+4077  1796377200.001993 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+4077  1796377200.002093 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+4077  1796377200.002213 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+4077  1796377200.002293 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7f27b9600000 <0.000011>
+4077  1796377200.002433 mmap(0x7f27b9628000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7f27b9628000 <0.000016>
+4077  1796377200.002493 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+4077  1796377200.002603 set_tid_address(0x7f27b9f4ea10) = 4077 <0.000004>
+4077  1796377200.002693 openat(AT_FDCWD, "/etc/orbitnote/orbitnote.conf", O_RDONLY|O_CLOEXEC) = 3</etc/orbitnote/orbitnote.conf> <0.000018>
+4077  1796377200.002823 read(3</etc/orbitnote/orbitnote.conf>, "store=/var/lib/orbitnote/notes.db\nsync=on\n", 4096) = 42 <0.000008>
+4077  1796377200.002893 close(3</etc/orbitnote/orbitnote.conf>) = 0 <0.000005>
+4077  1796377200.003043 openat(AT_FDCWD, "/etc/orbitnote/sync.d/remote.conf", O_RDONLY|O_CLOEXEC) = 3</etc/orbitnote/sync.d/remote.conf> <0.000015>
+4077  1796377200.003143 read(3</etc/orbitnote/sync.d/remote.conf>, "endpoint=127.0.0.1:7401\n", 4096) = 24 <0.000008>
+4077  1796377200.003263 close(3</etc/orbitnote/sync.d/remote.conf>) = 0 <0.000005>
+4077  1796377200.003343 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[640917]> <0.000018>
+4077  1796377200.003483 connect(3<TCP:[640917]>, {sa_family=AF_INET, sin_port=htons(7401), sin_addr=inet_addr("127.0.0.1")}, 16) = 0 <0.000077>
+4077  1796377200.003563 openat(AT_FDCWD, "/var/lib/orbitnote/notes.db", O_RDWR|O_CLOEXEC) = 4</var/lib/orbitnote/notes.db> <0.000022>
+4077  1796377200.003673 read(4</var/lib/orbitnote/notes.db>, "n1|groceries\nn2|dentist 14:00\n", 4096) = 30 <0.000008>
+4077  1796377200.003763 sendto(3<TCP:[127.0.0.1:45872->127.0.0.1:7401]>, "SYNC 2\n", 7, MSG_NOSIGNAL, NULL, 0) = 7 <0.000018>
+4077  1796377200.003893 recvfrom(3<TCP:[127.0.0.1:45872->127.0.0.1:7401]>, "OK 2\n", 256, 0, NULL, NULL) = 5 <0.000014>
+4077  1796377200.003963 close(3<TCP:[127.0.0.1:45872->127.0.0.1:7401]>) = 0 <0.000005>
+4077  1796377200.004113 close(4</var/lib/orbitnote/notes.db>) = 0 <0.000005>
+4077  1796377200.004213 write(1</dev/pts/4>, "orbitnote: synced 2 notes\n", 26) = 26 <0.000012>
+4077  1796377200.004333 exit_group(0) = ?
+4077  1796377200.004373 +++ exited with 0 +++

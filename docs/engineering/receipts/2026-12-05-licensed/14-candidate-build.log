@@ -1,0 +1,27 @@
+# gate: 14-candidate-build
+# tree: afbb92bcaa53398361a114bab13968e8eafa9a68
+# cwd: <repo>
+# command: CARGO_TARGET_DIR=~/.cache/runfoil/target-final cargo clean --release [--target x86_64-unknown-linux-musl] -p <each of the 10 workspace crates>; scripts/build-release.sh --target-dir ~/.cache/runfoil/target-final [--target x86_64-unknown-linux-musl]
+# exit: 0 (host), 0 (musl)
+
+previous candidate (tree 40ad6552 code, 2026-12-04):
+  aarch64-apple-darwin      runfoil            22466cbb7d25187a539b4cbb1f27b2e95c4723f5606ec09b090f76c3d7ade7b4
+  aarch64-apple-darwin      runfoil-acceptance e2b0538177c21aea2c6a9f26ef49ed99d21cc5369a6f6989e8ca4726d747a356
+  x86_64-unknown-linux-musl runfoil            1254ab978922e6444e242cda1ee5f68bf5e04205fae37682b296e35a655fc42f
+  x86_64-unknown-linux-musl runfoil-acceptance e891eca2bf527a6d601f1bc0d82a9299fc8d38dfb5f3acf50ed99751ae90f85e
+
+rebuild (10 workspace crates recompiled per target):
+== host
+   Compiling runfoil-report v0.1.0 (<repo>/crates/runfoil-report)
+   Compiling runfoil v0.1.0 (<repo>/crates/runfoil-cli)
+    Finished `release` profile [optimized] target(s) in 19.67s
+build-release: runfoil sha256 22466cbb7d25187a539b4cbb1f27b2e95c4723f5606ec09b090f76c3d7ade7b4
+build-release: runfoil-acceptance sha256 e2b0538177c21aea2c6a9f26ef49ed99d21cc5369a6f6989e8ca4726d747a356
+== x86_64-unknown-linux-musl
+   Compiling runfoil-report v0.1.0 (<repo>/crates/runfoil-report)
+   Compiling runfoil v0.1.0 (<repo>/crates/runfoil-cli)
+    Finished `release` profile [optimized] target(s) in 20.04s
+build-release: runfoil sha256 1254ab978922e6444e242cda1ee5f68bf5e04205fae37682b296e35a655fc42f
+build-release: runfoil-acceptance sha256 e891eca2bf527a6d601f1bc0d82a9299fc8d38dfb5f3acf50ed99751ae90f85e
+
+result: all four binaries byte-identical to the previous candidate

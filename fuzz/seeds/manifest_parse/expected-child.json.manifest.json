@@ -1,0 +1,24 @@
+{
+  "format": "runfoil-manifest",
+  "format_version": 1,
+  "evidence": {
+    "file": "expected-child.json",
+    "sha256": "13d8902e69715637a4fe82c9403b8321902cc4e2b76cb72c27ac80cf034f3072",
+    "bytes": 65996,
+    "format": "runfoil-evidence",
+    "format_version": 1
+  },
+  "capture_id": "cap-d9b574a38a679bad",
+  "event_count": 57,
+  "process_count": 2,
+  "completeness": {
+    "capture": "complete",
+    "parse": "complete",
+    "reasons": []
+  },
+  "producer": {
+    "name": "runfoil",
+    "version": "0.1.0"
+  },
+  "digest_preimage": "exact-file-bytes"
+}

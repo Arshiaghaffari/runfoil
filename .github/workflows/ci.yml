@@ -1,0 +1,387 @@
+# Least-privilege CI for Runfoil.
+#
+# * Token: `contents: read` for every job; no secrets; no `pull_request_target`.
+# * Third-party actions are pinned to full commit SHAs (the comment names the release tag):
+#   actions/checkout v7.0.1 and actions/upload-artifact v7.0.2 only. The pins were supplied
+#   to the packaging pass and kept as given; they were not re-resolved against the upstream
+#   tags there (see docs/engineering/SUPPLY_CHAIN.md). No other action is used: toolchains
+#   come from rustup on the runner (versions from rust-toolchain.toml and Cargo.toml, and a
+#   dated nightly for the fuzz job), and cargo tools are installed with
+#   `cargo install --locked` at pinned versions.
+# * Every cargo command that resolves dependencies uses --locked. `cargo fuzz` has no such
+#   flag, so the fuzz job checks fuzz/Cargo.lock with `cargo fetch --locked` first and
+#   fails if the build changed it.
+# * Triggers: push and pull_request run every job except `fuzz`; the weekly schedule and a
+#   manual run (workflow_dispatch) run every job including `fuzz`.
+# * Publishing a release is a maintainer action and is intentionally not automated. The
+#   source tree is licensed "MIT OR Apache-2.0" (LICENSE-MIT, LICENSE-APACHE), so the packer
+#   builds a redistributable candidate archive; if it ever finds no accepted license it
+#   exits 3 (BLOCKED) and this job fails instead of packing an unlicensed archive. Whether
+#   the archive is uploaded is read from the packer's receipt (redistribution.permitted),
+#   never from a file-name glob.
+#
+# Status: checked locally only (YAML parse and review); not yet run on a hosted runner.
+# See docs/engineering/SUPPLY_CHAIN.md.
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+    inputs:
+      fuzz_seconds:
+        description: Seconds of fuzzing per target in the fuzz job (whole number, 1-3600)
+        required: false
+        default: "60"
+
+permissions:
+  contents: read
+
+concurrency:
+  # The event name keeps a scheduled or manual run from being cancelled by a push.
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+  RUSTFLAGS: ""
+  # Pinned tool versions (the versions recorded in docs/engineering/SUPPLY_CHAIN.md).
+  CARGO_AUDIT_VERSION: 0.23.0
+  CARGO_DENY_VERSION: 0.22.3
+  CARGO_CYCLONEDX_VERSION: 0.5.10
+  CARGO_LLVM_COV_VERSION: 0.9.2
+  CARGO_FUZZ_VERSION: 0.13.2
+  MSRV: 1.88.0
+  # rustc 1.102.0-nightly (064405c5f 2026-12-02), the nightly of the recorded fuzz session
+  # (docs/engineering/MEASUREMENTS.md section A).
+  FUZZ_TOOLCHAIN: nightly-2026-12-03
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  fmt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --component rustfmt --component clippy
+          rustup show active-toolchain
+      - run: cargo fmt --all -- --check
+
+  clippy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --component rustfmt --component clippy
+      - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal
+      - run: cargo test --workspace --all-targets --all-features --locked
+      - run: cargo test --workspace --doc --locked
+
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal
+      - run: cargo doc --workspace --no-deps --all-features --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+  msrv:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$MSRV" --profile minimal
+      - name: Build and test with the minimum supported Rust version
+        run: cargo "+$MSRV" test --workspace --all-targets --locked
+
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal
+      - run: cargo install --locked "cargo-audit@$CARGO_AUDIT_VERSION"
+      - name: cargo audit (fetches the RustSec advisory database)
+        run: |
+          cargo audit --deny warnings
+          git -C "${CARGO_HOME:-$HOME/.cargo}/advisory-db" log -1 --format='advisory-db commit %H (%cI)'
+
+  deny:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal
+      - run: cargo install --locked "cargo-deny@$CARGO_DENY_VERSION"
+      - name: cargo deny (advisories, bans, licenses, sources; policy in deny.toml)
+        run: cargo deny --locked check
+
+  coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --component llvm-tools
+      - run: cargo install --locked "cargo-llvm-cov@$CARGO_LLVM_COV_VERSION"
+      - run: cargo llvm-cov --workspace --all-features --locked --summary-only
+
+  source-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Scan tracked files for credentials, private paths and metadata
+        run: |
+          git ls-files -z | python3 -I -B scripts/secret-scan.py \
+            --allowlist packaging/secret-scan-allowlist.txt --files-from - --report-unused
+      - name: Tests of the packaging, scan and export-check scripts (standard-library Python)
+        run: python3 -I -B -m unittest discover -s scripts/tests -t scripts/tests -v
+      - name: Relative links in Markdown and docs/ paths named in code and docs resolve
+        run: |
+          python3 -I -B packaging/check_links.py --self-test
+          git ls-files -z -- '*.md' '*.rs' | python3 -I -B packaging/check_links.py \
+            --root . --code-paths --files-from -
+
+  sbom:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal
+      - run: cargo install --locked "cargo-cyclonedx@$CARGO_CYCLONEDX_VERSION"
+      - run: cargo fetch --locked
+      - name: CycloneDX SBOMs for runfoil and runfoil-acceptance (x86_64 Linux)
+        run: scripts/sbom.sh --out sbom --target x86_64-unknown-linux-gnu
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runfoil-sbom-x86_64-linux
+          path: sbom/
+          if-no-files-found: error
+
+  # Linux x86_64 release build, acceptance, packaging and the archive smoke test run as
+  # steps of one job so that every step uses the same bytes. Separate jobs would need
+  # actions/download-artifact, which is not among the verified pins.
+  release-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    needs: [fmt, clippy, test]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal
+      - name: Fetch every locked crate (packaging reads cargo metadata offline)
+        run: cargo fetch --locked
+      - name: Linux x86_64 release build (host paths remapped)
+        run: scripts/build-release.sh --target-dir target
+      - name: Offline acceptance against the built binary
+        run: |
+          ./target/release/runfoil-acceptance --cli ./target/release/runfoil \
+            --fixtures fixtures/acceptance --schemas schemas
+      - name: Package the candidate archive
+        id: package
+        run: |
+          tree=$(git rev-parse 'HEAD^{tree}')
+          # Exit 3 (BLOCKED: no accepted license) fails the job like any other refusal.
+          scripts/package.sh --target-dir target --out dist --source-id "$tree"
+          # The packer decides; the workflow only reads its receipt.
+          licensed=$(python3 -I -B -c 'import json, sys
+          r = json.load(open(sys.argv[1], encoding="utf-8"))
+          print("true" if r["redistribution"]["permitted"] is True else "false")' dist/receipt.json)
+          echo "licensed=$licensed" >>"$GITHUB_OUTPUT"
+      - name: Archive smoke test (checksum, members, extraction, scan, links, acceptance, quickstart)
+        run: scripts/smoke-archive.sh dist
+      - name: Upload the receipt and checksum (they identify the tested archive)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runfoil-candidate-receipt-x86_64-linux
+          path: |
+            dist/receipt.json
+            dist/*.tar.gz.sha256
+          if-no-files-found: error
+      - name: Upload the archive (only when a LICENSE grants redistribution)
+        if: steps.package.outputs.licensed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runfoil-candidate-x86_64-linux
+          path: dist/
+          if-no-files-found: error
+
+  # Independent of release-candidate: the gate rebuilds the binary with the same script and
+  # flags, so a docs or packaging failure there never hides the only live strace/ptrace run.
+  live-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install strace
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends strace
+          strace -V | head -n 1
+      - name: Install the pinned toolchain (rust-toolchain.toml)
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal
+      - name: Release build (same script and flags as release-candidate; compare the printed sha256)
+        run: scripts/build-release.sh --target-dir target
+      - name: Live capture gate (runs as the runner user; never changes host policy)
+        run: scripts/live-gate.sh ./target/release/runfoil
+
+  # Scheduled and manual runs only. Checks the committed seeds, dictionaries and fuzz limits
+  # against the current crates (the shared library's unit tests, fuzz/src/tests.rs), builds
+  # the cargo-fuzz targets in fuzz/ (a separate workspace with its own Cargo.lock) with a
+  # dated nightly, replays every committed seed and regression input once (-runs=0), then
+  # fuzzes each target for a short, time-bounded run. Options follow fuzz/README.md. Crash
+  # inputs, if any, are uploaded for triage.
+  fuzz:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: fuzz
+    env:
+      FUZZ_SECONDS: ${{ github.event.inputs.fuzz_seconds || '60' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the dated nightly toolchain (cargo-fuzz needs nightly)
+        run: |
+          rustup toolchain install "$FUZZ_TOOLCHAIN" --profile minimal
+          rustc "+$FUZZ_TOOLCHAIN" -vV
+      - run: cargo "+$FUZZ_TOOLCHAIN" install --locked "cargo-fuzz@$CARGO_FUZZ_VERSION"
+      - name: fuzz/Cargo.lock is up to date (cargo fuzz has no --locked flag)
+        run: cargo "+$FUZZ_TOOLCHAIN" fetch --locked
+      - name: Seeds, dictionaries and fuzz limits match the current crates
+        run: cargo "+$FUZZ_TOOLCHAIN" test --locked --lib
+      - name: Build every fuzz target (AddressSanitizer, debug assertions)
+        run: |
+          cargo "+$FUZZ_TOOLCHAIN" fuzz build
+          git diff --exit-code -- Cargo.lock
+      - name: Replay every committed seed and regression input once (-runs=0)
+        run: |
+          set -euo pipefail
+          # Without -max_len, libFuzzer cuts inputs read from a directory to 1 MiB, which
+          # would hide the 1 MiB + 1 byte argument-ceiling seeds of evidence_parse.
+          replay_max_len=4194304
+          too_big=$(find seeds regressions -type f -size +$((replay_max_len / 1024))k)
+          if [ -n "$too_big" ]; then
+            echo "committed inputs larger than $replay_max_len bytes: $too_big" >&2
+            exit 1
+          fi
+          targets=$(cargo "+$FUZZ_TOOLCHAIN" fuzz list)
+          [ -n "$targets" ] || { echo "no fuzz targets found" >&2; exit 1; }
+          for t in $targets; do
+            seeds=seeds/$t
+            if [ ! -d "$seeds" ] && [ "$t" = pipeline ]; then seeds=seeds/strace_import; fi
+            [ -d "$seeds" ] || { echo "no seed directory for $t" >&2; exit 1; }
+            dirs=("$seeds")
+            if [ -d "regressions/$t" ]; then dirs+=("regressions/$t"); fi
+            for d in "${dirs[@]}"; do
+              echo "== replay $t $d"
+              cargo "+$FUZZ_TOOLCHAIN" fuzz run "$t" "$d" -- -runs=0 -max_len="$replay_max_len"
+            done
+          done
+      - name: Short time-bounded fuzzing of every target
+        run: |
+          set -euo pipefail
+          case $FUZZ_SECONDS in
+            '' | *[!0-9]*) echo "fuzz_seconds must be a whole number" >&2; exit 1 ;;
+          esac
+          if [ "$FUZZ_SECONDS" -lt 1 ] || [ "$FUZZ_SECONDS" -gt 3600 ]; then
+            echo "fuzz_seconds must be between 1 and 3600" >&2
+            exit 1
+          fi
+          targets=$(cargo "+$FUZZ_TOOLCHAIN" fuzz list)
+          for t in $targets; do
+            seeds=seeds/$t
+            if [ ! -d "$seeds" ] && [ "$t" = pipeline ]; then seeds=seeds/strace_import; fi
+            # evidence_parse cuts its 1 MiB + 1 byte argument-ceiling seeds to 128 KiB here;
+            # the replay step runs them whole (a larger -max_len lowered coverage per second).
+            case $t in
+              evidence_parse) max_len=131072 ;;
+              manifest_parse | fingerprint_parse) max_len=4096 ;;
+              *) max_len=16384 ;;
+            esac
+            extra=()
+            if [ -f "dicts/$t.dict" ]; then extra+=("-dict=dicts/$t.dict"); fi
+            mkdir -p "corpus/$t"
+            echo "== fuzz $t for ${FUZZ_SECONDS}s"
+            cargo "+$FUZZ_TOOLCHAIN" fuzz run "$t" "corpus/$t" "$seeds" -- \
+              -max_total_time="$FUZZ_SECONDS" -rss_limit_mb=2048 -max_len="$max_len" \
+              -timeout=10 -print_final_stats=1 ${extra[@]+"${extra[@]}"}
+          done
+      - name: Upload crash and timeout inputs for triage
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runfoil-fuzz-artifacts
+          path: fuzz/artifacts/
+          if-no-files-found: ignore
+          retention-days: 14

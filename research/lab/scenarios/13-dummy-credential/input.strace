@@ -1,0 +1,47 @@
+4313  1796379000.000110 execve("/usr/bin/vaultpost", ["vaultpost", "--api-key=RUNFOIL_DUMMY_SECRET_LAB13", "--password", "RUNFOIL_DUMMY_SECRET_LAB13", "https://svc:RUNFOIL_DUMMY_SECRET_LAB13@127.0.0.1:8443/"], ["PATH=/usr/bin:/bin", "HOME=/var/lib/vaultpost", "LANG=C.UTF-8"]) = 0 <0.000480>
+4313  1796379000.000593 brk(NULL) = 0x55a0b3c47000 <0.000007>
+4313  1796379000.000723 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fd3a0f55000 <0.000009>
+4313  1796379000.000793 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000011>
+4313  1796379000.000943 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+4313  1796379000.001043 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+4313  1796379000.001163 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7fd3a0f4d000 <0.000010>
+4313  1796379000.001243 close(3</etc/ld.so.cache>) = 0 <0.000005>
+4313  1796379000.001383 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+4313  1796379000.001443 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+4313  1796379000.001553 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+4313  1796379000.001643 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7fd3a0a00000 <0.000011>
+4313  1796379000.001773 mmap(0x7fd3a0a28000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7fd3a0a28000 <0.000016>
+4313  1796379000.001843 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+4313  1796379000.001993 set_tid_address(0x7fd3a0f41a10) = 4313 <0.000004>
+4313  1796379000.002093 openat(AT_FDCWD, "/etc/vaultpost/vaultpost.conf", O_RDONLY|O_CLOEXEC) = 3</etc/vaultpost/vaultpost.conf> <0.000016>
+4313  1796379000.002213 read(3</etc/vaultpost/vaultpost.conf>, "endpoint=https://127.0.0.1:8443/\napi_key=RUNFOIL_DUMMY_SECRET_LAB13\n", 4096) = 68 <0.000008>
+4313  1796379000.002293 close(3</etc/vaultpost/vaultpost.conf>) = 0 <0.000005>
+4313  1796379000.002433 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[813301]> <0.000018>
+4313  1796379000.002493 connect(3<TCP:[813301]>, {sa_family=AF_INET, sin_port=htons(8443), sin_addr=inet_addr("127.0.0.1")}, 16) = 0 <0.000069>
+4313  1796379000.002603 sendto(3<TCP:[127.0.0.1:52230->127.0.0.1:8443]>, "POST /v1/post HTTP/1.1\r\nHost: 127.0.0.1:8443\r\nAuthorization: Bearer RUNFOIL_DUMMY_SECRET_LAB13\r\nContent-Length: 0\r\n\r\n", 117, MSG_NOSIGNAL, NULL, 0) = 117 <0.000018>
+4313  1796379000.002693 recvfrom(3<TCP:[127.0.0.1:52230->127.0.0.1:8443]>, "HTTP/1.1 204 No Content\r\n\r\n", 4096, 0, NULL, NULL) = 27 <0.000014>
+4313  1796379000.002823 close(3<TCP:[127.0.0.1:52230->127.0.0.1:8443]>) = 0 <0.000005>
+4313  1796379000.002893 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7fd3a0f41a10) = 4314 <0.000112>
+4313  1796379000.003043 wait4(4314,  <unfinished ...>
+4314  1796379000.003143 execve("/usr/lib/vaultpost/vaultpost-hook", ["vaultpost-hook", "--notify"], ["PATH=/usr/bin:/bin", "LANG=C.UTF-8", "TOKEN=RUNFOIL_DUMMY_SECRET_LAB13"]) = 0 <0.000344>
+4314  1796379000.003490 brk(NULL) = 0x5617d0e58000 <0.000007>
+4314  1796379000.003570 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4c2e7b1000 <0.000009>
+4314  1796379000.003710 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+4314  1796379000.003770 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+4314  1796379000.003880 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f4c2e7a9000 <0.000010>
+4314  1796379000.003970 close(3</etc/ld.so.cache>) = 0 <0.000005>
+4314  1796379000.004100 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+4314  1796379000.004170 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+4314  1796379000.004320 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+4314  1796379000.004420 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7f4c2e200000 <0.000011>
+4314  1796379000.004540 mmap(0x7f4c2e228000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7f4c2e228000 <0.000016>
+4314  1796379000.004620 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+4314  1796379000.004760 set_tid_address(0x7f4c2e79da10) = 4314 <0.000004>
+4314  1796379000.004820 write(1</dev/pts/5>, "hook: notified with RUNFOIL_DUMMY_SECRET_LAB13\n", 47) = 47 <0.000012>
+4314  1796379000.004930 exit_group(0) = ?
+4314  1796379000.004970 +++ exited with 0 +++
+4313  1796379000.005100 <... wait4 resumed>[{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 4314 <0.002064>
+4313  1796379000.005130 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=4314, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+4313  1796379000.005280 write(1</dev/pts/5>, "vaultpost: posted 1 item\n", 25) = 25 <0.000012>
+4313  1796379000.005380 exit_group(0) = ?
+4313  1796379000.005420 +++ exited with 0 +++

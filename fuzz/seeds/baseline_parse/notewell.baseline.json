@@ -1,0 +1,276 @@
+{
+  "format": "runfoil-baseline",
+  "format_version": 1,
+  "name": "notewell.baseline",
+  "created_at": "2025-12-04T00:00:00Z",
+  "producer": {
+    "name": "runfoil",
+    "version": "0.1.0"
+  },
+  "profile": "runfoil-norm/1",
+  "options": {
+    "keep_temp_paths": false,
+    "count_multiplicity": false
+  },
+  "sources": [
+    {
+      "capture_id": "cap-4eb1a870571f3867",
+      "evidence_sha256": "e9f720b6de2a78834016dbf29b4089416e233c67c4fc93539c3cf3c5c3e5b139",
+      "input_sha256": "92cc5971a506041ac70a73ab88f2f4f01222ee104d3fb174f9d2307f3bd6c161",
+      "input_bytes": 3672,
+      "event_count": 32,
+      "manifest": "verified",
+      "completeness": {
+        "capture": "complete",
+        "parse": "complete",
+        "reasons": []
+      },
+      "partial": false,
+      "behavior_count": 17,
+      "events_sha256": "5aeb48d5811692e0c2736c291eecb627963751122435f21ba479b596ce06de4a"
+    },
+    {
+      "capture_id": "cap-5677e84b8e513a70",
+      "evidence_sha256": "a8baf073d021ad8d7815e9aca05627ae4e851a6e93c9a4f5fe1130e4ed244a8a",
+      "input_sha256": "8678a60071a9c5cd99b03aa6bb864337d42c52d2a68163756b73171519bb96c0",
+      "input_bytes": 3672,
+      "event_count": 32,
+      "manifest": "verified",
+      "completeness": {
+        "capture": "complete",
+        "parse": "complete",
+        "reasons": []
+      },
+      "partial": false,
+      "behavior_count": 17,
+      "events_sha256": "6c335a0b0ea1b799c99dc045d1818dce141bd183f8e52f13683803d80141928c"
+    }
+  ],
+  "behaviors": [
+    {
+      "kind": "exec",
+      "actor": "",
+      "op": "exec",
+      "target": "/usr/local/bin/notewell",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "exec",
+      "actor": "/usr/local/bin/notewell",
+      "op": "exec",
+      "target": "/usr/bin/gzip",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "file",
+      "actor": "/usr/local/bin/notewell",
+      "op": "create_or_truncate",
+      "target": "/var/lib/notewell/daily.db",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "file",
+      "actor": "/usr/local/bin/notewell",
+      "op": "open_read",
+      "target": "/etc/ld.so.cache",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "file",
+      "actor": "/usr/local/bin/notewell",
+      "op": "open_read",
+      "target": "/etc/notewell/notewell.conf",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "file",
+      "actor": "/usr/local/bin/notewell",
+      "op": "probe",
+      "target": "/etc/ld.so.cache",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "file",
+      "actor": "/usr/local/bin/notewell",
+      "op": "probe",
+      "target": "/home/alice/.notewell.local.conf",
+      "outcome": "failed",
+      "errno": "ENOENT",
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "file",
+      "actor": "/usr/local/bin/notewell",
+      "op": "write",
+      "target": "/dev/pts/<pty>",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "file",
+      "actor": "/usr/local/bin/notewell",
+      "op": "write",
+      "target": "/var/lib/notewell/daily.db",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "file",
+      "actor": "/usr/local/bin/notewell>/usr/bin/gzip",
+      "op": "create_new",
+      "target": "/var/lib/notewell/daily.db.gz",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "library",
+      "actor": "/usr/local/bin/notewell",
+      "op": "load",
+      "target": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "network",
+      "actor": "/usr/local/bin/notewell",
+      "op": "connect",
+      "target": "inet:127.0.0.1:7070",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "network",
+      "actor": "/usr/local/bin/notewell",
+      "op": "send",
+      "target": "inet:127.0.0.1:7070",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "process",
+      "actor": "/usr/local/bin/notewell",
+      "op": "exit",
+      "target": "0",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "process",
+      "actor": "/usr/local/bin/notewell",
+      "op": "spawn",
+      "target": "/usr/local/bin/notewell>/usr/bin/gzip",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "process",
+      "actor": "/usr/local/bin/notewell>/usr/bin/gzip",
+      "op": "exit",
+      "target": "0",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    },
+    {
+      "kind": "signal",
+      "actor": "/usr/local/bin/notewell",
+      "op": "signal_received",
+      "target": "SIGCHLD",
+      "outcome": "completed",
+      "errno": null,
+      "seen_in": 2,
+      "count_min": null,
+      "count_max": null
+    }
+  ],
+  "dependencies": [
+    "/usr/lib/x86_64-linux-gnu/libc.so.6"
+  ],
+  "destinations": [
+    "inet:127.0.0.1:7070"
+  ],
+  "executions": [
+    {
+      "actor": "",
+      "program": "/usr/local/bin/notewell"
+    },
+    {
+      "actor": "/usr/local/bin/notewell",
+      "program": "/usr/bin/gzip"
+    }
+  ],
+  "exits": [
+    {
+      "role": "/usr/local/bin/notewell",
+      "statuses": [
+        "exited 0"
+      ]
+    },
+    {
+      "role": "/usr/local/bin/notewell>/usr/bin/gzip",
+      "statuses": [
+        "exited 0"
+      ]
+    }
+  ],
+  "coverage_limitations": [],
+  "content_preimage": "runfoil-baseline-content/1",
+  "content_sha256": "ddf8a3d6fc0d730fe2756b1802c30018a4152363a100baff006609266180bca6",
+  "trust": {
+    "integrity": "content_sha256 is an unkeyed SHA-256 over the canonical behavior list (runfoil-baseline-content/1). It detects corruption and edits that did not recompute it. Anyone who can edit the file can recompute it, so it does not establish who wrote the baseline or that it was reviewed.",
+    "operator_trust": "not_established",
+    "statement": "This baseline records what the supplied evidence showed. It makes no claim that the source runs were good, benign or uncompromised: a baseline built from a compromised or misconfigured run treats that behavior as expected. Trusting it is the operator's decision about the chosen inputs and needs independent review."
+  }
+}

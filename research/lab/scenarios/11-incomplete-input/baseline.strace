@@ -1,0 +1,54 @@
+4111  1796291400.000110 execve("/usr/bin/driftcache", ["driftcache", "--compact"], 0x7ffd02be7d18 /* 13 vars */) = 0 <0.000480>
+4111  1796291400.000593 brk(NULL) = 0x5588f2a61000 <0.000007>
+4111  1796291400.000723 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f5a9e3c2000 <0.000009>
+4111  1796291400.000793 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000011>
+4111  1796291400.000943 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+4111  1796291400.001043 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+4111  1796291400.001163 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f5a9e3ba000 <0.000010>
+4111  1796291400.001243 close(3</etc/ld.so.cache>) = 0 <0.000005>
+4111  1796291400.001383 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+4111  1796291400.001443 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+4111  1796291400.001553 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+4111  1796291400.001643 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7f5a9de00000 <0.000011>
+4111  1796291400.001773 mmap(0x7f5a9de28000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7f5a9de28000 <0.000016>
+4111  1796291400.001843 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+4111  1796291400.001993 set_tid_address(0x7f5a9e3aea10) = 4111 <0.000004>
+4111  1796291400.002093 openat(AT_FDCWD, "/etc/driftcache/driftcache.conf", O_RDONLY|O_CLOEXEC) = 3</etc/driftcache/driftcache.conf> <0.000016>
+4111  1796291400.002213 read(3</etc/driftcache/driftcache.conf>, "index=/var/lib/driftcache/index\nnotify=/run/driftcache/notify.sock\n", 4096) = 67 <0.000008>
+4111  1796291400.002293 close(3</etc/driftcache/driftcache.conf>) = 0 <0.000005>
+4111  1796291400.002433 openat(AT_FDCWD, "/var/lib/driftcache/index", O_RDONLY|O_CLOEXEC) = 3</var/lib/driftcache/index> <0.000014>
+4111  1796291400.002493 read(3</var/lib/driftcache/index>, "k=0001 off=0\nk=0002 off=4096\n", 4096) = 29 <0.000008>
+4111  1796291400.002603 close(3</var/lib/driftcache/index>) = 0 <0.000005>
+4111  1796291400.002693 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7f5a9e3aea10) = 4112 <0.000117>
+4111  1796291400.002823 wait4(4112,  <unfinished ...>
+4112  1796291400.002893 set_robust_list(0x7f5a9e3aea20, 24) = 0 <0.000004>
+4112  1796291400.003043 execve("/usr/lib/driftcache/driftcache-compact", ["driftcache-compact", "/var/lib/driftcache/index"], 0x7ffd02be7d18 /* 13 vars */) = 0 <0.000388>
+4112  1796291400.003434 brk(NULL) = 0x55f1e09d3000 <0.000007>
+4112  1796291400.003554 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f02c4b90000 <0.000009>
+4112  1796291400.003634 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000011>
+4112  1796291400.003774 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+4112  1796291400.003834 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+4112  1796291400.003944 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f02c4b88000 <0.000010>
+4112  1796291400.004034 close(3</etc/ld.so.cache>) = 0 <0.000005>
+4112  1796291400.004164 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+4112  1796291400.004234 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+4112  1796291400.004384 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+4112  1796291400.004484 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7f02c4600000 <0.000011>
+4112  1796291400.004604 mmap(0x7f02c4628000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7f02c4628000 <0.000016>
+4112  1796291400.004684 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+4112  1796291400.004824 set_tid_address(0x7f02c4b7ca10) = 4112 <0.000004>
+4112  1796291400.004884 openat(AT_FDCWD, "/var/lib/driftcache/index.new", O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC, 0640) = 3</var/lib/driftcache/index.new> <0.000029>
+4112  1796291400.004994 write(3</var/lib/driftcache/index.new>, "k=0001 off=0\nk=0002 off=4096\n", 29) = 29 <0.000012>
+4112  1796291400.005084 fsync(3</var/lib/driftcache/index.new>) = 0 <0.000280>
+4112  1796291400.005367 close(3</var/lib/driftcache/index.new>) = 0 <0.000005>
+4112  1796291400.005437 rename("/var/lib/driftcache/index.new", "/var/lib/driftcache/index") = 0 <0.000021>
+4112  1796291400.005587 exit_group(0) = ?
+4112  1796291400.005627 +++ exited with 0 +++
+4111  1796291400.005747 <... wait4 resumed>[{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 4112 <0.002931>
+4111  1796291400.005777 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=4112, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+4111  1796291400.005917 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 3<UNIX:[702210]> <0.000012>
+4111  1796291400.005977 connect(3<UNIX:[702210]>, {sa_family=AF_UNIX, sun_path="/run/driftcache/notify.sock"}, 110) = 0 <0.000024>
+4111  1796291400.006087 sendto(3<UNIX:[702210->702209]>, "compacted 2\n", 12, MSG_NOSIGNAL, NULL, 0) = 12 <0.000018>
+4111  1796291400.006177 close(3<UNIX:[702210->702209]>) = 0 <0.000005>
+4111  1796291400.006307 exit_group(0) = ?
+4111  1796291400.006347 +++ exited with 0 +++

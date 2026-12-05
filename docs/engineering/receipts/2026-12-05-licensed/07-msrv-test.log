@@ -1,0 +1,68 @@
+# gate: 07-msrv-test
+# tree: afbb92bcaa53398361a114bab13968e8eafa9a68
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: env CARGO_TARGET_DIR=~/.cache/runfoil/target-msrv cargo +1.88.0 test --workspace --all-targets --all-features --locked --offline
+# exit: 0
+# seconds: 77
+
+test pid_reuse_starts_a_new_generation ... ok
+test identical_pids_in_separate_imports_have_different_capture_ids ... ok
+test thread_seen_before_clone_returns_is_merged_into_the_parent ... ok
+test pid_reuse_events_before_late_clone_return_are_ambiguous ... ok
+test reappearance_without_clone_also_reuses_with_unknown_parent ... ok
+test unprefixed_trace_is_a_single_task_zero ... ok
+test late_clone_return_never_links_an_instance_under_its_descendant ... ok
+test vfork_child_runs_before_the_parent_resumes ... ok
+test superseded_line_never_folds_an_ancestor_into_its_descendant ... ok
+test superseded_line_does_not_fold_a_forked_child_into_the_leader ... ok
+test nested_thread_clone_chain_folds_in_linear_time ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.76s
+
+     Running tests/redaction.rs (~/.cache/runfoil/target-msrv/debug/deps/redaction-bba45b72c785be49)
+
+running 14 tests
+test orphan_resume_of_a_read_keeps_no_payload ... ok
+test orphan_resume_after_a_dropped_long_line_keeps_no_payload ... ok
+test live_argv_elements_marked_as_cut_get_the_tail_rules ... ok
+test paired_resume_redacts_by_position_as_before ... ok
+test partial_payload_rule_follows_the_payload_policy ... ok
+test source_name_and_live_argv_are_redacted_and_counted ... ok
+test mismatched_resume_of_a_payload_syscall_keeps_no_payload ... ok
+test socket_option_values_printed_as_text_are_payload ... ok
+test unknown_syscall_names_and_return_text_are_redacted ... ok
+test orphan_exec_fragments_get_the_argv_and_environment_rules ... ok
+test orphan_and_mismatched_resumes_of_xattr_calls_keep_no_value ... ok
+test orphan_resumes_of_every_payload_family_keep_no_payload ... ok
+test tracee_output_interleaved_into_a_payload_record_is_redacted ... ok
+test home_paths_in_non_utf8_arguments_are_redacted_and_stay_bytes ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/robustness.rs (~/.cache/runfoil/target-msrv/debug/deps/robustness-ceea9271e5139c9b)
+
+running 20 tests
+test byte_at_a_time_reader_matches_bytes_import ... ok
+test empty_input ... ok
+test known_input_size_over_the_limit_needs_no_probe ... ok
+test invalid_utf8_inside_and_outside_strings ... ok
+test blank_lines_and_final_line_without_newline ... ok
+test probe_after_the_input_limit_retries_interrupted_reads ... ok
+test crlf_input_parses_like_lf ... ok
+test read_error_before_any_input_is_an_error ... ok
+test malformed_lines_are_counted_with_fixed_warnings ... ok
+test read_error_after_input_yields_partial_document ... ok
+test non_ascii_text_is_redacted_without_panicking ... ok
+test probe_error_after_the_input_limit_reports_truncation ... ok
+test read_error_after_complete_lines_keeps_them_and_drops_nothing ... ok
+test warnings_and_metadata_never_contain_input_text ... ok
+test binary_garbage_never_panics ... ok
+test deterministic_output ... ok
+test arbitrary_bytes_never_panic ... ok
+test tiny_limits_keep_invariants ... ok
+test strace_like_text_never_panics ... ok
+test large_generated_input_completes_quickly ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.57s
+

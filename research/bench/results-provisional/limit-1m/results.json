@@ -1,0 +1,569 @@
+{
+  "format": "runfoil-bench",
+  "format_version": 1,
+  "harness_version": "1.0.0",
+  "provisional": true,
+  "note": "Limit probe: one 1000000-line dataset, 1 measured run, no warm-up, live measurement skipped. Shows that the evidence written by import exceeds the 1 GiB analysis read limit.",
+  "started_at": "2026-12-04T00:56:28Z",
+  "finished_at": "2026-12-04T00:56:52Z",
+  "invocation": {
+    "quick": false,
+    "sizes": [
+      1000000
+    ],
+    "runs": 1,
+    "warmup": 0,
+    "timeout_s": 900,
+    "skip_live": true
+  },
+  "environment": {
+    "os": {
+      "system": "Darwin",
+      "kernel_release": "27.2.0",
+      "name": "macOS",
+      "version": "27.2.1",
+      "build": "26B131"
+    },
+    "arch": "arm64",
+    "cpu": {
+      "model": "Apple M4",
+      "logical_cores": 10,
+      "physical_cores": 10,
+      "performance_cores": 4,
+      "efficiency_cores": 6
+    },
+    "memory_bytes": 17179869184,
+    "python": "3.13.5",
+    "hardware_model": "Mac16,12",
+    "rust": {
+      "rustc_vV": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "release": "1.99.1",
+      "commit_hash": "58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "host": "aarch64-apple-darwin",
+      "llvm": "23.1.1",
+      "toolchain_file_channel": "1.99.1",
+      "binary_rustc_commits": [
+        "58cf8f9c35b355199727627d07ae34a4e2846d67"
+      ],
+      "binary_matches_rustc": true
+    },
+    "release_profile": {
+      "source": "<repo>/Cargo.toml [profile.release]",
+      "settings": {
+        "codegen-units": 1,
+        "lto": "thin"
+      },
+      "note": "keys not listed take Cargo's defaults for the release profile; the harness cannot prove which profile the binary was built with"
+    },
+    "load_average_start": [
+      5.6474609375,
+      5.05712890625,
+      4.89599609375
+    ]
+  },
+  "cli": {
+    "path": "$HOME/.cache/runfoil/target-bench/release/runfoil",
+    "sha256": "e856fa6b07df5281d9b2f491090afe3352b18d38b05b3eefb28ce1a3cb47b267",
+    "bytes": 3852032,
+    "version": "runfoil 0.1.0",
+    "version_json": {
+      "tool": {
+        "name": "runfoil",
+        "version": "0.1.0"
+      },
+      "ruleset_version": "1",
+      "normalization_profile": "runfoil-norm/1",
+      "fingerprint_algorithm": "runfoil-fp/1"
+    },
+    "path_suggests_release_build": true
+  },
+  "measurement": {
+    "tool": "/usr/bin/time -l (maximum resident set size reported in bytes)",
+    "tool_kind": "darwin",
+    "clock": "Python time.perf_counter_ns() in the harness (monotonic), around spawning and reaping the measurement tool",
+    "timing_boundary": "each sample is one whole runfoil process: from just before the harness spawns the measurement tool until the harness has reaped it. Included: starting the time tool and runfoil (exec, dynamic loading), reading every input file, all computation, writing every output (the -o file, or standard output redirected to a file in the work directory) and process exit. Excluded: deleting the previous outputs, hashing outputs, parsing the time report. Inputs are in the OS file cache (written or read moments before).",
+    "time_tool_real_s": "the time tool's own wall-clock figure (10 ms resolution), kept as a cross-check",
+    "warmup_runs": 0,
+    "measured_runs": 1,
+    "order": "round-robin: each round runs every command once, in the order import, verify, graph, diagnose, diff, fingerprint, report, export",
+    "cold_start": "no genuine cold start was measured. Dropping the OS file cache needs root (Linux: sync; echo 3 > /proc/sys/vm/drop_caches; macOS: sudo purge), which the harness never does. The first (warm-up) run of every command is kept separately as `first_run` and is not a cold start: its inputs had just been written or read.",
+    "environment_variables_set": {
+      "SOURCE_DATE_EPOCH": "1796380000",
+      "LC_ALL": "C"
+    }
+  },
+  "generator": {
+    "path": "<repo>/research/lab/scenarios/14-large-trace/generate.py",
+    "sha256": "33258a2b89cd1ec8d1fb8cc7b8dd0502c1b40188c63d1dd492dc0fcfa55d9b52",
+    "seeds": {
+      "left": 1414,
+      "right": 1415
+    },
+    "pinned_sizes": [
+      100000,
+      1000000
+    ],
+    "pinned_seed": 1414
+  },
+  "evidence_read_limit_bytes": 1073741824,
+  "datasets": [
+    {
+      "lines": 1000000,
+      "left": {
+        "seed": 1414,
+        "file": "left.strace",
+        "bytes": 128280635,
+        "sha256": "8a25ed54744aa54e00bf0ea18f446e95b1aff22f7679ed04e0674792323b585a",
+        "generator_stats": {
+          "clone_lines": 1800,
+          "events_if_resumed_lines_merge": 980341,
+          "execve_lines": 1801,
+          "exit_lines": 1801,
+          "failed_syscalls": 27701,
+          "lines": 1000000,
+          "processes": 1801,
+          "resumed_lines": 19659,
+          "seed": 1414,
+          "signal_lines": 1800,
+          "syscall_lines": 957081,
+          "unfinished_lines": 19659
+        },
+        "pinned_sha256_check": "match",
+        "setup": {
+          "import_exit": 0,
+          "import_errors": [],
+          "evidence_bytes": 1100262150,
+          "exceeds_evidence_read_limit": true,
+          "events": 980341,
+          "processes": 1801,
+          "input_lines": 1000000,
+          "counts_source": "import summary on standard error",
+          "inspect_exit": 2,
+          "usable": false,
+          "reason": "evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]"
+        }
+      },
+      "right": {
+        "seed": 1415,
+        "file": "right.strace",
+        "bytes": 128279314,
+        "sha256": "348f8a9fed95ffc6a4645a3d9e83ca0171b7bfa2cd89bb9b8f731de4dc862a47",
+        "generator_stats": {
+          "clone_lines": 1795,
+          "events_if_resumed_lines_merge": 980348,
+          "execve_lines": 1796,
+          "exit_lines": 1796,
+          "failed_syscalls": 27467,
+          "lines": 1000000,
+          "processes": 1796,
+          "resumed_lines": 19652,
+          "seed": 1415,
+          "signal_lines": 1795,
+          "syscall_lines": 957105,
+          "unfinished_lines": 19652
+        },
+        "setup": {
+          "import_exit": 0,
+          "import_errors": [],
+          "evidence_bytes": 1100219997,
+          "exceeds_evidence_read_limit": true,
+          "events": 980348,
+          "processes": 1796,
+          "input_lines": 1000000,
+          "counts_source": "import summary on standard error",
+          "inspect_exit": 2,
+          "usable": false,
+          "reason": "evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]"
+        }
+      }
+    }
+  ],
+  "startup": {
+    "size_lines": null,
+    "command": "startup (--version)",
+    "argv": [
+      "runfoil",
+      "--version"
+    ],
+    "stdout_to": null,
+    "expected_exit": [
+      0
+    ],
+    "input": "none",
+    "events": null,
+    "lines": null,
+    "input_bytes": null,
+    "warmup_runs": 0,
+    "measured_runs": 5,
+    "status": "ok",
+    "elapsed_s": {
+      "n": 5,
+      "median": 0.003995,
+      "min": 0.003734,
+      "max": 0.004633
+    },
+    "time_tool_real_s": {
+      "n": 5,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "user_s": {
+      "n": 5,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "sys_s": {
+      "n": 5,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "max_rss_bytes": {
+      "n": 5,
+      "median": 2752512,
+      "min": 2736128,
+      "max": 2752512
+    },
+    "peak_footprint_bytes": {
+      "n": 5,
+      "median": 1491352,
+      "min": 1474968,
+      "max": 1491352
+    },
+    "first_run": null,
+    "output_bytes": null,
+    "outputs_identical_across_runs": null,
+    "samples": [
+      {
+        "phase": "measured",
+        "round": 1,
+        "elapsed_s": 0.004633,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2736128,
+        "peak_footprint_bytes": 1474968,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      },
+      {
+        "phase": "measured",
+        "round": 2,
+        "elapsed_s": 0.004222,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2752512,
+        "peak_footprint_bytes": 1491352,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      },
+      {
+        "phase": "measured",
+        "round": 3,
+        "elapsed_s": 0.003835,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2736128,
+        "peak_footprint_bytes": 1474968,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      },
+      {
+        "phase": "measured",
+        "round": 4,
+        "elapsed_s": 0.003995,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2752512,
+        "peak_footprint_bytes": 1491352,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      },
+      {
+        "phase": "measured",
+        "round": 5,
+        "elapsed_s": 0.003734,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2752512,
+        "peak_footprint_bytes": 1491352,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      }
+    ],
+    "events_per_s": null,
+    "lines_per_s": null,
+    "input_mib_per_s": null,
+    "us_per_event": null
+  },
+  "results": [
+    {
+      "size_lines": 1000000,
+      "command": "import",
+      "argv": [
+        "runfoil",
+        "import",
+        "strace",
+        "left.strace",
+        "-o",
+        "out/import.json"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "trace",
+      "events": 980341,
+      "lines": 1000000,
+      "input_bytes": 128280635,
+      "warmup_runs": 0,
+      "measured_runs": 1,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 1,
+        "median": 5.594264,
+        "min": 5.594264,
+        "max": 5.594264
+      },
+      "time_tool_real_s": {
+        "n": 1,
+        "median": 5.59,
+        "min": 5.59,
+        "max": 5.59
+      },
+      "user_s": {
+        "n": 1,
+        "median": 4.72,
+        "min": 4.72,
+        "max": 4.72
+      },
+      "sys_s": {
+        "n": 1,
+        "median": 0.31,
+        "min": 0.31,
+        "max": 0.31
+      },
+      "max_rss_bytes": {
+        "n": 1,
+        "median": 2476064768,
+        "min": 2476064768,
+        "max": 2476064768
+      },
+      "peak_footprint_bytes": {
+        "n": 1,
+        "median": 2475411616,
+        "min": 2475411616,
+        "max": 2475411616
+      },
+      "first_run": null,
+      "output_bytes": {
+        "n": 1,
+        "median": 1100262150,
+        "min": 1100262150,
+        "max": 1100262150
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 5.594264,
+          "time_tool_real_s": 5.59,
+          "user_s": 4.72,
+          "sys_s": 0.31,
+          "max_rss_bytes": 2476064768,
+          "peak_footprint_bytes": 2475411616,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1100262150,
+          "output_sha256": "323fb1ac3cf3e369592bad034ad906ddf68268ae7ca87b436d1617cdd8dacec1"
+        }
+      ],
+      "events_per_s": 175240.38908424773,
+      "lines_per_s": 178754.52427700945,
+      "input_mib_per_s": 21.868461497667017,
+      "us_per_event": 5.706447042406673,
+      "rss_per_input_byte": 19.301937256546946,
+      "rss_bytes_per_event": 2525.7178553176905
+    },
+    {
+      "size_lines": 1000000,
+      "command": "verify",
+      "argv": [
+        "runfoil",
+        "verify",
+        "left.json"
+      ],
+      "expected_exit": [
+        0
+      ],
+      "status": "skipped",
+      "reason": "input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+      "samples": []
+    },
+    {
+      "size_lines": 1000000,
+      "command": "graph",
+      "argv": [
+        "runfoil",
+        "graph",
+        "left.json",
+        "--format",
+        "json",
+        "-o",
+        "out/graph.json"
+      ],
+      "expected_exit": [
+        0
+      ],
+      "status": "skipped",
+      "reason": "input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+      "samples": []
+    },
+    {
+      "size_lines": 1000000,
+      "command": "diagnose",
+      "argv": [
+        "runfoil",
+        "diagnose",
+        "left.json",
+        "--format",
+        "json"
+      ],
+      "expected_exit": [
+        0
+      ],
+      "status": "skipped",
+      "reason": "input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+      "samples": []
+    },
+    {
+      "size_lines": 1000000,
+      "command": "diff",
+      "argv": [
+        "runfoil",
+        "diff",
+        "left.json",
+        "right.json",
+        "--format",
+        "json"
+      ],
+      "expected_exit": [
+        1
+      ],
+      "status": "skipped",
+      "reason": "input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]; evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+      "samples": []
+    },
+    {
+      "size_lines": 1000000,
+      "command": "fingerprint",
+      "argv": [
+        "runfoil",
+        "fingerprint",
+        "left.json",
+        "--format",
+        "json"
+      ],
+      "expected_exit": [
+        0
+      ],
+      "status": "skipped",
+      "reason": "input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+      "samples": []
+    },
+    {
+      "size_lines": 1000000,
+      "command": "report",
+      "argv": [
+        "runfoil",
+        "report",
+        "left.json",
+        "--format",
+        "markdown",
+        "-o",
+        "out/report.md"
+      ],
+      "expected_exit": [
+        0
+      ],
+      "status": "skipped",
+      "reason": "input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+      "samples": []
+    },
+    {
+      "size_lines": 1000000,
+      "command": "export",
+      "argv": [
+        "runfoil",
+        "export",
+        "left.json",
+        "-o",
+        "out/export.jsonl"
+      ],
+      "expected_exit": [
+        0
+      ],
+      "status": "skipped",
+      "reason": "input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+      "samples": []
+    }
+  ],
+  "scaling": [],
+  "live_overhead": {
+    "status": "unavailable",
+    "reason": "skipped (--skip-live)",
+    "doctor": null,
+    "probe": null,
+    "workloads": [],
+    "method": "the same benign workload is timed directly and under `runfoil capture` with the same measurement tool, working directory and environment, interleaved run by run; capture time includes tracing, the import of the trace and writing the evidence bundle; capture.live.wall_time_ms (launch to tracer exit) is read from the evidence",
+    "linux_commands": [
+      "# On Linux with strace installed and ptrace permitted (check: runfoil doctor):",
+      "W=$(mktemp -d) && cd \"$W\"",
+      "LOOP='i=0; while [ \"$i\" -lt 20000 ]; do : > bench-io.tmp; i=$((i+1)); done; rm -f bench-io.tmp'",
+      "# direct: 1 warm-up + 5 measured runs",
+      "for r in 0 1 2 3 4 5; do /usr/bin/time -v /bin/sh -c \"$LOOP\" 2>&1 | grep -E 'Elapsed|Maximum resident'; done",
+      "# under capture: 1 warm-up + 5 measured runs (same workload, same directory)",
+      "for r in 0 1 2 3 4 5; do rm -f cap.json cap.json.manifest.json; /usr/bin/time -v runfoil capture -o cap.json -- /bin/sh -c \"$LOOP\" 2>&1 | grep -E 'Elapsed|Maximum resident|capture finished|wrote evidence'; done",
+      "runfoil inspect cap.json --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"live\"][\"wall_time_ms\"])'",
+      "# or let the harness do all of it: research/bench/run-bench.sh --cli \"$(command -v runfoil)\" --out results"
+    ]
+  },
+  "failures": [
+    "1000000 verify: skipped: input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+    "1000000 graph: skipped: input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+    "1000000 diagnose: skipped: input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+    "1000000 diff: skipped: input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]; evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+    "1000000 fingerprint: skipped: input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+    "1000000 report: skipped: input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]",
+    "1000000 export: skipped: input evidence unusable: evidence refused by `runfoil inspect`: exit 2 error[unreadable_input]"
+  ],
+  "load_average_end": [
+    4.8271484375,
+    4.9072265625,
+    4.84521484375
+  ],
+  "flags": []
+}

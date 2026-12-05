@@ -1,0 +1,58 @@
+{
+  "_comment": "Hand-written labels for the synthetic acceptance fixtures. Written before any analyzer existed. Line numbers are 1-based lines of the raw fixture files. The harness owns these names; product code must never reference them.",
+  "dummy_secret": "RUNFOIL_DUMMY_SECRET_7f3a9c",
+  "fixtures": {
+    "notewell-good.strace": {
+      "provenance": "synthetic: hand-written in strace 6.x '-f -ttt -T -y' output syntax; no real host trace",
+      "role": "known-good run",
+      "root_exit_code": 0,
+      "secret_lines": [1, 12, 20],
+      "observations": [
+        {"line": 1, "syscall": "execve", "target": "/usr/local/bin/notewell", "outcome": "completed"},
+        {"line": 11, "syscall": "openat", "target": "/etc/notewell/notewell.conf", "outcome": "completed"},
+        {"line": 14, "syscall": "newfstatat", "target": "/home/alice/.notewell.local.conf", "outcome": "failed", "errno": "ENOENT", "label": "optional probe; startup succeeds (negative control)"},
+        {"line": 16, "syscall": "write", "target": "/var/lib/notewell/daily.db", "outcome": "completed", "label": "confirmed write of 29 bytes"},
+        {"line": 19, "syscall": "connect", "target": "127.0.0.1:7070", "outcome": "completed"},
+        {"line": 22, "syscall": "clone", "outcome": "completed", "label": "spawns child pid 4243"},
+        {"lines": [23, 29], "syscall": "wait4", "outcome": "completed", "label": "unfinished/resumed pair -> one event with two spans"},
+        {"line": 24, "syscall": "execve", "target": "/usr/bin/gzip", "outcome": "completed", "label": "expected child, parent is the line-1 process"},
+        {"line": 25, "syscall": "openat", "target": "/var/lib/notewell/daily.db.gz", "outcome": "completed", "label": "O_CREAT|O_EXCL success establishes a new file"},
+        {"line": 28, "kind": "exit", "exit_code": 0, "label": "child exit"},
+        {"line": 33, "kind": "exit", "exit_code": 0, "label": "root exit"}
+      ]
+    },
+    "notewell-good-renumbered.strace": {
+      "provenance": "synthetic: derived from notewell-good.strace with different PIDs (7001/7002), timestamps +86400.5 s, descriptors renumbered 3->6, 4->8, 5->9, different pointers and ephemeral port",
+      "role": "equivalent to the known-good run; must produce no baseline deviations and an identical fingerprint",
+      "root_exit_code": 0
+    },
+    "notewell-changed.strace": {
+      "provenance": "synthetic: hand-written in strace 6.x '-f -ttt -T -y' output syntax; no real host trace",
+      "role": "changed run",
+      "root_exit_code": 78,
+      "secret_lines": [1],
+      "observations": [
+        {"line": 11, "syscall": "openat", "target": "/etc/notewell/notewell.conf", "outcome": "failed", "errno": "ENOENT", "label": "failed configuration open"},
+        {"line": 12, "syscall": "newfstatat", "target": "/home/alice/.notewell.local.conf", "outcome": "failed", "errno": "ENOENT"},
+        {"line": 13, "syscall": "clone", "outcome": "completed", "label": "spawns child pid 4311"},
+        {"lines": [14, 21], "syscall": "wait4", "outcome": "completed"},
+        {"line": 15, "syscall": "execve", "target": "/usr/bin/logger", "outcome": "completed", "label": "extra benign child execution"},
+        {"line": 17, "syscall": "connect", "target": "/dev/log", "outcome": "completed"},
+        {"line": 23, "syscall": "write", "target": "fd 2 (/dev/pts/0)", "outcome": "completed", "label": "error message to stderr (payload redacted)"},
+        {"line": 25, "kind": "exit", "exit_code": 78, "label": "root exit, non-zero"}
+      ],
+      "expected_vs_good": {
+        "added": [{"kind": "exec", "target": "/usr/bin/logger"}],
+        "modified": [{"target": "/etc/notewell/notewell.conf", "from": "completed", "to": "failed", "errno": "ENOENT"}]
+      },
+      "expected_diagnosis": {
+        "target": "/etc/notewell/notewell.conf",
+        "errno": "ENOENT",
+        "outcome": "failed",
+        "observation_confidence": "verified",
+        "root_cause_confidence_one_of": ["correlated", "hypothesis"],
+        "root_cause_allowed_because": "no later successful open of an alternative configuration, followed by a stderr write and exit status 78"
+      }
+    }
+  }
+}

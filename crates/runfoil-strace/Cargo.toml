@@ -1,0 +1,24 @@
+[package]
+name = "runfoil-strace"
+description = "Runfoil strace library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+runfoil-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+# Tests verify every imported document with the real verifier (no cycle: runfoil-evidence
+# depends on runfoil-core only).
+runfoil-evidence = { workspace = true }
+tempfile = { workspace = true }
+proptest = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

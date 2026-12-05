@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 90fe01572f3814c930e78a1546f8aa1660e62d8c6c4845aa45df602fb5f9e26a # shrinks to steps = [Connect(4, true), Read(4), SoError(4, true)], max_fds = 1

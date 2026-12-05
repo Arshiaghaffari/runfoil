@@ -1,0 +1,10 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 2d018c116da3dadf26b9d26bf611a2745c3941d970e0ac8995cbcab60283a059 # shrinks to parts = []
+cc 16e5216dc25f8214452f1c509f9037a7f5fc6f2d06087811d027df67373903d2 # shrinks to parts = [], limits = ParseLimits { max_input_bytes: 1, max_line_bytes: 1, max_events: 0, max_pending_calls: 0, max_processes: 0, max_nesting: 0, max_elements: 0, max_string_bytes: 0, max_warnings: 0, max_evidence_bytes: 805306368 }
+cc 4024d43caf53371a6bb3913f3e1b7f0e7924cf1cdd5c2608d54acffa9b984797 # shrinks to bytes = []
+cc 93d3268e1ad6e3d3fc704431e98e9bc9073cd5b914b7796d083a5e1483537b71 # shrinks to parts = ["+++ killed by SIGKILL (core dumped) +++", "\n"], limits = ParseLimits { max_input_bytes: 40, max_line_bytes: 39, max_events: 1, max_pending_calls: 0, max_processes: 1, max_nesting: 0, max_elements: 0, max_string_bytes: 0, max_warnings: 0, max_evidence_bytes: 805306368 }

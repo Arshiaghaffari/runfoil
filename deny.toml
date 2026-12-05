@@ -1,0 +1,77 @@
+# cargo-deny policy for the Runfoil workspace (written for cargo-deny 0.22.3).
+#
+#   cargo deny --locked check                  # advisories, bans, licenses, sources
+#   cargo deny --locked check licenses bans sources   # offline-friendly subset
+#
+# Results, tool versions and blind spots are recorded in docs/engineering/SUPPLY_CHAIN.md.
+#
+# The workspace crates declare "MIT OR Apache-2.0" (LICENSE-MIT, LICENSE-APACHE) and are
+# license-checked like every dependency ([licenses.private] ignore = false).
+
+[graph]
+# Check every target cargo resolves dependencies for, not only the build host.
+targets = []
+all-features = true
+no-default-features = false
+
+[output]
+feature-depth = 1
+
+[advisories]
+# RustSec advisory database (fetched into $CARGO_HOME/advisory-dbs).
+# Vulnerabilities are always errors. Unmaintained and unsound notices are reported for
+# every crate in the graph, and yanked versions are errors.
+unmaintained = "all"
+unsound = "all"
+yanked = "deny"
+# No advisory is ignored. Adding one requires a reason and an entry in SUPPLY_CHAIN.md.
+ignore = []
+
+[licenses]
+# Permissive licenses only. An SPDX `A OR B` expression passes when one branch is allowed;
+# `A AND B` needs both. Licenses found in Cargo.lock on 2026-12-04 are listed in
+# docs/engineering/SUPPLY_CHAIN.md.
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+]
+confidence-threshold = 0.93
+exceptions = []
+# Allowing a common permissive license that no current dependency uses is not an error.
+unused-allowed-license = "allow"
+
+[licenses.private]
+# Workspace crates are publish = false and declare "MIT OR Apache-2.0" (LICENSE-MIT,
+# LICENSE-APACHE). Check them like every third-party crate instead of ignoring them.
+ignore = false
+registries = []
+
+[bans]
+# Duplicate versions are reported, not fatal: they cost build time and binary size but
+# are not by themselves a vulnerability.
+multiple-versions = "warn"
+# Version wildcards are not allowed for registry dependencies; workspace path
+# dependencies of private crates are fine.
+wildcards = "deny"
+allow-wildcard-paths = true
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+allow = []
+deny = []
+skip = []
+skip-tree = []
+
+[sources]
+# crates.io only: no other registry, no git dependencies.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

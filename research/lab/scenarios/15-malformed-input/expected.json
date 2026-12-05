@@ -1,0 +1,262 @@
+{
+  "id": "15",
+  "title": "malformed-input",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax, deliberately corrupted; bytes produced by make_input.py",
+  "inputs": [
+    "input.strace"
+  ],
+  "mode": "malformed",
+  "assertion": "Malformed input yields controlled errors or partial evidence with stable accounting and bounded diagnostics.",
+  "expected": {
+    "exit_code": 0,
+    "parse": "partial",
+    "capture": "complete",
+    "capture_note": "per CONTRACTS.md capture is partial only for truncation, a limit stop, an unfinished call at EOF or a process without exit; none applies (the line-11 unfinished call is finalized by the mismatched resume at line 12, pid 4515 exits at line 22)",
+    "accounting_identity": true,
+    "warnings_bounded": true,
+    "lines_malformed_at_least": 2,
+    "lines_dropped_at_least": 1,
+    "input": {
+      "bytes": 71837,
+      "sha256": "49d5da0cdacc297b19671ec0112bd5905efc3fa4df7a281d052d0d072ee4fb9e",
+      "input_lines": 22,
+      "final_line_has_newline": true
+    },
+    "accounting": {
+      "input_lines": 22,
+      "blank_lines": 1,
+      "lines_malformed_at_least": 2,
+      "lines_malformed_at_most": 7,
+      "lines_dropped_at_least": 1,
+      "events_unknown_syscall_at_least": 2,
+      "events_partial_at_least": 3,
+      "truncated": false,
+      "stop_reason": "eof",
+      "identity": "input_lines == blank_lines + lines_parsed + tracer_message_lines + lines_malformed + lines_dropped"
+    },
+    "line_expectations": [
+      {
+        "line": 1,
+        "class": "parsed",
+        "syscall": "execve",
+        "target": "/usr/bin/scrapyard",
+        "outcome": "completed"
+      },
+      {
+        "line": 2,
+        "class": "parsed",
+        "syscall": "brk"
+      },
+      {
+        "line": 3,
+        "class": "parsed",
+        "syscall": "openat",
+        "target": "/etc/scrapyard/scrapyard.conf",
+        "outcome": "completed"
+      },
+      {
+        "line": 4,
+        "class": "malformed",
+        "what": "garbage text, no task prefix or call syntax"
+      },
+      {
+        "line": 5,
+        "class_one_of": [
+          "parsed",
+          "malformed"
+        ],
+        "preferred": "parsed",
+        "syscall": "read",
+        "what": "raw bytes 0xFF 0xFE inside the quoted buffer (invalid UTF-8)",
+        "note": "if parsed: buffer kept as bytes/hex or redacted to its length, never as lossy text; return 8 matches the decoded length"
+      },
+      {
+        "line": 6,
+        "class": "parsed",
+        "syscall": "close"
+      },
+      {
+        "line": 7,
+        "class": "blank"
+      },
+      {
+        "line": 8,
+        "class_one_of": [
+          "malformed",
+          "partial_event"
+        ],
+        "what": "unbalanced parenthesis (missing ')')",
+        "must_not": {
+          "outcome": "completed",
+          "target": "/etc/scrapyard/rules.d"
+        }
+      },
+      {
+        "line": 9,
+        "class_one_of": [
+          "malformed",
+          "partial_event"
+        ],
+        "what": "unbalanced quote",
+        "must_not": {
+          "outcome": "failed",
+          "errno": "ENOENT",
+          "target": "/etc/scrapyard/extra.conf"
+        }
+      },
+      {
+        "line": 10,
+        "class": "partial_event",
+        "syscall": "read",
+        "notes_include": [
+          "orphan_resume"
+        ],
+        "what": "resumed line with no matching unfinished call",
+        "outcome_one_of": [
+          "unknown",
+          "completed"
+        ]
+      },
+      {
+        "line": 11,
+        "class": "partial_event",
+        "syscall": "read",
+        "outcome": "attempted",
+        "notes_include": [
+          "mismatched_resume"
+        ],
+        "what": "unfinished read finalized when the next line resumes a different call"
+      },
+      {
+        "line": 12,
+        "class": "partial_event",
+        "syscall": "write",
+        "notes_include": [
+          "orphan_resume"
+        ],
+        "what": "resume name mismatch (write vs pending read)"
+      },
+      {
+        "line": 13,
+        "class_one_of": [
+          "partial_event",
+          "malformed",
+          "parsed"
+        ],
+        "class_note": "parsed added by the lab runner author: the line is a complete record (closing parenthesis, return 0, duration); docs/EVIDENCE_MODEL.md states that limit-caused argument losses add the args_truncated note without making the event partial, so a kept event with truncated arguments is a complete (parsed) event; see research/lab/README.md",
+        "syscall": "ioctl",
+        "what": "argument nested 40 levels (limit max_nesting = 16)",
+        "note": "must not recurse past the bound; if an event is kept its args are marked truncated"
+      },
+      {
+        "line": 14,
+        "class": "parsed",
+        "syscall": "frobnicate_widgets",
+        "unknown_syscall": true
+      },
+      {
+        "line": 15,
+        "class": "parsed",
+        "syscall": "syscall_0x1c7",
+        "unknown_syscall": true,
+        "errno": "ENOSYS"
+      },
+      {
+        "line": 16,
+        "class": "malformed",
+        "what": "punctuation garbage"
+      },
+      {
+        "line": 17,
+        "class_one_of": [
+          "parsed",
+          "malformed"
+        ],
+        "what": "NUL byte inside a quoted path",
+        "note": "if parsed, the NUL must be escaped/sanitized in every rendered output"
+      },
+      {
+        "line": 18,
+        "class_one_of": [
+          "parsed",
+          "malformed"
+        ],
+        "preferred": "parsed",
+        "syscall": "getuid",
+        "what": "CRLF terminator"
+      },
+      {
+        "line": 19,
+        "class": "dropped",
+        "warning": "line_too_long",
+        "bytes": 70077,
+        "what": "line longer than max_line_bytes (65536); bytes still hashed and counted"
+      },
+      {
+        "line": 20,
+        "class": "parsed",
+        "syscall": "write",
+        "outcome": "completed"
+      },
+      {
+        "line": 21,
+        "class": "parsed",
+        "syscall": "exit_group",
+        "outcome": "attempted"
+      },
+      {
+        "line": 22,
+        "class": "parsed",
+        "kind": "exit",
+        "exit_code": 0
+      }
+    ],
+    "process_count": 1,
+    "root_exit_code": 0,
+    "warnings": {
+      "retained_at_most": 100,
+      "total_at_least": 6,
+      "codes_should_include": [
+        "line_too_long"
+      ],
+      "must_not_contain_input_text": true,
+      "must_not_contain": [
+        "LAB15_GARBAGE_TOKEN",
+        "DEADBEEF",
+        "frobnicate",
+        "AAAAAAAAAAAAAAAA",
+        "rules.d",
+        "extra.conf"
+      ]
+    },
+    "evidence_must_not_contain": [
+      "LAB15_GARBAGE_TOKEN",
+      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    ],
+    "stable": {
+      "two_imports_byte_identical": true,
+      "verify_status": "pass"
+    },
+    "must_not": [
+      {
+        "crash": true
+      },
+      {
+        "exit_code_nonzero": true
+      },
+      {
+        "panic_or_stack_overflow": true
+      },
+      {
+        "line": 19,
+        "stored_payload": true
+      },
+      {
+        "category": "abnormal_termination"
+      },
+      {
+        "claim": "compromise"
+      }
+    ]
+  }
+}

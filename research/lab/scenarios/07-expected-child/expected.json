@@ -1,0 +1,189 @@
+{
+  "id": "07",
+  "title": "expected-child",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "input.strace"
+  ],
+  "mode": "single",
+  "assertion": "An expected child process is reported with correct observed identity and lineage.",
+  "expected": {
+    "root_exit_code": 0,
+    "coverage": "complete",
+    "parse": "complete",
+    "process_count": 2,
+    "processes": [
+      {
+        "pid": 3701,
+        "executable": "/usr/bin/inkwarden",
+        "role": "/usr/bin/inkwarden",
+        "parent": null,
+        "parent_relation": "unknown",
+        "tasks": [
+          3701,
+          3702
+        ],
+        "exit_code": 0,
+        "exit_line": 60
+      },
+      {
+        "pid": 3703,
+        "executable": "/usr/lib/inkwarden/inkwarden-render",
+        "role": "/usr/bin/inkwarden>/usr/lib/inkwarden/inkwarden-render",
+        "exe_chain": [
+          "/usr/bin/inkwarden",
+          "/usr/lib/inkwarden/inkwarden-render"
+        ],
+        "parent_pid": 3701,
+        "parent_relation": "direct",
+        "parent_event_lines": [
+          32,
+          34
+        ],
+        "first_line": 33,
+        "exec_line": 36,
+        "exit_code": 0,
+        "exit_line": 55
+      }
+    ],
+    "events": [
+      {
+        "line": 1,
+        "syscall": "execve",
+        "target": "/usr/bin/inkwarden",
+        "outcome": "completed"
+      },
+      {
+        "line": 22,
+        "syscall": "clone3",
+        "outcome": "completed",
+        "flags_include": "CLONE_THREAD",
+        "returns": 3702,
+        "note": "creates a thread of the same process, not a process"
+      },
+      {
+        "line": 25,
+        "syscall": "openat",
+        "target": "/var/lib/inkwarden/queue",
+        "outcome": "completed",
+        "note": "performed by task 3702; attributed to the pid-3701 process"
+      },
+      {
+        "line": 29,
+        "syscall": "exit",
+        "outcome": "attempted",
+        "note": "thread exit, not a process exit"
+      },
+      {
+        "lines": [
+          24,
+          31
+        ],
+        "syscall": "futex",
+        "outcome": "completed",
+        "note": "one event, two spans"
+      },
+      {
+        "lines": [
+          32,
+          34
+        ],
+        "syscall": "clone",
+        "outcome": "completed",
+        "returns": 3703,
+        "note": "child task 3703 prints line 33 before the parent's clone returns; the link must still be direct"
+      },
+      {
+        "lines": [
+          35,
+          56
+        ],
+        "syscall": "wait4",
+        "outcome": "completed",
+        "returns": 3703
+      },
+      {
+        "line": 36,
+        "syscall": "execve",
+        "target": "/usr/lib/inkwarden/inkwarden-render",
+        "outcome": "completed"
+      },
+      {
+        "line": 51,
+        "syscall": "openat",
+        "target": "/var/lib/inkwarden/out/page.svg",
+        "outcome": "completed",
+        "op": "create_or_truncate",
+        "note": "O_CREAT|O_TRUNC without O_EXCL: created or truncated (unknown which)"
+      },
+      {
+        "line": 52,
+        "syscall": "write",
+        "target": "/var/lib/inkwarden/out/page.svg",
+        "outcome": "completed",
+        "bytes": 42
+      },
+      {
+        "line": 55,
+        "kind": "exit",
+        "pid": 3703,
+        "exit_code": 0
+      },
+      {
+        "line": 60,
+        "kind": "exit",
+        "pid": 3701,
+        "exit_code": 0
+      }
+    ],
+    "diagnoses": [],
+    "must_not": [
+      {
+        "process_for_pid": 3702,
+        "note": "the CLONE_THREAD task must be a task of the root process, not a separate process instance"
+      },
+      {
+        "process_count": 3
+      },
+      {
+        "pid": 3703,
+        "parent_relation": "unknown"
+      },
+      {
+        "pid": 3703,
+        "parent_pid_not": 3701
+      },
+      {
+        "line": 30,
+        "kind": "process_exit",
+        "note": "thread exit must not terminate or create a process instance"
+      },
+      {
+        "claim": "new_file",
+        "target": "/var/lib/inkwarden/out/page.svg",
+        "note": "O_CREAT without O_EXCL does not establish a new file"
+      },
+      {
+        "category": "failed_child_initialization"
+      },
+      {
+        "claim": "compromise"
+      },
+      {
+        "claim": "malicious"
+      },
+      {
+        "claim": "intrusion"
+      },
+      {
+        "claim": "attack"
+      },
+      {
+        "claim": "backdoor"
+      },
+      {
+        "claim": "exploit"
+      }
+    ]
+  }
+}

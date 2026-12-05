@@ -1,0 +1,1193 @@
+
+=== source identity
+expected cb0a379544c94bb072650eabf98d6863af07da61
+current  cb0a379544c94bb072650eabf98d6863af07da61
+57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2  Cargo.lock
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+cargo 1.99.1 (5f94df478 2026-08-27)
+
+=== licensed-attempt: scripts/package.sh --target-dir ~/.cache/runfoil/target-final --out <scratch>/rel/dist-licensed-attempt --source-id cb0a379544c94bb072650eabf98d6863af07da61 --strict
+BLOCKED: no license: the source tree has no accepted LICENSE file, so there is no permission to redistribute Runfoil.
+Choosing a license is a maintainer decision. To build an archive for local verification only, pass --local-unlicensed.
+[licensed-attempt] exit 3
+
+=== package-host: scripts/package.sh --target-dir ~/.cache/runfoil/target-final --out <scratch>/rel/dist-host --local-unlicensed --source-id cb0a379544c94bb072650eabf98d6863af07da61 --strict
+runfoil_archive: warning: third-party component jsonschema-regex 0.64.1 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/jsonschema-regex-0.64.1/
+runfoil_archive: warning: third-party component jsonschema-value 0.64.1 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/jsonschema-value-0.64.1/
+runfoil_archive: warning: third-party component uuid-simd 0.8.0 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/uuid-simd-0.8.0/
+runfoil_archive: warning: third-party component vsimd 0.8.0 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/vsimd-0.8.0/
+runfoil_archive: warning: third-party component addr2line 0.27.1 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/addr2line-0.27.1/
+runfoil_archive: warning: third-party component adler2 unrecorded (the toolchain's rlib names no version) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/adler2/
+runfoil_archive: warning: third-party component memchr 2.8.3 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/memchr-2.8.3/
+runfoil_archive: warning: third-party component miniz-oxide 0.9.1 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/miniz-oxide-0.9.1/
+runfoil_archive: warning: third-party component object unrecorded (the toolchain's rlib names no version) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/object/
+archive:  runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz
+sha256:   95ac1ee1c60afc665086e109c3ceb4920c4b320f1c1686b34feb59d3c6d122c1
+bytes:    4356011
+members:  64 files, 11 directories
+checksum: runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz.sha256
+receipt:  receipt.json
+source:   git-tree:cb0a379544c94bb072650eabf98d6863af07da61
+SOURCE_DATE_EPOCH: 1796342400 (default)
+status:   LOCAL VERIFICATION ONLY - no license, not redistributable (release blocker)
+[package-host] exit 0
+
+=== package-musl: scripts/package.sh --target-dir ~/.cache/runfoil/target-final --target x86_64-unknown-linux-musl --out <scratch>/rel/dist-musl --local-unlicensed --source-id cb0a379544c94bb072650eabf98d6863af07da61 --strict
+runfoil_archive: warning: third-party component jsonschema-regex 0.64.1 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/jsonschema-regex-0.64.1/
+runfoil_archive: warning: third-party component jsonschema-value 0.64.1 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/jsonschema-value-0.64.1/
+runfoil_archive: warning: third-party component uuid-simd 0.8.0 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/uuid-simd-0.8.0/
+runfoil_archive: warning: third-party component vsimd 0.8.0 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/vsimd-0.8.0/
+runfoil_archive: warning: third-party component addr2line 0.27.1 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/addr2line-0.27.1/
+runfoil_archive: warning: third-party component adler2 unrecorded (the toolchain's rlib names no version) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/adler2/
+runfoil_archive: warning: third-party component memchr 2.8.3 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/memchr-2.8.3/
+runfoil_archive: warning: third-party component miniz-oxide 0.9.1 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/miniz-oxide-0.9.1/
+runfoil_archive: warning: third-party component object unrecorded (the toolchain's rlib names no version) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/object/
+runfoil_archive: warning: third-party component musl libc (self-contained libc.a) as shipped with rustc 1.99.1 (58cf8f9c3 2026-10-13) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/musl/
+runfoil_archive: warning: third-party component LLVM libunwind (self-contained libunwind.a) as shipped with rustc 1.99.1 (58cf8f9c3 2026-10-13) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/libunwind/
+runfoil_archive: warning: bin/runfoil does not run on this host; release notes not cross-checked
+archive:  runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz
+sha256:   f575ab875b6a8ab07089c1a9f55cf18dc0fc16bd76ccd7478f29ca65467eb2e1
+bytes:    4974294
+members:  64 files, 11 directories
+checksum: runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz.sha256
+receipt:  receipt.json
+source:   git-tree:cb0a379544c94bb072650eabf98d6863af07da61
+SOURCE_DATE_EPOCH: 1796342400 (default)
+status:   LOCAL VERIFICATION ONLY - no license, not redistributable (release blocker)
+[package-musl] exit 0
+total 8568
+-rw-r--r--  1 <user>  wheel    23175 Dec  4 23:25 receipt.json
+-rw-r--r--  1 <user>  wheel  4356011 Dec  4 23:25 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz
+-rw-r--r--  1 <user>  wheel      125 Dec  4 23:25 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz.sha256
+95ac1ee1c60afc665086e109c3ceb4920c4b320f1c1686b34feb59d3c6d122c1  runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz
+total 9776
+-rw-r--r--  1 <user>  wheel    24099 Dec  4 23:25 receipt.json
+-rw-r--r--  1 <user>  wheel  4974294 Dec  4 23:25 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz
+-rw-r--r--  1 <user>  wheel      130 Dec  4 23:25 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz.sha256
+f575ab875b6a8ab07089c1a9f55cf18dc0fc16bd76ccd7478f29ca65467eb2e1  runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz
+
+=== clean source from git archive of cb0a379544c94bb072650eabf98d6863af07da61
+clean tree cb0a379544c94bb072650eabf98d6863af07da61
+clean tree matches
+
+=== rebuild-host: scripts/build-release.sh --target-dir <scratch>/rel/clean/target
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.3
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling typenum v1.20.1
+   Compiling itoa v1.0.19
+   Compiling const-oid v0.10.3
+   Compiling autocfg v1.5.1
+   Compiling getrandom v0.4.3
+   Compiling heck v0.5.0
+   Compiling zerocopy v0.8.66
+   Compiling version_check v0.9.5
+   Compiling utf8parse v0.2.2
+   Compiling regex-syntax v0.8.12
+   Compiling once_cell v1.21.4
+   Compiling num-traits v0.2.19
+   Compiling parking_lot_core v0.9.12
+   Compiling ahash v0.8.15
+   Compiling hybrid-array v0.4.15
+   Compiling ref-cast v1.0.27
+   Compiling anstyle-parse v1.0.1
+   Compiling aho-corasick v1.1.5
+   Compiling syn v3.0.10
+   Compiling anstyle-query v1.1.6
+   Compiling cpufeatures v0.3.1
+   Compiling errno v0.3.15
+   Compiling scopeguard v1.2.0
+   Compiling smallvec v1.16.6
+   Compiling colorchoice v1.0.6
+   Compiling anstyle v1.0.15
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling lock_api v0.4.14
+   Compiling anstream v1.0.1
+   Compiling syn v2.0.119
+   Compiling borrow-or-share v0.2.4
+   Compiling equivalent v1.0.3
+   Compiling signal-hook v0.4.6
+   Compiling strsim v0.11.1
+   Compiling foldhash v0.2.0
+   Compiling digest v0.11.3
+   Compiling allocator-api2 v0.2.22
+   Compiling sha2 v0.11.3
+   Compiling jsonschema-value v0.64.1
+   Compiling rustix v1.1.6
+   Compiling bit-vec v0.8.0
+   Compiling regex-automata v0.4.19
+   Compiling unicode-general-category v1.1.0
+   Compiling clap_lex v1.1.2
+   Compiling clap_builder v4.6.10
+   Compiling bit-set v0.8.0
+   Compiling hashbrown v0.17.2
+   Compiling parking_lot v0.12.5
+   Compiling strum_macros v0.28.0
+   Compiling num-integer v0.1.47
+   Compiling signal-hook-registry v1.4.8
+   Compiling bytecount v0.6.9
+   Compiling outref v0.5.2
+   Compiling percent-encoding v2.3.2
+   Compiling micromap v0.3.0
+   Compiling num-cmp v0.1.0
+   Compiling bitflags v2.13.2
+   Compiling serde_derive v1.0.229
+   Compiling ref-cast-impl v1.0.27
+   Compiling clap_derive v4.6.9
+   Compiling vsimd v0.8.0
+   Compiling uuid-simd v0.8.0
+   Compiling num-bigint v0.4.8
+   Compiling jsonschema-regex v0.64.1
+   Compiling fastrand v2.5.0
+   Compiling data-encoding v2.11.1
+   Compiling strum v0.28.0
+   Compiling tempfile v3.27.0
+   Compiling fancy-regex v0.20.2
+   Compiling regex v1.13.2
+   Compiling clap v4.6.10
+   Compiling clap_complete v4.6.12
+   Compiling runfoil-core v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-core)
+   Compiling fluent-uri v0.4.1
+   Compiling email_address v0.2.10
+   Compiling referencing v0.64.1
+   Compiling jsonschema v0.64.1
+   Compiling runfoil-runtime v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-runtime)
+   Compiling runfoil-strace v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-strace)
+   Compiling runfoil-evidence v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-evidence)
+   Compiling runfoil-capture v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-capture)
+   Compiling runfoil-compare v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-compare)
+   Compiling runfoil-analysis v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-analysis)
+   Compiling runfoil-report v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-report)
+   Compiling runfoil v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-cli)
+   Compiling runfoil-acceptance v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-acceptance)
+    Finished `release` profile [optimized] target(s) in 42.87s
+build-release: runfoil sha256 59f8fbb03e9f6fdc0ef06a3a4ec78dc27cef14eef4fef53c0df99cd25c429bbc
+build-release: runfoil-acceptance sha256 ab7cc79c87a0998c08183bc37d29d18e0f61e48eb8321376c914c9f470ef0ae3
+[rebuild-host] exit 0
+
+=== rebuild-musl: scripts/build-release.sh --target-dir <scratch>/rel/clean/target --target x86_64-unknown-linux-musl
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.3
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling typenum v1.20.1
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling const-oid v0.10.3
+   Compiling cpufeatures v0.3.1
+   Compiling autocfg v1.5.1
+   Compiling heck v0.5.0
+   Compiling getrandom v0.4.3
+   Compiling version_check v0.9.5
+   Compiling zerocopy v0.8.66
+   Compiling parking_lot_core v0.9.12
+   Compiling ref-cast v1.0.27
+   Compiling num-traits v0.2.19
+   Compiling ahash v0.8.15
+   Compiling once_cell v1.21.4
+   Compiling hybrid-array v0.4.15
+   Compiling regex-syntax v0.8.12
+   Compiling utf8parse v0.2.2
+   Compiling syn v3.0.10
+   Compiling anstyle-parse v1.0.1
+   Compiling aho-corasick v1.1.5
+   Compiling anstyle v1.0.15
+   Compiling smallvec v1.16.6
+   Compiling scopeguard v1.2.0
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle-query v1.1.6
+   Compiling colorchoice v1.0.6
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling anstream v1.0.1
+   Compiling lock_api v0.4.14
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling equivalent v1.0.3
+   Compiling jsonschema-value v0.64.1
+   Compiling clap_lex v1.1.2
+   Compiling rustix v1.1.6
+   Compiling signal-hook v0.4.6
+   Compiling foldhash v0.2.0
+   Compiling allocator-api2 v0.2.22
+   Compiling digest v0.11.3
+   Compiling borrow-or-share v0.2.4
+   Compiling sha2 v0.11.3
+   Compiling strsim v0.11.1
+   Compiling bit-vec v0.8.0
+   Compiling unicode-general-category v1.1.0
+   Compiling regex-automata v0.4.19
+   Compiling bit-set v0.8.0
+   Compiling clap_builder v4.6.10
+   Compiling hashbrown v0.17.2
+   Compiling parking_lot v0.12.5
+   Compiling strum_macros v0.28.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling serde_derive v1.0.229
+   Compiling ref-cast-impl v1.0.27
+   Compiling clap_derive v4.6.9
+   Compiling num-integer v0.1.47
+   Compiling linux-raw-sys v0.12.1
+   Compiling outref v0.5.2
+   Compiling percent-encoding v2.3.2
+   Compiling num-cmp v0.1.0
+   Compiling bitflags v2.13.2
+   Compiling vsimd v0.8.0
+   Compiling micromap v0.3.0
+   Compiling bytecount v0.6.9
+   Compiling uuid-simd v0.8.0
+   Compiling num-bigint v0.4.8
+   Compiling jsonschema-regex v0.64.1
+   Compiling fastrand v2.5.0
+   Compiling strum v0.28.0
+   Compiling data-encoding v2.11.1
+   Compiling regex v1.13.2
+   Compiling fancy-regex v0.20.2
+   Compiling clap v4.6.10
+   Compiling clap_complete v4.6.12
+   Compiling tempfile v3.27.0
+   Compiling runfoil-core v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-core)
+   Compiling fluent-uri v0.4.1
+   Compiling email_address v0.2.10
+   Compiling referencing v0.64.1
+   Compiling jsonschema v0.64.1
+   Compiling runfoil-runtime v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-runtime)
+   Compiling runfoil-strace v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-strace)
+   Compiling runfoil-evidence v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-evidence)
+   Compiling runfoil-capture v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-capture)
+   Compiling runfoil-compare v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-compare)
+   Compiling runfoil-analysis v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-analysis)
+   Compiling runfoil-report v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-report)
+   Compiling runfoil v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-cli)
+   Compiling runfoil-acceptance v0.1.0 (<scratch>/rel/clean/src/crates/runfoil-acceptance)
+    Finished `release` profile [optimized] target(s) in 44.52s
+build-release: runfoil sha256 1254ab978922e6444e242cda1ee5f68bf5e04205fae37682b296e35a655fc42f
+build-release: runfoil-acceptance sha256 e891eca2bf527a6d601f1bc0d82a9299fc8d38dfb5f3acf50ed99751ae90f85e
+[rebuild-musl] exit 0
+
+=== binary comparison
+host runfoil first=22466cbb7d25187a539b4cbb1f27b2e95c4723f5606ec09b090f76c3d7ade7b4 clean=59f8fbb03e9f6fdc0ef06a3a4ec78dc27cef14eef4fef53c0df99cd25c429bbc DIFFERENT
+musl runfoil first=1254ab978922e6444e242cda1ee5f68bf5e04205fae37682b296e35a655fc42f clean=1254ab978922e6444e242cda1ee5f68bf5e04205fae37682b296e35a655fc42f IDENTICAL
+host runfoil-acceptance first=e2b0538177c21aea2c6a9f26ef49ed99d21cc5369a6f6989e8ca4726d747a356 clean=ab7cc79c87a0998c08183bc37d29d18e0f61e48eb8321376c914c9f470ef0ae3 DIFFERENT
+musl runfoil-acceptance first=e891eca2bf527a6d601f1bc0d82a9299fc8d38dfb5f3acf50ed99751ae90f85e clean=e891eca2bf527a6d601f1bc0d82a9299fc8d38dfb5f3acf50ed99751ae90f85e IDENTICAL
+
+=== package-host-clean: scripts/package.sh --target-dir <scratch>/rel/clean/target --out <scratch>/rel/clean/dist-host --local-unlicensed --source-id cb0a379544c94bb072650eabf98d6863af07da61 --strict
+runfoil_archive: warning: third-party component jsonschema-regex 0.64.1 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/jsonschema-regex-0.64.1/
+runfoil_archive: warning: third-party component jsonschema-value 0.64.1 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/jsonschema-value-0.64.1/
+runfoil_archive: warning: third-party component uuid-simd 0.8.0 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/uuid-simd-0.8.0/
+runfoil_archive: warning: third-party component vsimd 0.8.0 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/vsimd-0.8.0/
+runfoil_archive: warning: third-party component addr2line 0.27.1 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/addr2line-0.27.1/
+runfoil_archive: warning: third-party component adler2 unrecorded (the toolchain's rlib names no version) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/adler2/
+runfoil_archive: warning: third-party component memchr 2.8.3 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/memchr-2.8.3/
+runfoil_archive: warning: third-party component miniz-oxide 0.9.1 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/miniz-oxide-0.9.1/
+runfoil_archive: warning: third-party component object unrecorded (the toolchain's rlib names no version) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/object/
+archive:  runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz
+sha256:   67fe92ca4c0825f911cdf7719cf243855c6aa2006080ec7d64a29725cecd08d0
+bytes:    4356013
+members:  64 files, 11 directories
+checksum: runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz.sha256
+receipt:  receipt.json
+source:   git-tree:cb0a379544c94bb072650eabf98d6863af07da61
+SOURCE_DATE_EPOCH: 1796342400 (default)
+status:   LOCAL VERIFICATION ONLY - no license, not redistributable (release blocker)
+[package-host-clean] exit 0
+
+=== package-musl-clean: scripts/package.sh --target-dir <scratch>/rel/clean/target --target x86_64-unknown-linux-musl --out <scratch>/rel/clean/dist-musl --local-unlicensed --source-id cb0a379544c94bb072650eabf98d6863af07da61 --strict
+runfoil_archive: warning: third-party component jsonschema-regex 0.64.1 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/jsonschema-regex-0.64.1/
+runfoil_archive: warning: third-party component jsonschema-value 0.64.1 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/jsonschema-value-0.64.1/
+runfoil_archive: warning: third-party component uuid-simd 0.8.0 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/uuid-simd-0.8.0/
+runfoil_archive: warning: third-party component vsimd 0.8.0 has no license text (in bin/runfoil-acceptance); supply it in packaging/third-party-licenses/vsimd-0.8.0/
+runfoil_archive: warning: third-party component addr2line 0.27.1 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/addr2line-0.27.1/
+runfoil_archive: warning: third-party component adler2 unrecorded (the toolchain's rlib names no version) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/adler2/
+runfoil_archive: warning: third-party component memchr 2.8.3 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/memchr-2.8.3/
+runfoil_archive: warning: third-party component miniz-oxide 0.9.1 has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/miniz-oxide-0.9.1/
+runfoil_archive: warning: third-party component object unrecorded (the toolchain's rlib names no version) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/object/
+runfoil_archive: warning: third-party component musl libc (self-contained libc.a) as shipped with rustc 1.99.1 (58cf8f9c3 2026-10-13) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/musl/
+runfoil_archive: warning: third-party component LLVM libunwind (self-contained libunwind.a) as shipped with rustc 1.99.1 (58cf8f9c3 2026-10-13) has no license text (in bin/runfoil, bin/runfoil-acceptance); supply it in packaging/third-party-licenses/libunwind/
+runfoil_archive: warning: bin/runfoil does not run on this host; release notes not cross-checked
+archive:  runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz
+sha256:   f575ab875b6a8ab07089c1a9f55cf18dc0fc16bd76ccd7478f29ca65467eb2e1
+bytes:    4974294
+members:  64 files, 11 directories
+checksum: runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz.sha256
+receipt:  receipt.json
+source:   git-tree:cb0a379544c94bb072650eabf98d6863af07da61
+SOURCE_DATE_EPOCH: 1796342400 (default)
+status:   LOCAL VERIFICATION ONLY - no license, not redistributable (release blocker)
+[package-musl-clean] exit 0
+
+=== archive comparison
+dist-host/receipt.json DIFFERENT first=466cf210bd853032d15f8fc8969c0ff6c9336278ddd99170770186a479ac468f clean=7e46614fc4439a293df82d69dfdf1bf73bd44e71463a660aef41ff7bfc4ae8a6
+dist-host/runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz DIFFERENT first=95ac1ee1c60afc665086e109c3ceb4920c4b320f1c1686b34feb59d3c6d122c1 clean=67fe92ca4c0825f911cdf7719cf243855c6aa2006080ec7d64a29725cecd08d0
+dist-host/runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz.sha256 DIFFERENT first=b1a54ac284df8b185ac0b6202cf399640157ff8261521d97874abda40408f873 clean=a27d6e99e79ed537ffc1ad51e00149a65ac291ab2c5e30ad952a7b184dfeb669
+dist-musl/receipt.json IDENTICAL
+dist-musl/runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz IDENTICAL
+dist-musl/runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz.sha256 IDENTICAL
+
+=== smoke-host: scripts/smoke-archive.sh <scratch>/rel/dist-host
+Runfoil archive smoke test
+dist: dist-host
+archive: runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz
+
+== 1. regular user
+uid 501 (not root)
+PASS regular-user
+
+== 2. checksum
+$ shasum -a 256 -c runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz.sha256
+runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz: OK
+PASS checksum
+
+== 3. members, modes and allowlist (not extracted yet)
+members of runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz (75):
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed
+  -rw-r--r-- 0/0     25637 a1b7717105ce5466 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/CHANGELOG.md
+  -rw-r--r-- 0/0       626 fd7b5cb20d42025e runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/CODE_OF_CONDUCT.md
+  -rw-r--r-- 0/0      8356 7da925fa3c9a0d27 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/CONTRIBUTING.md
+  -rw-r--r-- 0/0      1455 837dc6f9c20eff19 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/NOTICE.txt
+  -rw-r--r-- 0/0     25963 9b5541be9596f2c4 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/README.md
+  -rw-r--r-- 0/0      9800 bbdca8e8814c75f4 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/RELEASE_NOTES.md
+  -rw-r--r-- 0/0      1998 d27914ee3e212b76 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/SECURITY.md
+  -rw-r--r-- 0/0    984586 15cd207bddd601d1 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/THIRD_PARTY_LICENSES.txt
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/bin
+  -rwxr-xr-x 0/0   4520608 22466cbb7d25187a runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/bin/runfoil
+  -rwxr-xr-x 0/0   5690880 e2b0538177c21aea runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/bin/runfoil-acceptance
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs
+  -rw-r--r-- 0/0     32904 33a6b63244a0bce4 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/ACCEPTANCE.md
+  -rw-r--r-- 0/0      8866 afe8a41e357baacc runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/ARCHITECTURE.md
+  -rw-r--r-- 0/0     26054 a0baf8be8008165a runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/BASELINES.md
+  -rw-r--r-- 0/0     27873 52cec3f17d36b667 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/CAPTURE.md
+  -rw-r--r-- 0/0     68023 b26793dfa65667d4 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/CLI_REFERENCE.md
+  -rw-r--r-- 0/0     43587 e928e02644883aa8 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/DETECTION_ENGINE.md
+  -rw-r--r-- 0/0     43586 b0e0ed0786b194e9 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/EVIDENCE_MODEL.md
+  -rw-r--r-- 0/0     11917 cfd2ff3315b6e1d4 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/INSTALLATION.md
+  -rw-r--r-- 0/0     13085 4ad1bffc5db65cf7 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/INTEGRATIONS.md
+  -rw-r--r-- 0/0     29441 80fed3cb6852b5d9 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/INTEGRITY.md
+  -rw-r--r-- 0/0     23477 58288a06b81e92c3 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/LIMITATIONS.md
+  -rw-r--r-- 0/0     23326 987362db2ad6db66 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/OUTPUTS.md
+  -rw-r--r-- 0/0     29196 474a9e54c3d9deb8 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/PRIVACY.md
+  -rw-r--r-- 0/0     24157 912e055c0910bc99 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/QUICKSTART.md
+  -rw-r--r-- 0/0      4863 01e9d73d986423ea runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/ROADMAP.md
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr
+  -rw-r--r-- 0/0      5626 f7b93f3fabc68f84 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0001-evidence-identity.md
+  -rw-r--r-- 0/0      3656 b60f1ad5ed3ba2ac runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0002-detached-manifest.md
+  -rw-r--r-- 0/0      6974 a111b851a52eb56c runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0003-normalization-profile.md
+  -rw-r--r-- 0/0      1475 85b92a700c8e2db8 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0004-strace-subprocess-capture.md
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering
+  -rw-r--r-- 0/0      6030 9862f02ffc4984d7 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/BASELINE.md
+  -rw-r--r-- 0/0     35783 27c48ec17ee5e8fb runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/CONTRACTS.md
+  -rw-r--r-- 0/0     15056 81f5fc82834cf79a runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/QUICKSTART_RUN.md
+  -rw-r--r-- 0/0     40441 c5b78dfc365164c6 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/SUPPLY_CHAIN.md
+  -rw-r--r-- 0/0     16002 384d5edd0210e7b7 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/VERIFICATION.md
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/security
+  -rw-r--r-- 0/0     68969 a1fbda8832775711 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/security/SECURITY_REVIEW.md
+  -rw-r--r-- 0/0     37389 025294e74ed97a11 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/security/THREAT_MODEL.md
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance
+  -rw-r--r-- 0/0      4164 5bb0c99f40378bed runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/labels.json
+  -rw-r--r-- 0/0      2797 947d6f661c695f12 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/notewell-changed.strace
+  -rw-r--r-- 0/0      3672 92cc5971a506041a runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/notewell-good-renumbered.strace
+  -rw-r--r-- 0/0      3672 8678a60071a9c5cd runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/notewell-good.strace
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas
+  -rw-r--r-- 0/0      7964 3d0452943defd8e8 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/baseline.v1.schema.json
+  -rw-r--r-- 0/0      7113 080910768d3fc403 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/diagnosis.v1.schema.json
+  -rw-r--r-- 0/0      7201 b70ab0de4307a5fb runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/diff.v1.schema.json
+  -rw-r--r-- 0/0     24457 21eeabeaa9693ad7 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/evidence.v1.schema.json
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples
+  -rw-r--r-- 0/0      5153 0d9d53ded3068522 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/baseline.v1.example.json
+  -rw-r--r-- 0/0      7120 8eb47eee496f80b8 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/diagnosis.v1.example.json
+  -rw-r--r-- 0/0      4834 57ad66bd10c32243 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/diff.v1.example.json
+  -rw-r--r-- 0/0     11901 9aa18a7154cac0a9 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/evidence.v1.example.json
+  -rw-r--r-- 0/0     24694 5bd1c9d702973bb2 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/export.v1.example.jsonl
+  -rw-r--r-- 0/0       484 bac478f38d56b907 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/fingerprint.v1.example.json
+  -rw-r--r-- 0/0      3899 d27e72c0cefac672 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/graph.v1.example.json
+  -rw-r--r-- 0/0       564 e939a6403e5f2d2e runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/manifest.v1.example.json
+  -rw-r--r-- 0/0     25286 46b5b90555fdc06a runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/report.v1.example.json
+  -rw-r--r-- 0/0     30339 fbf73a61450fb59e runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/rules.v1.example.json
+  -rw-r--r-- 0/0      1191 8884808da5150496 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/verify.v1.example.json
+  -rw-r--r-- 0/0     40688 41ff3b2389978f2f runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/export.v1.schema.json
+  -rw-r--r-- 0/0      2496 675811ec11833d81 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/fingerprint.v1.schema.json
+  -rw-r--r-- 0/0      5319 6cb35205b0beedf9 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/graph.v1.schema.json
+  -rw-r--r-- 0/0      3195 53ed09a2560fadf5 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/manifest.v1.schema.json
+  -rw-r--r-- 0/0     54126 2318e2b5f850aef5 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/report.v1.schema.json
+  -rw-r--r-- 0/0      3363 ddeeed5a8956a954 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/rules.v1.schema.json
+  -rw-r--r-- 0/0      5398 dfbb060850d4da96 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/verify.v1.schema.json
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/scripts
+  -rwxr-xr-x 0/0     29260 46f944bcc21d62ba runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/scripts/check-export.py
+  -rwxr-xr-x 0/0     15227 2212422b70c8b2ae runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/scripts/live-gate.sh
+ok: 64 files, 11 directories; allowlist, safety and receipt checks passed
+PASS members
+
+== 4. extract into a fresh directory
+work directory: private mktemp -d directory (removed on exit)
+$ tar -tvzf runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/
+-rw-r--r--  0 0      0       25637 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/CHANGELOG.md
+-rw-r--r--  0 0      0         626 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/CODE_OF_CONDUCT.md
+-rw-r--r--  0 0      0        8356 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/CONTRIBUTING.md
+-rw-r--r--  0 0      0        1455 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/NOTICE.txt
+-rw-r--r--  0 0      0       25963 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/README.md
+-rw-r--r--  0 0      0        9800 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/RELEASE_NOTES.md
+-rw-r--r--  0 0      0        1998 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/SECURITY.md
+-rw-r--r--  0 0      0      984586 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/THIRD_PARTY_LICENSES.txt
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/bin/
+-rwxr-xr-x  0 0      0     4520608 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/bin/runfoil
+-rwxr-xr-x  0 0      0     5690880 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/bin/runfoil-acceptance
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/
+-rw-r--r--  0 0      0       32904 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/ACCEPTANCE.md
+-rw-r--r--  0 0      0        8866 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/ARCHITECTURE.md
+-rw-r--r--  0 0      0       26054 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/BASELINES.md
+-rw-r--r--  0 0      0       27873 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/CAPTURE.md
+-rw-r--r--  0 0      0       68023 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/CLI_REFERENCE.md
+-rw-r--r--  0 0      0       43587 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/DETECTION_ENGINE.md
+-rw-r--r--  0 0      0       43586 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/EVIDENCE_MODEL.md
+-rw-r--r--  0 0      0       11917 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/INSTALLATION.md
+-rw-r--r--  0 0      0       13085 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/INTEGRATIONS.md
+-rw-r--r--  0 0      0       29441 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/INTEGRITY.md
+-rw-r--r--  0 0      0       23477 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/LIMITATIONS.md
+-rw-r--r--  0 0      0       23326 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/OUTPUTS.md
+-rw-r--r--  0 0      0       29196 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/PRIVACY.md
+-rw-r--r--  0 0      0       24157 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/QUICKSTART.md
+-rw-r--r--  0 0      0        4863 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/ROADMAP.md
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/
+-rw-r--r--  0 0      0        5626 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0001-evidence-identity.md
+-rw-r--r--  0 0      0        3656 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0002-detached-manifest.md
+-rw-r--r--  0 0      0        6974 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0003-normalization-profile.md
+-rw-r--r--  0 0      0        1475 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0004-strace-subprocess-capture.md
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/
+-rw-r--r--  0 0      0        6030 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/BASELINE.md
+-rw-r--r--  0 0      0       35783 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/CONTRACTS.md
+-rw-r--r--  0 0      0       15056 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/QUICKSTART_RUN.md
+-rw-r--r--  0 0      0       40441 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/SUPPLY_CHAIN.md
+-rw-r--r--  0 0      0       16002 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/VERIFICATION.md
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/security/
+-rw-r--r--  0 0      0       68969 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/security/SECURITY_REVIEW.md
+-rw-r--r--  0 0      0       37389 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/security/THREAT_MODEL.md
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/
+-rw-r--r--  0 0      0        4164 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/labels.json
+-rw-r--r--  0 0      0        2797 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/notewell-changed.strace
+-rw-r--r--  0 0      0        3672 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/notewell-good-renumbered.strace
+-rw-r--r--  0 0      0        3672 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/notewell-good.strace
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/
+-rw-r--r--  0 0      0        7964 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/baseline.v1.schema.json
+-rw-r--r--  0 0      0        7113 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/diagnosis.v1.schema.json
+-rw-r--r--  0 0      0        7201 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/diff.v1.schema.json
+-rw-r--r--  0 0      0       24457 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/evidence.v1.schema.json
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/
+-rw-r--r--  0 0      0        5153 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/baseline.v1.example.json
+-rw-r--r--  0 0      0        7120 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/diagnosis.v1.example.json
+-rw-r--r--  0 0      0        4834 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/diff.v1.example.json
+-rw-r--r--  0 0      0       11901 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/evidence.v1.example.json
+-rw-r--r--  0 0      0       24694 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/export.v1.example.jsonl
+-rw-r--r--  0 0      0         484 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/fingerprint.v1.example.json
+-rw-r--r--  0 0      0        3899 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/graph.v1.example.json
+-rw-r--r--  0 0      0         564 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/manifest.v1.example.json
+-rw-r--r--  0 0      0       25286 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/report.v1.example.json
+-rw-r--r--  0 0      0       30339 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/rules.v1.example.json
+-rw-r--r--  0 0      0        1191 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/verify.v1.example.json
+-rw-r--r--  0 0      0       40688 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/export.v1.schema.json
+-rw-r--r--  0 0      0        2496 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/fingerprint.v1.schema.json
+-rw-r--r--  0 0      0        5319 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/graph.v1.schema.json
+-rw-r--r--  0 0      0        3195 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/manifest.v1.schema.json
+-rw-r--r--  0 0      0       54126 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/report.v1.schema.json
+-rw-r--r--  0 0      0        3363 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/rules.v1.schema.json
+-rw-r--r--  0 0      0        5398 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/verify.v1.schema.json
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/scripts/
+-rwxr-xr-x  0 0      0       29260 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/scripts/check-export.py
+-rwxr-xr-x  0 0      0       15227 Dec  4 03:30 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/scripts/live-gate.sh
+$ tar -xzf runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz -C <fresh directory>   (umask 022, uid 501)
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed
+  -rw-r--r--     25637 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/CHANGELOG.md
+  -rw-r--r--       626 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/CODE_OF_CONDUCT.md
+  -rw-r--r--      8356 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/CONTRIBUTING.md
+  -rw-r--r--      1455 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/NOTICE.txt
+  -rw-r--r--     25963 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/README.md
+  -rw-r--r--      9800 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/RELEASE_NOTES.md
+  -rw-r--r--      1998 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/SECURITY.md
+  -rw-r--r--    984586 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/THIRD_PARTY_LICENSES.txt
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/bin
+  -rwxr-xr-x   4520608 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/bin/runfoil
+  -rwxr-xr-x   5690880 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/bin/runfoil-acceptance
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs
+  -rw-r--r--     32904 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/ACCEPTANCE.md
+  -rw-r--r--      8866 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/ARCHITECTURE.md
+  -rw-r--r--     26054 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/BASELINES.md
+  -rw-r--r--     27873 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/CAPTURE.md
+  -rw-r--r--     68023 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/CLI_REFERENCE.md
+  -rw-r--r--     43587 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/DETECTION_ENGINE.md
+  -rw-r--r--     43586 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/EVIDENCE_MODEL.md
+  -rw-r--r--     11917 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/INSTALLATION.md
+  -rw-r--r--     13085 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/INTEGRATIONS.md
+  -rw-r--r--     29441 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/INTEGRITY.md
+  -rw-r--r--     23477 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/LIMITATIONS.md
+  -rw-r--r--     23326 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/OUTPUTS.md
+  -rw-r--r--     29196 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/PRIVACY.md
+  -rw-r--r--     24157 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/QUICKSTART.md
+  -rw-r--r--      4863 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/ROADMAP.md
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr
+  -rw-r--r--      5626 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0001-evidence-identity.md
+  -rw-r--r--      3656 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0002-detached-manifest.md
+  -rw-r--r--      6974 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0003-normalization-profile.md
+  -rw-r--r--      1475 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/adr/0004-strace-subprocess-capture.md
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering
+  -rw-r--r--      6030 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/BASELINE.md
+  -rw-r--r--     35783 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/CONTRACTS.md
+  -rw-r--r--     15056 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/QUICKSTART_RUN.md
+  -rw-r--r--     40441 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/SUPPLY_CHAIN.md
+  -rw-r--r--     16002 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/engineering/VERIFICATION.md
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/security
+  -rw-r--r--     68969 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/security/SECURITY_REVIEW.md
+  -rw-r--r--     37389 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/docs/security/THREAT_MODEL.md
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance
+  -rw-r--r--      4164 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/labels.json
+  -rw-r--r--      2797 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/notewell-changed.strace
+  -rw-r--r--      3672 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/notewell-good-renumbered.strace
+  -rw-r--r--      3672 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/fixtures/acceptance/notewell-good.strace
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas
+  -rw-r--r--      7964 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/baseline.v1.schema.json
+  -rw-r--r--      7113 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/diagnosis.v1.schema.json
+  -rw-r--r--      7201 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/diff.v1.schema.json
+  -rw-r--r--     24457 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/evidence.v1.schema.json
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples
+  -rw-r--r--      5153 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/baseline.v1.example.json
+  -rw-r--r--      7120 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/diagnosis.v1.example.json
+  -rw-r--r--      4834 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/diff.v1.example.json
+  -rw-r--r--     11901 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/evidence.v1.example.json
+  -rw-r--r--     24694 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/export.v1.example.jsonl
+  -rw-r--r--       484 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/fingerprint.v1.example.json
+  -rw-r--r--      3899 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/graph.v1.example.json
+  -rw-r--r--       564 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/manifest.v1.example.json
+  -rw-r--r--     25286 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/report.v1.example.json
+  -rw-r--r--     30339 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/rules.v1.example.json
+  -rw-r--r--      1191 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/examples/verify.v1.example.json
+  -rw-r--r--     40688 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/export.v1.schema.json
+  -rw-r--r--      2496 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/fingerprint.v1.schema.json
+  -rw-r--r--      5319 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/graph.v1.schema.json
+  -rw-r--r--      3195 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/manifest.v1.schema.json
+  -rw-r--r--     54126 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/report.v1.schema.json
+  -rw-r--r--      3363 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/rules.v1.schema.json
+  -rw-r--r--      5398 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/schemas/verify.v1.schema.json
+  drwxr-xr-x         0 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/scripts
+  -rwxr-xr-x     29260 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/scripts/check-export.py
+  -rwxr-xr-x     15227 runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/scripts/live-gate.sh
+ok: extracted tree matches the receipt (75 entries, types, modes and SHA-256)
+PASS extract
+
+== 5. README quickstart region
+quickstart: 10 sh block(s), 22 lines:
+    1 | export PATH="$PWD/bin:$PATH"
+    2 | runfoil --version
+    3 | mkdir investigation && cd investigation
+    4 | runfoil import strace ../fixtures/acceptance/notewell-good.strace -o good.json
+    5 | runfoil import strace ../fixtures/acceptance/notewell-changed.strace -o changed.json
+    6 | runfoil verify changed.json
+    7 | runfoil diagnose changed.json
+    8 | runfoil inspect changed.json --event e11 --source ../fixtures/acceptance/notewell-changed.strace
+    9 | runfoil diff good.json changed.json || test $? -eq 1
+   10 | runfoil import strace ../fixtures/acceptance/notewell-good-renumbered.strace -o renumbered.json
+   11 | runfoil fingerprint good.json --compare renumbered.json
+   12 | runfoil fingerprint good.json --compare changed.json || test $? -eq 1
+   13 | runfoil baseline create -o known-good.json good.json renumbered.json
+   14 | runfoil baseline compare known-good.json changed.json || test $? -eq 1
+   15 | runfoil report changed.json --baseline known-good.json -o report.md
+   16 | mkdir tampered
+   17 | cp changed.json changed.json.manifest.json tampered/
+   18 | printf ' ' >> tampered/changed.json
+   19 | runfoil verify tampered/changed.json || test $? -eq 3
+   20 | runfoil diagnose tampered/changed.json || test $? -eq 3
+   21 | grep -c DUMMY_SECRET ../fixtures/acceptance/notewell-good.strace ../fixtures/acceptance/notewell-changed.strace
+   22 | if grep -l -e DUMMY_SECRET -e 'DUMMY\\_SECRET' good.json changed.json renumbered.json known-good.json report.md; then exit 1; fi
+PASS quickstart-text
+
+== 6. content scan of the extracted tree
+secret-scan: 64 files scanned, 0 findings, 27 allowlisted, 0 I/O errors
+PASS content-scan
+
+== 7. relative links in the packed Markdown files
+check-links: 32 files, 350 relative links checked, 2 broken, 0 I/O errors
+docs/engineering/VERIFICATION.md:87: broken link MEASUREMENTS.md#a8-release-candidate-session-code-tree-40ad6552 (no such file or directory)
+docs/engineering/VERIFICATION.md:88: broken link MEASUREMENTS.md#b4-release-candidate-run-code-tree-40ad6552 (no such file or directory)
+FAIL links: a packed document links to a file or anchor that is not in the archive (see above)
+
+== 8. offline acceptance runner
+$ bin/runfoil-acceptance --cli bin/runfoil --fixtures fixtures/acceptance --schemas schemas
+runfoil-acceptance 0.1.0
+cli: <tmp>/runfoil-smoke.sY9iRE/extract/runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/bin/runfoil sha256 22466cbb7d25187a539b4cbb1f27b2e95c4723f5606ec09b090f76c3d7ade7b4 bytes 4520608
+cli version: runfoil 0.1.0
+PASS M1-IMPORT-GOOD import notewell-good.strace: exit 0, evidence and manifest created with mode 0600, manifest digest matches the file
+PASS M1-IMPORT-CHANGED import notewell-changed.strace: exit 0, evidence and manifest created with mode 0600, manifest digest matches the file
+PASS M1-IMPORT-RENUMBERED import notewell-good-renumbered.strace: exit 0, evidence and manifest created with mode 0600, manifest digest matches the file
+PASS M1-LABELS-GOOD every hand-labelled observation of notewell-good.strace resolves to one event at exactly the labelled line(s) with the labelled syscall, outcome, errno and target
+PASS M1-LABELS-CHANGED every hand-labelled observation of notewell-changed.strace resolves to one event at exactly the labelled line(s) with the labelled syscall, outcome, errno and target
+PASS M1-ROOT-EXIT the root process exit record of every imported fixture matches root_exit_code in labels.json
+PASS M2-VERIFY-GOOD runfoil verify on the notewell-good.strace evidence (text and --format json): exit 0, status pass, integrity and structure pass
+PASS M2-VERIFY-CHANGED runfoil verify on the notewell-changed.strace evidence (text and --format json): exit 0, status pass, integrity and structure pass
+PASS M2-VERIFY-RENUMBERED runfoil verify on the notewell-good-renumbered.strace evidence (text and --format json): exit 0, status pass, integrity and structure pass
+PASS M2-ID-OPTIONS the capture ID binds the parse options: re-importing the good fixture with the same options gives the same capture ID, with a different --max-line-bytes a different one (same events, both verify)
+PASS M2-HARDENED-EVIDENCE an input whose paths carry bidirectional, zero-width, C1, BOM, tag, separator and control characters is persisted as evidence and manifest without any raw dangerous character; verify passes and the paths decode to the original text
+PASS M2-RESOLVE-SUPPORTING every supporting event ID reported by diagnose resolves via runfoil inspect to spans and raw lines identical to the fixture bytes
+PASS M2-RESOLVE-PAIR the unfinished/resumed wait4 calls resolve to one event whose two spans are exactly the labelled fixture line pair
+PASS M2-PID-VARIANT a variant of the changed fixture with its PIDs rewritten to the good fixture's PIDs imports as a separate capture
+PASS M2-PID-DIFF diff good vs PID variant: every qualified reference on each side points into that side's capture and resolves there
+PASS M2-PID-BASELINE baseline compare of the PID variant cites only the observed capture and reports the same deviations as the changed run
+PASS M2-PID-DIAGNOSIS diagnosis and Markdown report of the PID variant cite only events of that capture
+PASS M2-PID-HISTORIES no process record of either capture contains events of the other, although both captures use the same PIDs
+PASS M2-PID-FOREIGN-REF runfoil inspect refuses an event reference qualified with the other capture's ID
+PASS M3-BASELINE-CREATE baseline create from the good evidence only: exit 0, mode 0600, one verified source with the good capture's digest
+PASS M3-BASELINE-INSPECT baseline inspect (text and json): exit 0, content digest verified, source and behavior count match the baseline file
+PASS M3-HARDENED-BASELINE baseline create from the hostile-text evidence writes a baseline without any raw dangerous character; the planted paths decode from it unchanged
+PASS M3-COMPARE-CHANGED baseline compare of the changed run: exit 1, new execution of /usr/bin/logger and the configuration open changed from completed to failed ENOENT, cited at the labelled lines
+PASS M3-COMPARE-RENUMBERED baseline compare of the renumbered variant (other PIDs, timestamps, descriptors): exit 0, zero deviations
+PASS M3-DIFF-CHANGED diff good vs changed: exit 1, the logger execution is added and the configuration open is modified completed -> failed ENOENT
+PASS M3-DIFF-RENUMBERED diff good vs renumbered: exit 0, nothing added, removed or modified
+PASS M4-DIAGNOSE-CHANGED diagnose changed: the top finding diagnoses the missing configuration (failed ENOENT) with its confidence and an allowed root-cause confidence; every supporting ID resolves
+PASS M4-REPORT-MARKDOWN report --format markdown -o FILE: errno, outcome, confidence and root-cause confidence present; every cited reference resolves at the stated line
+PASS M4-REPORT-JSON report --format json (with and without --baseline): top finding fields and every evidence reference resolved with the evidence's spans
+PASS M4-REPORT-FORMATS report text, HTML, Markdown and JSON for both runs: exit 0, HTML has no script, standard output identical to -o
+PASS M4-NEGATIVE-CONTROL diagnose good: no diagnosis and no root cause; the failed optional probe of the local override file is only an observation
+PASS M4-RENAMED a variant of the changed fixture with every 'notewell' renamed is diagnosed at the renamed path (nothing hard-coded to the fixture name)
+PASS M4-RULES-CATALOG every finding's rule ID and version is listed by runfoil rules --format json
+PASS M5-EXPORT-RECORDS export -o FILE: every line parses; order header, process*, event*, finding*, accounting, trailer; IDs equal the evidence's; trailer counts match
+PASS M5-EXPORT-DETERMINISTIC two exports of the same evidence, and export to standard output, are byte-identical
+PASS M5-EXPORT-PRIVACY export privacy: payloads and environment values redacted, secret-line events carry no secret, no raw trace line is reproduced
+PASS M5-GRAPH-EDGE graph --format json links the root process to the /usr/bin/gzip executable (spawn and exec edges) and the cited events resolve to the labelled lines
+PASS M5-FINGERPRINT-EQUAL fingerprint good --compare renumbered: exit 0, equal (also against a saved fingerprint document)
+PASS M5-FINGERPRINT-DIFFERENT fingerprint good --compare changed: exit 1, different
+PASS M5-SECRET-SCAN no persisted or rendered artifact contains the dummy secret or another secret value from the fixtures' secret lines
+PASS M6-ONE-BYTE one byte changed (JSON still valid, same length): verify exits 3 with hash_mismatch
+PASS M6-REMOVED-EVENT a referenced event removed, manifest unchanged: verify exits 3 with an integrity failure
+PASS M6-REMOVED-EVENT-RECOMPUTED the same removal with digest, length and event_count recomputed: integrity passes, structure fails with dangling_reference, exit 3
+PASS M6-MALFORMED-MANIFEST a manifest that is not JSON: verify exits 3 with malformed_manifest
+PASS M6-UNSUPPORTED-MANIFEST a manifest with format_version 2: verify exits 3 with unsupported_manifest_version
+PASS M6-MISSING-MANIFEST evidence without its manifest: verify exits 3 with missing_manifest
+PASS M6-DANGLING-REFERENCE a process reference to a nonexistent event with digest, length and counts recomputed: integrity passes, the structural validator rejects exactly that reference (dangling_reference)
+PASS M6-CAPTURE-ID-EDITED capture_id edited in a copy (one hex digit) with digest, length, counts and capture_id recomputed in the manifest: integrity passes, the structural check finds the ID not derived from the input digest and options (inconsistent_metadata), exit 3
+PASS M6-RECOMPUTE-CONTROL control: a consistent rewrite with a recomputed manifest verifies (the recomputation reproduces the preimage; an unkeyed digest proves consistency, not origin)
+PASS M6-ANALYSIS-REFUSES diagnose and report refuse tampered bundles with exit 3 and nothing on standard output
+PASS S-EVIDENCE every one of the evidence documents produced validates against evidence.v1.schema.json
+PASS S-MANIFEST every one of the manifests produced validates against manifest.v1.schema.json
+PASS S-VERIFY every one of the verify reports (passing and failing) produced validates against verify.v1.schema.json
+PASS S-DIFF every one of the diff documents produced validates against diff.v1.schema.json
+PASS S-BASELINE every one of the baseline documents produced validates against baseline.v1.schema.json
+PASS S-DIAGNOSIS every one of the diagnosis documents produced validates against diagnosis.v1.schema.json
+PASS S-REPORT every one of the report JSON documents produced validates against report.v1.schema.json
+PASS S-RULES every one of the rule catalogs produced validates against rules.v1.schema.json
+PASS S-GRAPH every one of the graph JSON documents produced validates against graph.v1.schema.json
+PASS S-FINGERPRINT every one of the fingerprint documents (standalone and both sides of comparisons) produced validates against fingerprint.v1.schema.json
+PASS S-EXPORT every one of the export records (each JSONL line) produced validates against export.v1.schema.json
+summary: 61 passed, 0 failed
+(exit 0)
+PASS acceptance
+
+== 9. README quickstart, verbatim, with bash -eu from the extracted root
+runfoil 0.1.0
+runfoil: imported notewell-good.strace: 32 events, 2 processes from 33 lines (3672 bytes read)
+runfoil: coverage: capture complete, parse complete
+runfoil: wrote evidence good.json and manifest good.json.manifest.json (capture cap-5677e84b8e513a70, sha256 522845173a232e409eaea48f51b4a17278e7080301ff348c84bc51cc0201b3fe)
+runfoil: imported notewell-changed.strace: 24 events, 2 processes from 25 lines (2797 bytes read)
+runfoil: coverage: capture complete, parse complete
+runfoil: wrote evidence changed.json and manifest changed.json.manifest.json (capture cap-2a4c8e813ee28385, sha256 f3420a9bb5c4aa70581bfe7139b1d1234e69131948bc525dca644ef445e1b295)
+verify       PASS (runfoil-verify/1)
+evidence     changed.json sha256 f3420a9bb5c4aa70581bfe7139b1d1234e69131948bc525dca644ef445e1b295 (29668 bytes, format_version 1)
+manifest     changed.json.manifest.json (present)
+capture      cap-2a4c8e813ee28385
+integrity    pass (expected sha256 f3420a9bb5c4aa70581bfe7139b1d1234e69131948bc525dca644ef445e1b295, 29668 bytes; file name matches yes)
+structure    pass (24 events, 2 processes)
+completeness complete (capture complete, parse complete)
+provenance   not_established (unkeyed_sha256_manifest)
+             A matching unkeyed SHA-256 digest only shows that the evidence bytes are consistent with the supplied manifest. Anyone able to replace both files can produce another consistent pair; trusted origin or custody requires independent evidence.
+runfoil: verification passed: changed.json (integrity pass, structure pass, completeness complete, provenance not established)
+Runfoil diagnosis (runfoil-diagnosis/1) capture cap-2a4c8e813ee28385
+coverage   capture complete, parse complete
+ruleset    2; 2 findings
+
+#1 RF-D002@e11 [diagnosis] severity high, observation verified, root cause correlated
+    Missing configuration file: /etc/notewell/notewell.conf
+    observation: p1 (pid 4310, /usr/local/bin/notewell): openat of /etc/notewell/notewell.conf failed with ENOENT (e11). No later successful open, exec or probe of the same or a related file name (such as a .default or .local variant) was observed in this process.
+    target: /etc/notewell/notewell.conf
+    outcome: failed (ENOENT)
+    root cause (correlated): The missing file /etc/notewell/notewell.conf is the likely cause of the abnormal termination of p1, which exited with status 78 (e24). It is the only unresolved failure of its kind before the termination, no later successful alternative was observed, no failed call that no rule explains, exec of another program or abnormal termination of a child came between it and the termination, and the process wrote to standard error after it. The trace does not record causality, so the link is correlated, not verified.
+    why it matters: A required file or configuration that cannot be opened usually stops the program or makes it fall back to unintended defaults.
+    evidence (3 cited): cap-2a4c8e813ee28385:e11, cap-2a4c8e813ee28385:e22, cap-2a4c8e813ee28385:e24
+    symptom: p1 wrote to standard error (fd 2) 1 time after the failure and before terminating; the message text is not recorded (payloads are redacted). [cap-2a4c8e813ee28385:e22]
+    symptom: p1 exited with status 78. By convention, status 78 is EX_CONFIG in sysexits.h (configuration error); this is a hint, not evidence. [cap-2a4c8e813ee28385:e24]
+    assumptions:
+      - Events of one process appear in program order.
+      - No other process changed the outcome between the failure and the termination (no signal sent to this process by another process, and no abnormal termination of one of its children, was recorded in between).
+    alternatives:
+      - Another unresolved failure preceded the same termination (RF-D002): newfstatat of /home/alice/.notewell.local.conf failed with ENOENT (e12).
+      - The termination has a cause that leaves no system-call evidence (argument validation, internal logic, data from another source).
+      - Programs probe optional files (local overrides, per-user configuration, caches) and continue with defaults when they are absent.
+      - Search paths are tried in order; a failure is harmless when another location succeeds.
+    missing context:
+      - Whether the file is required is not recorded in the trace.
+      - The program's error message is not recorded (write payloads are redacted).
+    next steps:
+      - Check whether /etc/notewell/notewell.conf should exist on this host and which package or deployment step provides it.
+      - Compare against a known-good run (`runfoil diff` or `runfoil baseline compare`).
+
+#2 RF-D002@e12 [observation] severity info, confidence verified
+    File probe failed: /home/alice/.notewell.local.conf
+    observation: p1 (pid 4310, /usr/local/bin/notewell): newfstatat of /home/alice/.notewell.local.conf failed with ENOENT (e12). No later successful open, exec or probe of the same or a related file name (such as a .default or .local variant) was observed in this process.
+    target: /home/alice/.notewell.local.conf
+    outcome: failed (ENOENT)
+    why it matters: Programs often probe optional files with stat/access; the failure matters only if the file is required.
+    evidence (1 cited): cap-2a4c8e813ee28385:e12
+    assumptions:
+      - Events of one process appear in program order.
+    alternatives:
+      - Programs probe optional files (local overrides, per-user configuration, caches) and continue with defaults when they are absent.
+      - Search paths are tried in order; a failure is harmless when another location succeeds.
+    missing context:
+      - Whether the file is required is not recorded in the trace.
+      - p1 later exited with status 78 (e24); another failure (e11) was selected as the primary root-cause candidate for that termination.
+    next steps:
+      - Check whether /home/alice/.notewell.local.conf should exist on this host and which package or deployment step provides it.
+      - Compare against a known-good run (`runfoil diff` or `runfoil baseline compare`).
+runfoil: warning: --source prints raw input lines as recorded; they are not redacted
+capture    cap-2a4c8e813ee28385  VERIFIED (integrity pass, structure pass)
+event      e11 (cap-2a4c8e813ee28385:e11)
+process    p1 (pid 4310)  task 4310
+seq        11
+kind       syscall  family file
+name       openat
+outcome    failed  errno ENOENT (No such file or directory)
+args       AT_FDCWD, "/etc/notewell/notewell.conf", O_RDONLY|O_CLOEXEC
+return     -1
+timestamp  1733390000.202000 (epoch)
+duration   18 us
+quality    parse complete, confidence verified, redacted no
+source     11:1198-1340
+raw input  ../fixtures/acceptance/notewell-changed.strace (sha256 matches capture.source.sha256)
+  line 11: 4310  1733390000.202000 openat(AT_FDCWD, "/etc/notewell/notewell.conf", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory) <0.000018>
+diff runfoil-norm/1 (keep_temp_paths=false count_multiplicity=false)
+left : cap-5677e84b8e513a70 (32 events, 17 behaviors, complete)
+right: cap-2a4c8e813ee28385 (24 events, 14 behaviors, complete)
+added 6, removed 9, modified 1, unchanged 7, coverage-limited 0
++ exec exec /usr/bin/logger by /usr/local/bin/notewell: completed [cap-2a4c8e813ee28385:e15]
++ network connect unix:/dev/log by /usr/local/bin/notewell>/usr/bin/logger: completed [cap-2a4c8e813ee28385:e17]
++ network send unix:/dev/log by /usr/local/bin/notewell>/usr/bin/logger: completed [cap-2a4c8e813ee28385:e18]
++ process exit 78 by /usr/local/bin/notewell: completed [cap-2a4c8e813ee28385:e24]
++ process spawn /usr/local/bin/notewell>/usr/bin/logger by /usr/local/bin/notewell: completed [cap-2a4c8e813ee28385:e13]
++ process exit 0 by /usr/local/bin/notewell>/usr/bin/logger: completed [cap-2a4c8e813ee28385:e20]
+- exec exec /usr/bin/gzip by /usr/local/bin/notewell: completed [cap-5677e84b8e513a70:e24]
+- file create_or_truncate /var/lib/notewell/daily.db by /usr/local/bin/notewell: completed [cap-5677e84b8e513a70:e15]
+- file write /var/lib/notewell/daily.db by /usr/local/bin/notewell: completed [cap-5677e84b8e513a70:e16]
+- file create_new /var/lib/notewell/daily.db.gz by /usr/local/bin/notewell>/usr/bin/gzip: completed [cap-5677e84b8e513a70:e25]
+- network connect inet:127.0.0.1:7070 by /usr/local/bin/notewell: completed [cap-5677e84b8e513a70:e19]
+- network send inet:127.0.0.1:7070 by /usr/local/bin/notewell: completed [cap-5677e84b8e513a70:e20]
+- process exit 0 by /usr/local/bin/notewell: completed [cap-5677e84b8e513a70:e32]
+- process spawn /usr/local/bin/notewell>/usr/bin/gzip by /usr/local/bin/notewell: completed [cap-5677e84b8e513a70:e22]
+- process exit 0 by /usr/local/bin/notewell>/usr/bin/gzip: completed [cap-5677e84b8e513a70:e28]
+~ file open_read /etc/notewell/notewell.conf by /usr/local/bin/notewell: completed [cap-5677e84b8e513a70:e11] -> failed ENOENT [cap-2a4c8e813ee28385:e11]
+exit /usr/local/bin/notewell: exited 0 -> exited 78
+exit /usr/local/bin/notewell>/usr/bin/gzip: exited 0 -> (none)
+exit /usr/local/bin/notewell>/usr/bin/logger: (none) -> exited 0
+runfoil: imported notewell-good-renumbered.strace: 32 events, 2 processes from 33 lines (3672 bytes read)
+runfoil: coverage: capture complete, parse complete
+runfoil: wrote evidence renumbered.json and manifest renumbered.json.manifest.json (capture cap-4eb1a870571f3867, sha256 13023fbb14b7d6af6c60d9ae85cd52aa0fc9798084ff54dcc9f3847b15d7e530)
+left   runfoil-fp/1 9125d5e8a46ce021793423d8ec2494040fd7b3e188909f1377f65188d152b114 (17 behaviors, keep_temp_paths=false count_multiplicity=false, complete)
+right  runfoil-fp/1 9125d5e8a46ce021793423d8ec2494040fd7b3e188909f1377f65188d152b114 (17 behaviors, keep_temp_paths=false count_multiplicity=false, complete)
+result EQUAL
+left   runfoil-fp/1 9125d5e8a46ce021793423d8ec2494040fd7b3e188909f1377f65188d152b114 (17 behaviors, keep_temp_paths=false count_multiplicity=false, complete)
+right  runfoil-fp/1 152773fead505dfe42a2dcdb451020c882cf76c8da78d172aca5a2db4f6315da (14 behaviors, keep_temp_paths=false count_multiplicity=false, complete)
+result DIFFERENT
+runfoil: wrote baseline known-good.json (known-good): 2 sources, 17 behavior entries, content sha256 ddf8a3d6fc0d730fe2756b1802c30018a4152363a100baff006609266180bca6
+runfoil: a baseline records what its sources showed; review it before relying on it
+baseline known-good (content ddf8a3d6fc0d730fe2756b1802c30018a4152363a100baff006609266180bca6, 2 sources)
+observed: cap-2a4c8e813ee28385 (24 events, 14 behaviors, complete)
+deviations 16 (coverage-limited 0)
+new_execution exec exec /usr/bin/logger by /usr/local/bin/notewell: observed completed [cap-2a4c8e813ee28385:e15]
+new_destination network connect unix:/dev/log by /usr/local/bin/notewell>/usr/bin/logger: observed completed [cap-2a4c8e813ee28385:e17]
+new_destination network send unix:/dev/log by /usr/local/bin/notewell>/usr/bin/logger: observed completed [cap-2a4c8e813ee28385:e18]
+new_behavior process exit 78 by /usr/local/bin/notewell: observed completed [cap-2a4c8e813ee28385:e24]
+new_behavior process spawn /usr/local/bin/notewell>/usr/bin/logger by /usr/local/bin/notewell: observed completed [cap-2a4c8e813ee28385:e13]
+new_behavior process exit 0 by /usr/local/bin/notewell>/usr/bin/logger: observed completed [cap-2a4c8e813ee28385:e20]
+outcome_changed file open_read /etc/notewell/notewell.conf by /usr/local/bin/notewell: baseline completed -> observed failed ENOENT [cap-2a4c8e813ee28385:e11]
+missing_behavior exec exec /usr/bin/gzip by /usr/local/bin/notewell: baseline completed
+missing_behavior file create_or_truncate /var/lib/notewell/daily.db by /usr/local/bin/notewell: baseline completed
+missing_behavior file write /var/lib/notewell/daily.db by /usr/local/bin/notewell: baseline completed
+missing_behavior file create_new /var/lib/notewell/daily.db.gz by /usr/local/bin/notewell>/usr/bin/gzip: baseline completed
+missing_behavior network connect inet:127.0.0.1:7070 by /usr/local/bin/notewell: baseline completed
+missing_behavior network send inet:127.0.0.1:7070 by /usr/local/bin/notewell: baseline completed
+missing_behavior process exit 0 by /usr/local/bin/notewell: baseline completed
+missing_behavior process spawn /usr/local/bin/notewell>/usr/bin/gzip by /usr/local/bin/notewell: baseline completed
+missing_behavior process exit 0 by /usr/local/bin/notewell>/usr/bin/gzip: baseline completed
+exit /usr/local/bin/notewell: baseline exited 0 / observed exited 78
+exit /usr/local/bin/notewell>/usr/bin/gzip: baseline exited 0 / observed (none)
+exit /usr/local/bin/notewell>/usr/bin/logger: baseline (none) / observed exited 0
+runfoil: wrote report.md
+verify       FAIL (runfoil-verify/1)
+evidence     changed.json sha256 b2e7d235f36bf8fac3460cd2348aa337813f06675f096123899ca2bd53861093 (29669 bytes, format_version 1)
+manifest     changed.json.manifest.json (present)
+capture      cap-2a4c8e813ee28385
+integrity    fail (expected sha256 f3420a9bb5c4aa70581bfe7139b1d1234e69131948bc525dca644ef445e1b295, 29668 bytes; file name matches yes)
+structure    pass (24 events, 2 processes)
+completeness complete (capture complete, parse complete)
+provenance   not_established (unkeyed_sha256_manifest)
+             A matching unkeyed SHA-256 digest only shows that the evidence bytes are consistent with the supplied manifest. Anyone able to replace both files can produce another consistent pair; trusted origin or custody requires independent evidence.
+errors       2
+  error[length_mismatch]: evidence is 29669 bytes but the manifest records 29668 bytes (at manifest:/evidence/bytes)
+  error[hash_mismatch]: SHA-256 of the evidence bytes differs from the manifest digest (at manifest:/evidence/sha256)
+runfoil: error[length_mismatch]: evidence is 29669 bytes but the manifest records 29668 bytes (at manifest:/evidence/bytes)
+runfoil: error[hash_mismatch]: SHA-256 of the evidence bytes differs from the manifest digest (at manifest:/evidence/sha256)
+runfoil: verification failed: tampered/changed.json
+runfoil: error[length_mismatch]: evidence tampered/changed.json failed verification; refusing to analyze it: length_mismatch: evidence is 29669 bytes but the manifest records 29668 bytes (at manifest:/evidence/bytes)
+runfoil:   error[hash_mismatch]: SHA-256 of the evidence bytes differs from the manifest digest (at manifest:/evidence/sha256)
+../fixtures/acceptance/notewell-good.strace:3
+../fixtures/acceptance/notewell-changed.strace:1
+(exit 0)
+PASS quickstart-run
+
+== 10. post-run check of packaged files
+packaged files unchanged after the runs
+PASS post-run
+
+== summary
+PASS regular-user
+PASS checksum
+PASS members
+PASS extract
+PASS quickstart-text
+PASS content-scan
+FAIL links: a packed document links to a file or anchor that is not in the archive (see above)
+PASS acceptance
+PASS quickstart-run
+PASS post-run
+RESULT: FAIL (1 of 10 steps failed)
+[smoke-host] exit 1
+
+=== smoke-musl: scripts/smoke-archive.sh <scratch>/rel/dist-musl
+Runfoil archive smoke test
+dist: dist-musl
+archive: runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz
+
+== 1. regular user
+uid 501 (not root)
+PASS regular-user
+
+== 2. checksum
+$ shasum -a 256 -c runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz.sha256
+runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz: OK
+PASS checksum
+
+== 3. members, modes and allowlist (not extracted yet)
+members of runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz (75):
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed
+  -rw-r--r-- 0/0     25637 a1b7717105ce5466 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/CHANGELOG.md
+  -rw-r--r-- 0/0       626 fd7b5cb20d42025e runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/CODE_OF_CONDUCT.md
+  -rw-r--r-- 0/0      8356 7da925fa3c9a0d27 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/CONTRIBUTING.md
+  -rw-r--r-- 0/0      1455 837dc6f9c20eff19 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/NOTICE.txt
+  -rw-r--r-- 0/0     25963 9b5541be9596f2c4 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/README.md
+  -rw-r--r-- 0/0     10115 9b2e0cfb39ccda26 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/RELEASE_NOTES.md
+  -rw-r--r-- 0/0      1998 d27914ee3e212b76 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/SECURITY.md
+  -rw-r--r-- 0/0   1011469 8c1da1e2d9fb8b2e runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/THIRD_PARTY_LICENSES.txt
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/bin
+  -rwxr-xr-x 0/0   5501216 1254ab978922e644 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/bin/runfoil
+  -rwxr-xr-x 0/0   6788184 e891eca2bf527a6d runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/bin/runfoil-acceptance
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs
+  -rw-r--r-- 0/0     32904 33a6b63244a0bce4 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/ACCEPTANCE.md
+  -rw-r--r-- 0/0      8866 afe8a41e357baacc runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/ARCHITECTURE.md
+  -rw-r--r-- 0/0     26054 a0baf8be8008165a runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/BASELINES.md
+  -rw-r--r-- 0/0     27873 52cec3f17d36b667 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/CAPTURE.md
+  -rw-r--r-- 0/0     68023 b26793dfa65667d4 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/CLI_REFERENCE.md
+  -rw-r--r-- 0/0     43587 e928e02644883aa8 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/DETECTION_ENGINE.md
+  -rw-r--r-- 0/0     43586 b0e0ed0786b194e9 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/EVIDENCE_MODEL.md
+  -rw-r--r-- 0/0     11917 cfd2ff3315b6e1d4 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/INSTALLATION.md
+  -rw-r--r-- 0/0     13085 4ad1bffc5db65cf7 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/INTEGRATIONS.md
+  -rw-r--r-- 0/0     29441 80fed3cb6852b5d9 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/INTEGRITY.md
+  -rw-r--r-- 0/0     23477 58288a06b81e92c3 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/LIMITATIONS.md
+  -rw-r--r-- 0/0     23326 987362db2ad6db66 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/OUTPUTS.md
+  -rw-r--r-- 0/0     29196 474a9e54c3d9deb8 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/PRIVACY.md
+  -rw-r--r-- 0/0     24157 912e055c0910bc99 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/QUICKSTART.md
+  -rw-r--r-- 0/0      4863 01e9d73d986423ea runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/ROADMAP.md
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr
+  -rw-r--r-- 0/0      5626 f7b93f3fabc68f84 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0001-evidence-identity.md
+  -rw-r--r-- 0/0      3656 b60f1ad5ed3ba2ac runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0002-detached-manifest.md
+  -rw-r--r-- 0/0      6974 a111b851a52eb56c runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0003-normalization-profile.md
+  -rw-r--r-- 0/0      1475 85b92a700c8e2db8 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0004-strace-subprocess-capture.md
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering
+  -rw-r--r-- 0/0      6030 9862f02ffc4984d7 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/BASELINE.md
+  -rw-r--r-- 0/0     35783 27c48ec17ee5e8fb runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/CONTRACTS.md
+  -rw-r--r-- 0/0     15056 81f5fc82834cf79a runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/QUICKSTART_RUN.md
+  -rw-r--r-- 0/0     40441 c5b78dfc365164c6 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/SUPPLY_CHAIN.md
+  -rw-r--r-- 0/0     16002 384d5edd0210e7b7 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/VERIFICATION.md
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/security
+  -rw-r--r-- 0/0     68969 a1fbda8832775711 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/security/SECURITY_REVIEW.md
+  -rw-r--r-- 0/0     37389 025294e74ed97a11 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/security/THREAT_MODEL.md
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance
+  -rw-r--r-- 0/0      4164 5bb0c99f40378bed runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/labels.json
+  -rw-r--r-- 0/0      2797 947d6f661c695f12 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/notewell-changed.strace
+  -rw-r--r-- 0/0      3672 92cc5971a506041a runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/notewell-good-renumbered.strace
+  -rw-r--r-- 0/0      3672 8678a60071a9c5cd runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/notewell-good.strace
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas
+  -rw-r--r-- 0/0      7964 3d0452943defd8e8 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/baseline.v1.schema.json
+  -rw-r--r-- 0/0      7113 080910768d3fc403 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/diagnosis.v1.schema.json
+  -rw-r--r-- 0/0      7201 b70ab0de4307a5fb runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/diff.v1.schema.json
+  -rw-r--r-- 0/0     24457 21eeabeaa9693ad7 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/evidence.v1.schema.json
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples
+  -rw-r--r-- 0/0      5153 0d9d53ded3068522 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/baseline.v1.example.json
+  -rw-r--r-- 0/0      7120 8eb47eee496f80b8 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/diagnosis.v1.example.json
+  -rw-r--r-- 0/0      4834 57ad66bd10c32243 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/diff.v1.example.json
+  -rw-r--r-- 0/0     11901 9aa18a7154cac0a9 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/evidence.v1.example.json
+  -rw-r--r-- 0/0     24694 5bd1c9d702973bb2 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/export.v1.example.jsonl
+  -rw-r--r-- 0/0       484 bac478f38d56b907 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/fingerprint.v1.example.json
+  -rw-r--r-- 0/0      3899 d27e72c0cefac672 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/graph.v1.example.json
+  -rw-r--r-- 0/0       564 e939a6403e5f2d2e runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/manifest.v1.example.json
+  -rw-r--r-- 0/0     25286 46b5b90555fdc06a runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/report.v1.example.json
+  -rw-r--r-- 0/0     30339 fbf73a61450fb59e runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/rules.v1.example.json
+  -rw-r--r-- 0/0      1191 8884808da5150496 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/verify.v1.example.json
+  -rw-r--r-- 0/0     40688 41ff3b2389978f2f runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/export.v1.schema.json
+  -rw-r--r-- 0/0      2496 675811ec11833d81 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/fingerprint.v1.schema.json
+  -rw-r--r-- 0/0      5319 6cb35205b0beedf9 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/graph.v1.schema.json
+  -rw-r--r-- 0/0      3195 53ed09a2560fadf5 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/manifest.v1.schema.json
+  -rw-r--r-- 0/0     54126 2318e2b5f850aef5 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/report.v1.schema.json
+  -rw-r--r-- 0/0      3363 ddeeed5a8956a954 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/rules.v1.schema.json
+  -rw-r--r-- 0/0      5398 dfbb060850d4da96 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/verify.v1.schema.json
+  drwxr-xr-x 0/0         0 -                runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/scripts
+  -rwxr-xr-x 0/0     29260 46f944bcc21d62ba runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/scripts/check-export.py
+  -rwxr-xr-x 0/0     15227 2212422b70c8b2ae runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/scripts/live-gate.sh
+ok: 64 files, 11 directories; allowlist, safety and receipt checks passed
+PASS members
+
+== 4. extract into a fresh directory
+work directory: private mktemp -d directory (removed on exit)
+$ tar -tvzf runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/
+-rw-r--r--  0 0      0       25637 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/CHANGELOG.md
+-rw-r--r--  0 0      0         626 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/CODE_OF_CONDUCT.md
+-rw-r--r--  0 0      0        8356 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/CONTRIBUTING.md
+-rw-r--r--  0 0      0        1455 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/NOTICE.txt
+-rw-r--r--  0 0      0       25963 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/README.md
+-rw-r--r--  0 0      0       10115 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/RELEASE_NOTES.md
+-rw-r--r--  0 0      0        1998 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/SECURITY.md
+-rw-r--r--  0 0      0     1011469 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/THIRD_PARTY_LICENSES.txt
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/bin/
+-rwxr-xr-x  0 0      0     5501216 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/bin/runfoil
+-rwxr-xr-x  0 0      0     6788184 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/bin/runfoil-acceptance
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/
+-rw-r--r--  0 0      0       32904 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/ACCEPTANCE.md
+-rw-r--r--  0 0      0        8866 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/ARCHITECTURE.md
+-rw-r--r--  0 0      0       26054 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/BASELINES.md
+-rw-r--r--  0 0      0       27873 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/CAPTURE.md
+-rw-r--r--  0 0      0       68023 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/CLI_REFERENCE.md
+-rw-r--r--  0 0      0       43587 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/DETECTION_ENGINE.md
+-rw-r--r--  0 0      0       43586 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/EVIDENCE_MODEL.md
+-rw-r--r--  0 0      0       11917 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/INSTALLATION.md
+-rw-r--r--  0 0      0       13085 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/INTEGRATIONS.md
+-rw-r--r--  0 0      0       29441 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/INTEGRITY.md
+-rw-r--r--  0 0      0       23477 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/LIMITATIONS.md
+-rw-r--r--  0 0      0       23326 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/OUTPUTS.md
+-rw-r--r--  0 0      0       29196 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/PRIVACY.md
+-rw-r--r--  0 0      0       24157 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/QUICKSTART.md
+-rw-r--r--  0 0      0        4863 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/ROADMAP.md
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/
+-rw-r--r--  0 0      0        5626 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0001-evidence-identity.md
+-rw-r--r--  0 0      0        3656 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0002-detached-manifest.md
+-rw-r--r--  0 0      0        6974 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0003-normalization-profile.md
+-rw-r--r--  0 0      0        1475 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0004-strace-subprocess-capture.md
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/
+-rw-r--r--  0 0      0        6030 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/BASELINE.md
+-rw-r--r--  0 0      0       35783 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/CONTRACTS.md
+-rw-r--r--  0 0      0       15056 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/QUICKSTART_RUN.md
+-rw-r--r--  0 0      0       40441 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/SUPPLY_CHAIN.md
+-rw-r--r--  0 0      0       16002 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/VERIFICATION.md
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/security/
+-rw-r--r--  0 0      0       68969 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/security/SECURITY_REVIEW.md
+-rw-r--r--  0 0      0       37389 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/security/THREAT_MODEL.md
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/
+-rw-r--r--  0 0      0        4164 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/labels.json
+-rw-r--r--  0 0      0        2797 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/notewell-changed.strace
+-rw-r--r--  0 0      0        3672 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/notewell-good-renumbered.strace
+-rw-r--r--  0 0      0        3672 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/notewell-good.strace
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/
+-rw-r--r--  0 0      0        7964 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/baseline.v1.schema.json
+-rw-r--r--  0 0      0        7113 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/diagnosis.v1.schema.json
+-rw-r--r--  0 0      0        7201 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/diff.v1.schema.json
+-rw-r--r--  0 0      0       24457 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/evidence.v1.schema.json
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/
+-rw-r--r--  0 0      0        5153 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/baseline.v1.example.json
+-rw-r--r--  0 0      0        7120 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/diagnosis.v1.example.json
+-rw-r--r--  0 0      0        4834 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/diff.v1.example.json
+-rw-r--r--  0 0      0       11901 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/evidence.v1.example.json
+-rw-r--r--  0 0      0       24694 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/export.v1.example.jsonl
+-rw-r--r--  0 0      0         484 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/fingerprint.v1.example.json
+-rw-r--r--  0 0      0        3899 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/graph.v1.example.json
+-rw-r--r--  0 0      0         564 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/manifest.v1.example.json
+-rw-r--r--  0 0      0       25286 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/report.v1.example.json
+-rw-r--r--  0 0      0       30339 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/rules.v1.example.json
+-rw-r--r--  0 0      0        1191 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/verify.v1.example.json
+-rw-r--r--  0 0      0       40688 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/export.v1.schema.json
+-rw-r--r--  0 0      0        2496 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/fingerprint.v1.schema.json
+-rw-r--r--  0 0      0        5319 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/graph.v1.schema.json
+-rw-r--r--  0 0      0        3195 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/manifest.v1.schema.json
+-rw-r--r--  0 0      0       54126 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/report.v1.schema.json
+-rw-r--r--  0 0      0        3363 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/rules.v1.schema.json
+-rw-r--r--  0 0      0        5398 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/verify.v1.schema.json
+drwxr-xr-x  0 0      0           0 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/scripts/
+-rwxr-xr-x  0 0      0       29260 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/scripts/check-export.py
+-rwxr-xr-x  0 0      0       15227 Dec  4 03:30 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/scripts/live-gate.sh
+$ tar -xzf runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed.tar.gz -C <fresh directory>   (umask 022, uid 501)
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed
+  -rw-r--r--     25637 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/CHANGELOG.md
+  -rw-r--r--       626 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/CODE_OF_CONDUCT.md
+  -rw-r--r--      8356 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/CONTRIBUTING.md
+  -rw-r--r--      1455 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/NOTICE.txt
+  -rw-r--r--     25963 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/README.md
+  -rw-r--r--     10115 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/RELEASE_NOTES.md
+  -rw-r--r--      1998 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/SECURITY.md
+  -rw-r--r--   1011469 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/THIRD_PARTY_LICENSES.txt
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/bin
+  -rwxr-xr-x   5501216 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/bin/runfoil
+  -rwxr-xr-x   6788184 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/bin/runfoil-acceptance
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs
+  -rw-r--r--     32904 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/ACCEPTANCE.md
+  -rw-r--r--      8866 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/ARCHITECTURE.md
+  -rw-r--r--     26054 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/BASELINES.md
+  -rw-r--r--     27873 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/CAPTURE.md
+  -rw-r--r--     68023 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/CLI_REFERENCE.md
+  -rw-r--r--     43587 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/DETECTION_ENGINE.md
+  -rw-r--r--     43586 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/EVIDENCE_MODEL.md
+  -rw-r--r--     11917 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/INSTALLATION.md
+  -rw-r--r--     13085 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/INTEGRATIONS.md
+  -rw-r--r--     29441 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/INTEGRITY.md
+  -rw-r--r--     23477 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/LIMITATIONS.md
+  -rw-r--r--     23326 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/OUTPUTS.md
+  -rw-r--r--     29196 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/PRIVACY.md
+  -rw-r--r--     24157 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/QUICKSTART.md
+  -rw-r--r--      4863 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/ROADMAP.md
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr
+  -rw-r--r--      5626 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0001-evidence-identity.md
+  -rw-r--r--      3656 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0002-detached-manifest.md
+  -rw-r--r--      6974 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0003-normalization-profile.md
+  -rw-r--r--      1475 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/adr/0004-strace-subprocess-capture.md
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering
+  -rw-r--r--      6030 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/BASELINE.md
+  -rw-r--r--     35783 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/CONTRACTS.md
+  -rw-r--r--     15056 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/QUICKSTART_RUN.md
+  -rw-r--r--     40441 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/SUPPLY_CHAIN.md
+  -rw-r--r--     16002 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/engineering/VERIFICATION.md
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/security
+  -rw-r--r--     68969 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/security/SECURITY_REVIEW.md
+  -rw-r--r--     37389 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/docs/security/THREAT_MODEL.md
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance
+  -rw-r--r--      4164 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/labels.json
+  -rw-r--r--      2797 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/notewell-changed.strace
+  -rw-r--r--      3672 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/notewell-good-renumbered.strace
+  -rw-r--r--      3672 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/fixtures/acceptance/notewell-good.strace
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas
+  -rw-r--r--      7964 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/baseline.v1.schema.json
+  -rw-r--r--      7113 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/diagnosis.v1.schema.json
+  -rw-r--r--      7201 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/diff.v1.schema.json
+  -rw-r--r--     24457 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/evidence.v1.schema.json
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples
+  -rw-r--r--      5153 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/baseline.v1.example.json
+  -rw-r--r--      7120 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/diagnosis.v1.example.json
+  -rw-r--r--      4834 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/diff.v1.example.json
+  -rw-r--r--     11901 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/evidence.v1.example.json
+  -rw-r--r--     24694 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/export.v1.example.jsonl
+  -rw-r--r--       484 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/fingerprint.v1.example.json
+  -rw-r--r--      3899 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/graph.v1.example.json
+  -rw-r--r--       564 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/manifest.v1.example.json
+  -rw-r--r--     25286 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/report.v1.example.json
+  -rw-r--r--     30339 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/rules.v1.example.json
+  -rw-r--r--      1191 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/examples/verify.v1.example.json
+  -rw-r--r--     40688 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/export.v1.schema.json
+  -rw-r--r--      2496 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/fingerprint.v1.schema.json
+  -rw-r--r--      5319 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/graph.v1.schema.json
+  -rw-r--r--      3195 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/manifest.v1.schema.json
+  -rw-r--r--     54126 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/report.v1.schema.json
+  -rw-r--r--      3363 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/rules.v1.schema.json
+  -rw-r--r--      5398 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/schemas/verify.v1.schema.json
+  drwxr-xr-x         0 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/scripts
+  -rwxr-xr-x     29260 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/scripts/check-export.py
+  -rwxr-xr-x     15227 runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/scripts/live-gate.sh
+ok: extracted tree matches the receipt (75 entries, types, modes and SHA-256)
+PASS extract
+
+== 5. README quickstart region
+quickstart: 10 sh block(s), 22 lines:
+    1 | export PATH="$PWD/bin:$PATH"
+    2 | runfoil --version
+    3 | mkdir investigation && cd investigation
+    4 | runfoil import strace ../fixtures/acceptance/notewell-good.strace -o good.json
+    5 | runfoil import strace ../fixtures/acceptance/notewell-changed.strace -o changed.json
+    6 | runfoil verify changed.json
+    7 | runfoil diagnose changed.json
+    8 | runfoil inspect changed.json --event e11 --source ../fixtures/acceptance/notewell-changed.strace
+    9 | runfoil diff good.json changed.json || test $? -eq 1
+   10 | runfoil import strace ../fixtures/acceptance/notewell-good-renumbered.strace -o renumbered.json
+   11 | runfoil fingerprint good.json --compare renumbered.json
+   12 | runfoil fingerprint good.json --compare changed.json || test $? -eq 1
+   13 | runfoil baseline create -o known-good.json good.json renumbered.json
+   14 | runfoil baseline compare known-good.json changed.json || test $? -eq 1
+   15 | runfoil report changed.json --baseline known-good.json -o report.md
+   16 | mkdir tampered
+   17 | cp changed.json changed.json.manifest.json tampered/
+   18 | printf ' ' >> tampered/changed.json
+   19 | runfoil verify tampered/changed.json || test $? -eq 3
+   20 | runfoil diagnose tampered/changed.json || test $? -eq 3
+   21 | grep -c DUMMY_SECRET ../fixtures/acceptance/notewell-good.strace ../fixtures/acceptance/notewell-changed.strace
+   22 | if grep -l -e DUMMY_SECRET -e 'DUMMY\\_SECRET' good.json changed.json renumbered.json known-good.json report.md; then exit 1; fi
+PASS quickstart-text
+
+== 6. content scan of the extracted tree
+secret-scan: 64 files scanned, 0 findings, 27 allowlisted, 0 I/O errors
+PASS content-scan
+
+== 7. relative links in the packed Markdown files
+check-links: 32 files, 350 relative links checked, 2 broken, 0 I/O errors
+docs/engineering/VERIFICATION.md:87: broken link MEASUREMENTS.md#a8-release-candidate-session-code-tree-40ad6552 (no such file or directory)
+docs/engineering/VERIFICATION.md:88: broken link MEASUREMENTS.md#b4-release-candidate-run-code-tree-40ad6552 (no such file or directory)
+FAIL links: a packed document links to a file or anchor that is not in the archive (see above)
+
+== 8. offline acceptance runner
+$ bin/runfoil-acceptance --cli bin/runfoil --fixtures fixtures/acceptance --schemas schemas
+cannot start bin/runfoil-acceptance: Exec format error
+(exit 127)
+FAIL acceptance: unexpected exit status 127
+
+== 9. README quickstart, verbatim, with bash -eu from the extracted root
+<tmp>/runfoil-smoke.E75t0j/quickstart.sh: line 2: <tmp>/runfoil-smoke.E75t0j/extract/runfoil-0.1.0-x86_64-unknown-linux-musl-local-unlicensed/bin/runfoil: cannot execute binary file
+(exit 126)
+FAIL quickstart-run: bash -eu exited 126
+
+== 10. post-run check of packaged files
+packaged files unchanged after the runs
+PASS post-run
+
+== summary
+PASS regular-user
+PASS checksum
+PASS members
+PASS extract
+PASS quickstart-text
+PASS content-scan
+FAIL links: a packed document links to a file or anchor that is not in the archive (see above)
+FAIL acceptance: unexpected exit status 127
+FAIL quickstart-run: bash -eu exited 126
+PASS post-run
+RESULT: FAIL (3 of 10 steps failed)
+[smoke-musl] exit 1
+
+=== repo still at frozen tree
+now cb0a379544c94bb072650eabf98d6863af07da61

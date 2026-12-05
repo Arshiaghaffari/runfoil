@@ -1,0 +1,81 @@
+# Standalone cargo-fuzz project. It is excluded from the root workspace (`exclude =
+# ["fuzz"]`) and is its own workspace, so the stable toolchain never builds it. Build and
+# run it with a nightly toolchain: `cargo +nightly fuzz run <target>`. See README.md.
+[package]
+name = "runfoil-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+description = "libFuzzer targets for the Runfoil strace parser and persisted-document parsers"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+members = ["."]
+
+# The shared library has unit tests (src/tests.rs) that check the committed seeds,
+# dictionaries and limits against the current crates: `cargo +nightly test --lib`.
+[lib]
+path = "src/lib.rs"
+test = true
+doctest = false
+
+[dependencies]
+libfuzzer-sys = "0.4"
+runfoil-core = { path = "../crates/runfoil-core" }
+runfoil-strace = { path = "../crates/runfoil-strace" }
+runfoil-evidence = { path = "../crates/runfoil-evidence" }
+runfoil-runtime = { path = "../crates/runfoil-runtime" }
+runfoil-analysis = { path = "../crates/runfoil-analysis" }
+runfoil-compare = { path = "../crates/runfoil-compare" }
+
+# Already in the lock file through runfoil-core; used by the dictionary test only.
+[dev-dependencies]
+serde_json = "1"
+
+[[bin]]
+name = "strace_import"
+path = "fuzz_targets/strace_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "evidence_parse"
+path = "fuzz_targets/evidence_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "manifest_parse"
+path = "fuzz_targets/manifest_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "baseline_parse"
+path = "fuzz_targets/baseline_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fingerprint_parse"
+path = "fuzz_targets/fingerprint_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pipeline"
+path = "fuzz_targets/pipeline.rs"
+test = false
+doc = false
+bench = false
+
+[profile.release]
+debug = 1

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runfoil.invalid/schemas/diff.v1.schema.json",
+  "title": "Runfoil semantic diff (runfoil-diff/1)",
+  "description": "Semantic diff of two captures normalized with the runfoil-norm/1 profile. Behaviors are matched by the key (kind, actor, op, target); per-capture identifiers never take part in matching. Event references are qualified with the capture ID of the side they belong to. Equal capture IDs mean equal input bytes and import options, hence identical event numbering; the checked library entry points (diff_checked, diff_normalized) refuse two inputs that carry one capture ID but record different events as capture_id_collision instead of emitting references that would name two different events. See docs/BASELINES.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "format_version", "profile", "options", "matching_key", "left", "right", "summary", "added", "removed", "modified", "exits"],
+  "properties": {
+    "format": { "const": "runfoil-diff" },
+    "format_version": { "const": 1 },
+    "profile": { "const": "runfoil-norm/1" },
+    "options": { "$ref": "#/$defs/options" },
+    "matching_key": { "const": ["kind", "actor", "op", "target"] },
+    "left": { "$ref": "#/$defs/side" },
+    "right": { "$ref": "#/$defs/side" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["added", "removed", "modified", "unchanged", "coverage_limited"],
+      "properties": {
+        "added": { "$ref": "#/$defs/uint64" },
+        "removed": { "$ref": "#/$defs/uint64" },
+        "modified": { "$ref": "#/$defs/uint64" },
+        "unchanged": { "$ref": "#/$defs/uint64" },
+        "coverage_limited": { "$ref": "#/$defs/uint64" }
+      }
+    },
+    "added": {
+      "description": "Keys present only on the right side, sorted by key. `left` is null.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/change" }
+    },
+    "removed": {
+      "description": "Keys present only on the left side, sorted by key. `right` is null. Flagged coverage_limited whenever either side is partial.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/change" }
+    },
+    "modified": {
+      "description": "Keys on both sides whose (outcome, errno) set differs, or whose counts differ when count_multiplicity is set.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/change" }
+    },
+    "exits": {
+      "description": "Exit statuses per role on both sides, sorted by role.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "left", "right", "changed"],
+        "properties": {
+          "role": { "type": "string" },
+          "left": { "$ref": "#/$defs/statuses" },
+          "right": { "$ref": "#/$defs/statuses" },
+          "changed": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "uint64": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+    "capture_id": { "type": "string", "pattern": "^cap-[0-9a-f]{16}$" },
+    "code": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+    "qualified_event_ref": { "type": "string", "pattern": "^cap-[0-9a-f]{16}:e[1-9][0-9]*$" },
+    "outcome": { "enum": ["attempted", "completed", "failed", "pending", "unknown"] },
+    "errno": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "kind": { "enum": ["exec", "process", "file", "library", "network", "signal", "credential", "memory"] },
+    "op": {
+      "enum": ["exec", "spawn", "exit", "killed", "ptrace", "open_read", "open_write_capable", "create_new", "create_or_truncate", "write", "truncate", "delete", "rename", "link", "mkdir", "chmod", "chown", "probe", "chdir", "load", "connect", "bind", "listen", "accept", "send", "signal_received", "signal_sent", "set_credentials", "map_exec_writable", "protect_exec_writable"]
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keep_temp_paths", "count_multiplicity"],
+      "properties": {
+        "keep_temp_paths": { "type": "boolean" },
+        "count_multiplicity": { "type": "boolean" }
+      }
+    },
+    "completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capture", "parse", "reasons"],
+      "properties": {
+        "capture": { "enum": ["complete", "partial", "unknown"] },
+        "parse": { "enum": ["complete", "partial"] },
+        "reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "$ref": "#/$defs/code" },
+        "message": { "type": "string" }
+      }
+    },
+    "side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capture_id", "event_count", "completeness", "partial", "truncated", "behavior_count", "notes"],
+      "properties": {
+        "capture_id": { "$ref": "#/$defs/capture_id" },
+        "event_count": { "$ref": "#/$defs/uint64" },
+        "completeness": { "$ref": "#/$defs/completeness" },
+        "partial": { "type": "boolean" },
+        "truncated": { "type": "boolean" },
+        "behavior_count": { "$ref": "#/$defs/uint64" },
+        "notes": { "type": "array", "items": { "$ref": "#/$defs/note" } }
+      }
+    },
+    "variant_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "errno", "count", "events", "events_omitted"],
+      "properties": {
+        "outcome": { "$ref": "#/$defs/outcome" },
+        "errno": { "$ref": "#/$defs/errno" },
+        "count": { "type": "integer", "minimum": 1, "maximum": 18446744073709551615 },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/qualified_event_ref" } },
+        "events_omitted": { "$ref": "#/$defs/uint64" }
+      }
+    },
+    "variants": {
+      "anyOf": [
+        { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/variant_ref" } },
+        { "type": "null" }
+      ]
+    },
+    "statuses": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "actor", "op", "target", "left", "right", "argv", "coverage_limited", "explanation"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/kind" },
+        "actor": { "description": "Role of the acting process at the time of the operation; empty for the launcher of the traced root.", "type": "string" },
+        "op": { "$ref": "#/$defs/op" },
+        "target": { "type": "string" },
+        "left": { "$ref": "#/$defs/variants" },
+        "right": { "$ref": "#/$defs/variants" },
+        "argv": {
+          "description": "Exec detail only (redacted, bounded); never part of the key.",
+          "anyOf": [{ "type": "array", "items": { "type": "string" } }, { "type": "null" }]
+        },
+        "coverage_limited": { "type": "boolean" },
+        "explanation": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] }
+      }
+    }
+  }
+}

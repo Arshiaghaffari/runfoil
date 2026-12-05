@@ -1,0 +1,485 @@
+{
+  "format": "runfoil-rules",
+  "format_version": 1,
+  "rules": [
+    {
+      "benign_explanations": [
+        "Build systems, test runners, installers and self-extracting packages run programs from temporary directories."
+      ],
+      "category": "execution",
+      "confidence": "verified",
+      "id": "RF-B001",
+      "kind": "behavioral",
+      "limitations": [
+        "Interpreted scripts executed as `interpreter /tmp/script` show the interpreter, not the script, as the program.",
+        "Paths relative to an unknown working directory cannot be classified."
+      ],
+      "next_steps": [
+        "Identify what wrote the program (look for creating or writing events on the same path) and verify its origin."
+      ],
+      "outcome_requirements": [
+        "exec outcome completed with a program path under /tmp, /var/tmp or /dev/shm",
+        "negative control: failed or unfinished execs (RF-D001 reports failures) and programs elsewhere"
+      ],
+      "prerequisites": [
+        "op:exec"
+      ],
+      "severity": "medium",
+      "title": "Execution from a temporary directory",
+      "version": 1
+    },
+    {
+      "benign_explanations": [
+        "Authentication programs (login, sudo, su, sshd, passwd, PAM helpers) read password hashes and policy.",
+        "SSH clients read their own keys; cloud and cluster CLIs read their own credential files.",
+        "Backup and configuration management tools read whole directories."
+      ],
+      "category": "sensitive_access",
+      "confidence": "verified",
+      "id": "RF-B002",
+      "kind": "behavioral",
+      "limitations": [
+        "Contents are not recorded; a read shows that bytes were transferred, not what they were used for.",
+        "Memory-mapped reads are not counted as confirmed reads."
+      ],
+      "next_steps": [
+        "Confirm that the accessing program is expected to use this file; review the process chain (`runfoil graph`)."
+      ],
+      "outcome_requirements": [
+        "path is a credential or policy file (password hashes, sudo policy, SSH private keys, cloud/cluster/registry credentials, GnuPG private keys, .netrc/.pgpass/.git-credentials), or a file whose recorded absolute path argument is one while the kernel resolved it elsewhere (an open under chroot: confidence at most derived, the argument shown as 'path argument')",
+        "levels kept distinct: probe (stat/access; info), attempted open (failed or unfinished; low), succeeded open (medium), confirmed read with positive bytes on a descriptor resolved to the path (high)",
+        "a completed sendfile, sendfile64, copy_file_range, splice or tee with a positive count whose source descriptor resolves to the path is a confirmed read of that many bytes, with the confidence of a read through a descriptor",
+        "a completed reflink clone ioctl (FICLONE, FICLONERANGE, BTRFS_IOC_CLONE, BTRFS_IOC_CLONE_RANGE) whose source descriptor resolves to the path is a confirmed read of unknown size"
+      ],
+      "prerequisites": [
+        "op:open_read",
+        "op:open_write_capable",
+        "op:create_or_truncate",
+        "op:create_new",
+        "op:read",
+        "op:probe",
+        "syscall:sendfile",
+        "syscall:copy_file_range",
+        "syscall:splice",
+        "syscall:tee",
+        "syscall:ioctl"
+      ],
+      "severity": "high",
+      "title": "Sensitive file access",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "Package managers, configuration management and the program's own settings writer change configuration.",
+        "Editors and atomic writers create a temporary file and rename it onto the target."
+      ],
+      "category": "configuration_change",
+      "confidence": "verified",
+      "id": "RF-B003",
+      "kind": "behavioral",
+      "limitations": [
+        "Writes through descriptors whose path cannot be resolved, memory-mapped writes and changes made by other processes are not seen.",
+        "Content changes are not recorded (payloads are redacted).",
+        "The file type is not recorded: O_TRUNC truncates only a regular file (not a FIFO or a device), so a truncation by an open is derived.",
+        "A reflink clone returns no size: it may have cloned an empty range.",
+        "Whether a creating open with O_TRUNC truncated an existing file is established only when the trace shows an earlier access to the path."
+      ],
+      "next_steps": [
+        "Compare the file with its packaged or version-controlled state (`rpm -V`, `debsums`, `git diff`)."
+      ],
+      "outcome_requirements": [
+        "path is configuration-like: under /etc/, *.conf, *.cfg, *.ini, *.toml, *.yaml, *.yml, or *.json below a configuration directory",
+        "confirmed modification only: a completed write with positive bytes on a descriptor resolved to the path, rename onto the path, truncate, unlink, chmod or chown (low, since programs routinely rewrite their own configuration; high for authentication, privilege, scheduling, name-resolution and loader configuration)",
+        "also confirmed, at confidence at most derived: a completed open with O_TRUNC and without O_CREAT, O_PATH or O_TMPFILE, in any access mode ('O_TRUNC truncation': it succeeds only on an existing file, and Linux truncates a regular file); a completed creating open with O_TRUNC (creat, or O_CREAT without O_EXCL) of a path the trace shows existing just before it; a completed reflink clone ioctl (FICLONE, FICLONERANGE, BTRFS_IOC_CLONE, BTRFS_IOC_CLONE_RANGE) into a descriptor resolved to the path ('reflink clone of unknown size'), whether or not its source resolved",
+        "confidence: the weakest of the recorded changes (write, truncate, rename onto, unlink, chmod, chown); when there is none, the weakest of the O_TRUNC truncations and clones, at most derived",
+        "a write-capable open alone is reported as 'write-capable open (no write observed)' with info severity; a creating open with O_TRUNC of a path the trace does not show existing before it is reported as 'created or truncated (unknown which)' with info severity, never as 'not a modification'",
+        "negative control: failed or unfinished calls (a failed clone, a failed open), a zero-byte write, an open with O_PATH or O_TMPFILE, and a creating open without O_TRUNC"
+      ],
+      "prerequisites": [
+        "op:write",
+        "op:rename",
+        "op:truncate",
+        "op:unlink",
+        "op:chmod",
+        "op:chown",
+        "op:open_read",
+        "op:open_write_capable",
+        "op:create_or_truncate",
+        "syscall:creat",
+        "syscall:ioctl"
+      ],
+      "severity": "high",
+      "title": "Configuration modification",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "Programs create logs, caches, lock files and outputs as part of normal work."
+      ],
+      "category": "file_creation",
+      "confidence": "verified",
+      "id": "RF-B004",
+      "kind": "behavioral",
+      "limitations": [
+        "Whether an O_CREAT open without O_EXCL created a file cannot be told from the call alone, so such files are not reported.",
+        "A plain rename onto a path the trace never accessed before is reported, although it may have replaced a file that existed before the capture."
+      ],
+      "next_steps": [
+        "Check that the created path is an expected output of the program."
+      ],
+      "outcome_requirements": [
+        "established creation only (confidence from the path relation): O_CREAT|O_EXCL success, mknod, mkdir, link/symlink new name, rename onto a path (always for RENAME_NOREPLACE)",
+        "negative control: creat or O_CREAT without O_EXCL is not reported, because the file may have existed and been truncated (the graph shows it as created_or_truncated); failed or unfinished creations",
+        "negative control: a plain rename onto a path the trace shows existing just before (an earlier completed access not undone by an unlink, rmdir, rename away or failed lookup) replaces a file and is not reported; nor is RENAME_EXCHANGE"
+      ],
+      "prerequisites": [
+        "op:create_new",
+        "op:mkdir",
+        "op:link",
+        "op:rename"
+      ],
+      "severity": "info",
+      "title": "New file created",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "Daemons and setuid programs drop privileges after start-up.",
+        "Login and service managers switch to the target user."
+      ],
+      "category": "credential_change",
+      "confidence": "verified",
+      "id": "RF-B005",
+      "kind": "behavioral",
+      "limitations": [
+        "The credentials before the call are not recorded, so a change to ID 0 may be a no-op for a process already running as root."
+      ],
+      "next_steps": [
+        "Check which user the process ran as before and after the change and whether the program is expected to switch."
+      ],
+      "outcome_requirements": [
+        "set*uid/set*gid/setgroups/capset outcome completed",
+        "severity: medium when a user or group ID 0 is set or capabilities are changed; low otherwise (privilege drops are the common case)",
+        "negative control: failed attempts (RF-D003 reports EPERM) and unfinished calls"
+      ],
+      "prerequisites": [
+        "op:set_credentials"
+      ],
+      "severity": "medium",
+      "title": "Credential change",
+      "version": 1
+    },
+    {
+      "benign_explanations": [
+        "JIT runtimes (Java, JavaScript engines, LuaJIT, .NET, regex JITs) and FFI trampolines (libffi) create writable and executable memory."
+      ],
+      "category": "memory_protection",
+      "confidence": "verified",
+      "id": "RF-B006",
+      "kind": "behavioral",
+      "limitations": [
+        "Memory contents are not recorded; W^X transitions done in two steps (write, then mprotect to exec) are not reported."
+      ],
+      "next_steps": [
+        "Check whether the program embeds a JIT; otherwise inspect the process (`/proc/<pid>/maps`) in a reproduction."
+      ],
+      "outcome_requirements": [
+        "mmap or mprotect with PROT_WRITE|PROT_EXEC outcome completed",
+        "severity: medium when a file is mapped writable and executable; low for anonymous memory (JIT compilers)"
+      ],
+      "prerequisites": [
+        "op:map_exec_writable",
+        "op:protect_exec_writable"
+      ],
+      "severity": "medium",
+      "title": "Writable and executable memory",
+      "version": 1
+    },
+    {
+      "benign_explanations": [
+        "Shells and execvp() try every PATH entry; failures before the final successful attempt are normal.",
+        "Programs probe for optional helper tools and continue without them."
+      ],
+      "category": "missing_executable",
+      "confidence": "verified",
+      "id": "RF-D001",
+      "kind": "diagnostic",
+      "limitations": [
+        "A program image that runs but fails internally is not an exec failure.",
+        "System calls show what the kernel was asked and answered; program intent, file contents and error message text (payloads are redacted) are not visible."
+      ],
+      "next_steps": [
+        "Check that the program is installed at the expected path and is executable (`command -v <name>`, `ls -l <path>`).",
+        "Check the PATH and interpreter (`#!` line) of the program in the traced environment."
+      ],
+      "outcome_requirements": [
+        "exec outcome failed (any errno); consecutive attempts of the same file name in one process (a PATH search) form one finding",
+        "negative control: a later successful exec of the same file name in the same process (the search succeeded) produces no finding",
+        "root-cause language only when the same process later terminates abnormally, no other process is recorded sending the signal that ended it, and this failure is the selected primary candidate (see DETECTION_ENGINE.md); otherwise an observation of medium severity"
+      ],
+      "prerequisites": [
+        "op:exec",
+        "syscall:execve",
+        "syscall:execveat"
+      ],
+      "severity": "high",
+      "title": "Program could not be executed",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "Programs probe optional files (local overrides, per-user configuration, caches) and continue with defaults when they are absent.",
+        "Search paths are tried in order; a failure is harmless when another location succeeds."
+      ],
+      "category": "missing_file",
+      "confidence": "verified",
+      "id": "RF-D002",
+      "kind": "diagnostic",
+      "limitations": [
+        "Whether the file is required cannot be read from the trace; only later termination and fallbacks are considered.",
+        "A fallback is matched by file name only: an unrelated file with the same name at another location counts as a fallback, and a file with a related name counts only as a possible fallback.",
+        "System calls show what the kernel was asked and answered; program intent, file contents and error message text (payloads are redacted) are not visible."
+      ],
+      "next_steps": [
+        "Confirm whether the path should exist on this host (package ownership, deployment manifest, documentation).",
+        "Compare against a known-good run (`runfoil diff` or `runfoil baseline compare`)."
+      ],
+      "outcome_requirements": [
+        "open/stat/access/readlink outcome failed with ENOENT or ENOTDIR on a non-library path; failures of the same path in one process form one finding",
+        "a later failed open of the same or a related file name (app.conf.local / app.conf, app.conf / app.conf.default; never the extension-less stem app) at another location in the same process joins the first location's finding (a search path of alternatives)",
+        "negative control: a later successful open, exec or probe of the same file name (in its path argument or its kernel-resolved -y path) in the same process (a search path that succeeded) produces no finding; directories (O_DIRECTORY opens, stat results showing a directory) and the process's own program image never count as a fallback",
+        "a later successful access of a related file name (a prefix that keeps an extension, or an extension of the name) is only a possible fallback: the finding is kept as an info observation that cites it and is a weak root-cause candidate",
+        "well-known optional runtime lookups (gettext catalogs */LC_MESSAGES/*.mo, locale data, the iconv module list, CPython's pyvenv.cfg, pybuilddir.txt and pythonNN.zip) are info observations and root-cause candidates of the lowest tier",
+        "negative control: the dynamic loader's own probes (/etc/ld.so.preload, glibc-hwcaps search directories) are never reported",
+        "root-cause language only when the same process later terminates abnormally, no other process is recorded sending the signal that ended it, and this failure is the selected primary candidate; otherwise the statement is the verified observation only",
+        "severity: high as a root cause (low when the candidate is an optional lookup); medium for a failed open in a process that terminated abnormally; low for other failed opens; info for failed probes (stat/access), optional lookups and failures with a possible fallback"
+      ],
+      "prerequisites": [
+        "op:open_read",
+        "op:open_write_capable",
+        "op:probe"
+      ],
+      "severity": "high",
+      "title": "Missing file or configuration",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "access(2) checks and best-effort operations (chown, setgroups) are expected to fail for unprivileged users.",
+        "Programs try a writable open first and retry read-only."
+      ],
+      "category": "permission",
+      "confidence": "verified",
+      "id": "RF-D003",
+      "kind": "diagnostic",
+      "limitations": [
+        "The trace does not show file modes, owners, ACLs, capabilities or LSM (SELinux/AppArmor) decisions that caused the denial.",
+        "System calls show what the kernel was asked and answered; program intent, file contents and error message text (payloads are redacted) are not visible."
+      ],
+      "next_steps": [
+        "Inspect the ownership and mode of the target (`ls -ld`, `namei -l`) and the user/groups the process ran as.",
+        "Check LSM audit logs (SELinux/AppArmor) for a matching denial."
+      ],
+      "outcome_requirements": [
+        "outcome failed with EACCES or EPERM; failures of the same action on the same target in one process form one finding",
+        "negative control: for opens and probes, a later successful open, exec or probe of the same file name in the same process (for example a read-only retry) produces no finding",
+        "root-cause language only when the same process later terminates abnormally, no other process is recorded sending the signal that ended it, and this failure is the selected primary candidate",
+        "severity: high as a root cause; medium for other denied actions; low for denied probes (access/stat)"
+      ],
+      "prerequisites": [
+        "op:* (any derived operation except exec, which RF-D001 owns, and loader probes, which RF-D004 owns)"
+      ],
+      "severity": "high",
+      "title": "Permission denied",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "The dynamic loader and dlopen() try several directories; failed steps before a successful load are normal.",
+        "Programs probe optional plugins or accelerated libraries and continue without them."
+      ],
+      "category": "missing_dependency",
+      "confidence": "verified",
+      "id": "RF-D004",
+      "kind": "diagnostic",
+      "limitations": [
+        "Libraries resolved without a visible open (already mapped, statically linked) are not seen.",
+        "System calls show what the kernel was asked and answered; program intent, file contents and error message text (payloads are redacted) are not visible."
+      ],
+      "next_steps": [
+        "Check `ldd <program>` and the package that provides the library; verify LD_LIBRARY_PATH and /etc/ld.so.conf.d in the traced environment."
+      ],
+      "outcome_requirements": [
+        "every search location for a library file name failed in one process and no later successful load of that file name followed",
+        "negative control: a later successful load of the same file name in the same process (a satisfied loader search) produces no finding; the name in the path argument and the kernel-resolved -y name both count (a load through a symbolic link)",
+        "severity: high as a root cause; low otherwise (optional plugins and dlopen() probes)"
+      ],
+      "prerequisites": [
+        "op:probe (failed open/stat of a library path)",
+        "op:map_library"
+      ],
+      "severity": "high",
+      "title": "Shared library not found",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "Clients try several addresses (IPv6 then IPv4, several servers) and use the first that answers.",
+        "C libraries probe local daemons (for example a name-service cache socket) that are often not running."
+      ],
+      "category": "connection",
+      "confidence": "verified",
+      "id": "RF-D005",
+      "kind": "diagnostic",
+      "limitations": [
+        "A non-blocking connect is resolved only by a later getsockopt(SO_ERROR) on the same descriptor (a 0 counts only after the descriptor was shown writable or connected), or shown established by a later connect on it that returns EISCONN; poll/select readiness or data transfer alone is not treated as proof.",
+        "Which host name an address was resolved from is not recorded, so a fallback to another host is matched by port only and stated only as possible.",
+        "Firewall decisions, routing and the remote service state are not visible."
+      ],
+      "next_steps": [
+        "Check that the service is listening at the endpoint (`ss -ltnp`, `ss -lxp`) and reachable from the traced host."
+      ],
+      "outcome_requirements": [
+        "connect outcome failed (errno recorded, or SO_ERROR resolved a pending connect): failure finding",
+        "connect outcome pending (EINPROGRESS) never resolved, attempted or unknown: finding with outcome unknown and confidence unknown, never reported as success or failure",
+        "negative control: a later successful connect to the same endpoint in the same process produces no failure finding",
+        "negative control: a connect that returns EISCONN is never reported; it shows only that its socket is already connected, not to which address, so it never counts as a connection to the address it names; the pending non-blocking connect on the same descriptor that it shows established (the runtime resolves it as completed) is a success and never reported",
+        "address fallback: a failure followed by an established connection to another address of the same host on the same port in the same process (IPv6 then IPv4 loopback, or one IPv4 address in IPv4 and IPv4-mapped IPv6 form) is an info observation (confidence derived) and no root-cause candidate",
+        "possible fallback: a failure followed by an established connection to an address of another host on the same port is kept as an info observation that cites it and says it may be a fallback or an unrelated connection; it is a weak root-cause candidate",
+        "a failed connect to a well-known optional local service (the name-service cache socket /var/run/nscd/socket or /run/nscd/socket) is an info observation and a root-cause candidate of the lowest tier",
+        "severity: high as a root cause (low when the candidate is an optional service); medium for a failure in a process that terminated abnormally or whose termination was not observed; low otherwise and for unresolved attempts; info for address fallbacks and optional services"
+      ],
+      "prerequisites": [
+        "op:connect",
+        "op:sock_opt_result (getsockopt SO_ERROR resolution)"
+      ],
+      "severity": "high",
+      "title": "Connection failed or outcome unknown",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "Many tools use non-zero statuses for ordinary results (grep returns 1 when nothing matched; test returns 1 for false).",
+        "Processes stopped deliberately (SIGTERM/SIGKILL from a supervisor or timeout) terminate by signal."
+      ],
+      "category": "termination",
+      "confidence": "verified",
+      "id": "RF-D006",
+      "kind": "diagnostic",
+      "limitations": [
+        "A process without an exit record is not reported here (see RF-D009).",
+        "System calls show what the kernel was asked and answered; program intent, file contents and error message text (payloads are redacted) are not visible."
+      ],
+      "next_steps": [
+        "Read the program's stderr or logs from the same run; the trace records only the length of what was written."
+      ],
+      "outcome_requirements": [
+        "exit record with a non-zero status, or killed by a signal",
+        "not reported separately when the termination is grouped as a symptom under a root-cause finding (RF-D001..RF-D005, RF-D008) or under RF-D007",
+        "when another process is recorded sending the terminating signal (a completed kill, tkill, tgkill, rt_sigqueueinfo, rt_tgsigqueueinfo or pidfd_send_signal with that signal aimed at this instance: its PID or task ID from the spawn that returned it to its termination, or a process group it belonged to by the recorded setsid/setpgid calls and spawns; or a delivery record with a user si_code naming another si_pid), the finding names the sender (confidence derived) and no failure is stated as the root cause",
+        "a call counts only after the delivery of the same signal before the last one (an earlier, handled delivery consumed it), and only when the last delivery record with a user si_code names the caller's PID; otherwise that record names the sender",
+        "a kernel fault (a fault signal SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGSYS or SIGTRAP with no recorded sender, or a delivery record with a fault si_code SEGV_*, BUS_*, ILL_*, FPE_*, TRAP_*, SYS_*) is stated; it limits any root cause of the termination to a hypothesis",
+        "another signal whose delivery record has a kernel si_code (SI_KERNEL, ...) or SI_TIMER is stated as sent by the kernel (a terminal's interrupt or quit key, a hangup, a timer, a resource limit), never as a fault; it limits any root cause of the termination to a hypothesis",
+        "severity: high for the capture's root processes, crash signals (SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT, SIGSYS, SIGTRAP) and core dumps; medium otherwise"
+      ],
+      "prerequisites": [
+        "doc:processes[].exit",
+        "op:exit",
+        "op:killed"
+      ],
+      "severity": "high",
+      "title": "Abnormal termination",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "Some programs fork helpers that exit non-zero to report an ordinary condition.",
+        "Pre-exec children of shells exit non-zero when a builtin fails."
+      ],
+      "category": "child_initialization",
+      "confidence": "verified",
+      "id": "RF-D007",
+      "kind": "diagnostic",
+      "limitations": [
+        "The parent may or may not depend on the child's result; the trace does not say.",
+        "System calls show what the kernel was asked and answered; program intent, file contents and error message text (payloads are redacted) are not visible."
+      ],
+      "next_steps": [
+        "Run the child's command line by hand in the same environment, or check the parent's handling of the child's status."
+      ],
+      "outcome_requirements": [
+        "a child spawned by an observed clone/fork terminated abnormally and either every exec attempt failed, or it did no work (anything beyond library loads/probes, reads of its own loading and runtime data such as libraries, loader files, locale data, /sys, its own and system-wide /proc files, /dev/null, /dev/zero, /dev/full, /dev/random and /dev/urandom, and stderr writes) within 256 operations, either without ever exec'ing or after its last successful exec; reads of other processes' /proc entries, of descriptors (/dev/stdin, /dev/fd/*, /proc/*/fd/*), terminals and /dev/shm files are work",
+        "a classification after a successful exec is derived (confidence derived); the others are verified",
+        "negative control: a child that exits with status 0, or that did work (reads of input files, writes other than to stderr, spawns, connects, transfers, file changes) before failing; such terminations are RF-D006",
+        "negative control: a child killed by a signal that another process is recorded sending (for example its parent stopping it); RF-D006 reports it and names the sender",
+        "negative control: a child whose own records may be among the records the evidence attributes to the previous instance of its PID (importer note ambiguous_pid_reuse); RF-D006 reports its termination"
+      ],
+      "prerequisites": [
+        "doc:processes[].parent (direct spawn link)",
+        "op:exec",
+        "op:exit",
+        "op:killed"
+      ],
+      "severity": "medium",
+      "title": "Child process failed to initialize",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "Programs sometimes probe limits deliberately (allocating until ENOMEM, opening until EMFILE)."
+      ],
+      "category": "resource",
+      "confidence": "verified",
+      "id": "RF-D008",
+      "kind": "diagnostic",
+      "limitations": [
+        "The limit that was hit (ulimit, cgroup, quota, disk) is not recorded in the trace.",
+        "System calls show what the kernel was asked and answered; program intent, file contents and error message text (payloads are redacted) are not visible."
+      ],
+      "next_steps": [
+        "Check `ulimit -a`, cgroup limits, free disk space and quotas (`df -h`, `quota`) for the traced user."
+      ],
+      "outcome_requirements": [
+        "outcome failed with one of the listed errnos; failures of the same call and errno in one process form one finding",
+        "root-cause language only when the same process later terminates abnormally, no other process is recorded sending the signal that ended it, and this failure is the selected primary candidate"
+      ],
+      "prerequisites": [
+        "syscall:* with errno EMFILE, ENFILE, ENOMEM, ENOSPC or EDQUOT",
+        "syscall:clone, clone3, fork, vfork with EAGAIN"
+      ],
+      "severity": "high",
+      "title": "Resource exhaustion",
+      "version": 2
+    },
+    {
+      "benign_explanations": [
+        "Long-running daemons traced for a limited time never exit inside the capture."
+      ],
+      "category": "evidence_coverage",
+      "confidence": "verified",
+      "id": "RF-D009",
+      "kind": "diagnostic",
+      "limitations": [
+        "Absence of an event in an incomplete capture is not evidence that it did not happen."
+      ],
+      "next_steps": [
+        "Re-capture with higher limits or for the full lifetime of the workload; check `runfoil verify` coverage output."
+      ],
+      "outcome_requirements": [
+        "capture or parse completeness is not complete, a completeness reason is present, input or events were dropped, the runtime reconstruction hit a bound, or records are ambiguous after PID reuse",
+        "cites partial events, the last event of each process without an exit record, and records with the importer note ambiguous_pid_reuse (named in the statement); every finding treats those records as unattributed: they describe the process as 'pid N (pA or pB, image unknown: ...)', and an exec among them is not part of either instance's image",
+        "marks other findings coverage_limited: all of them when input was truncated, dropped or malformed or the runtime was bounded; otherwise those about a process without an exit record, citing a partial event, or about a process whose records may be among the previous instance's ambiguous records",
+        "severity: medium when input was truncated, events were dropped, the runtime was bounded, the capture is partial or records are ambiguous after PID reuse; low otherwise"
+      ],
+      "prerequisites": [
+        "doc:capture.completeness",
+        "doc:accounting",
+        "runtime:truncated"
+      ],
+      "severity": "medium",
+      "title": "Incomplete evidence",
+      "version": 2
+    }
+  ],
+  "ruleset_version": "2"
+}

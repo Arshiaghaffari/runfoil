@@ -1,0 +1,58 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/runfoil-core",
+    "crates/runfoil-strace",
+    "crates/runfoil-evidence",
+    "crates/runfoil-runtime",
+    "crates/runfoil-analysis",
+    "crates/runfoil-compare",
+    "crates/runfoil-report",
+    "crates/runfoil-capture",
+    "crates/runfoil-cli",
+    "crates/runfoil-acceptance",
+]
+exclude = ["fuzz"]
+default-members = ["crates/runfoil-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+license = "MIT OR Apache-2.0"
+repository = ""
+
+[workspace.dependencies]
+runfoil-core = { path = "crates/runfoil-core" }
+runfoil-strace = { path = "crates/runfoil-strace" }
+runfoil-evidence = { path = "crates/runfoil-evidence" }
+runfoil-runtime = { path = "crates/runfoil-runtime" }
+runfoil-analysis = { path = "crates/runfoil-analysis" }
+runfoil-compare = { path = "crates/runfoil-compare" }
+runfoil-report = { path = "crates/runfoil-report" }
+runfoil-capture = { path = "crates/runfoil-capture" }
+serde = { version = "1.0.200", features = ["derive"] }
+serde_json = "1.0.120"
+sha2 = "0.11"
+clap = { version = "4.5", features = ["derive"] }
+clap_complete = "4.5"
+libc = "0.2.150"
+signal-hook = "0.4"
+tempfile = "3.10"
+proptest = "1.5"
+jsonschema = { version = "0.64", default-features = false }
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"

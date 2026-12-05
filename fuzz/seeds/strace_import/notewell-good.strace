@@ -1,0 +1,33 @@
+4242  1733300000.100000 execve("/usr/local/bin/notewell", ["notewell", "--profile", "daily", "--password=RUNFOIL_DUMMY_SECRET_7f3a9c"], 0x7ffd5e8a1b20 /* 12 vars */) = 0 <0.000412>
+4242  1733300000.100600 brk(NULL) = 0x55d0c2a3e000 <0.000008>
+4242  1733300000.100700 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000015>
+4242  1733300000.100800 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=27346, ...}) = 0 <0.000006>
+4242  1733300000.100900 mmap(NULL, 27346, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f3c1a2b4000 <0.000010>
+4242  1733300000.101000 close(3</etc/ld.so.cache>) = 0 <0.000005>
+4242  1733300000.101100 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000014>
+4242  1733300000.101200 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+4242  1733300000.101300 mmap(NULL, 2264656, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7f3c1a000000 <0.000011>
+4242  1733300000.101400 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+4242  1733300000.102000 openat(AT_FDCWD, "/etc/notewell/notewell.conf", O_RDONLY|O_CLOEXEC) = 3</etc/notewell/notewell.conf> <0.000020>
+4242  1733300000.102100 read(3</etc/notewell/notewell.conf>, "store=/var/lib/notewell\ntoken=RUNFOIL_DUMMY_SECRET_7f3a9c\n", 4096) = 58 <0.000009>
+4242  1733300000.102200 close(3</etc/notewell/notewell.conf>) = 0 <0.000004>
+4242  1733300000.102300 newfstatat(AT_FDCWD, "/home/alice/.notewell.local.conf", 0x7ffd5e8a0f00, 0) = -1 ENOENT (No such file or directory) <0.000008>
+4242  1733300000.102400 openat(AT_FDCWD, "/var/lib/notewell/daily.db", O_RDWR|O_CREAT|O_CLOEXEC, 0600) = 4</var/lib/notewell/daily.db> <0.000031>
+4242  1733300000.102500 write(4</var/lib/notewell/daily.db>, "2024-12-04 entry: buy coffee\n", 29) = 29 <0.000012>
+4242  1733300000.102600 close(4</var/lib/notewell/daily.db>) = 0 <0.000006>
+4242  1733300000.102700 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 5<TCP:[118034]> <0.000019>
+4242  1733300000.102800 connect(5<TCP:[118034]>, {sa_family=AF_INET, sin_port=htons(7070), sin_addr=inet_addr("127.0.0.1")}, 16) = 0 <0.000090>
+4242  1733300000.102900 sendto(5<TCP:[127.0.0.1:43122->127.0.0.1:7070]>, "POST /notify HTTP/1.1\r\nAuthorization: Bearer RUNFOIL_DUMMY_SECRET_7f3a9c\r\n\r\n", 76, MSG_NOSIGNAL, NULL, 0) = 76 <0.000021>
+4242  1733300000.103000 close(5<TCP:[127.0.0.1:43122->127.0.0.1:7070]>) = 0 <0.000010>
+4242  1733300000.103100 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7f3c1a2b3a10) = 4243 <0.000120>
+4242  1733300000.103200 wait4(4243,  <unfinished ...>
+4243  1733300000.103300 execve("/usr/bin/gzip", ["gzip", "-k", "/var/lib/notewell/daily.db"], 0x7ffd5e8a1b20 /* 12 vars */) = 0 <0.000390>
+4243  1733300000.104000 openat(AT_FDCWD, "/var/lib/notewell/daily.db.gz", O_WRONLY|O_CREAT|O_EXCL, 0600) = 3</var/lib/notewell/daily.db.gz> <0.000025>
+4243  1733300000.104100 close(3</var/lib/notewell/daily.db.gz>) = 0 <0.000006>
+4243  1733300000.104200 exit_group(0) = ?
+4243  1733300000.104300 +++ exited with 0 +++
+4242  1733300000.104400 <... wait4 resumed>[{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 4243 <0.001200>
+4242  1733300000.104500 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=4243, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+4242  1733300000.104600 write(1</dev/pts/0>, "saved 1 note\n", 13) = 13 <0.000015>
+4242  1733300000.104700 exit_group(0) = ?
+4242  1733300000.104800 +++ exited with 0 +++

@@ -1,0 +1,68 @@
+# gate: 03-clippy-linux-musl
+# tree: 40ad6552a68b6aefc44de41b0d2fffccd8f9360f
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: cargo clippy --workspace --all-targets --all-features --locked --offline --target x86_64-unknown-linux-musl -- -D warnings
+# exit: 0
+# seconds: 10
+
+   Compiling jsonschema-value v0.64.1
+   Compiling unicode-general-category v1.1.0
+    Checking foldhash v0.2.0
+    Checking rusty-fork v0.3.1
+    Checking allocator-api2 v0.2.22
+    Checking borrow-or-share v0.2.4
+    Checking bit-vec v0.8.0
+    Checking regex-automata v0.4.19
+    Checking proptest v1.12.0
+    Checking parking_lot v0.12.5
+    Checking num-integer v0.1.47
+    Checking bit-set v0.8.0
+    Checking percent-encoding v2.3.2
+    Checking hashbrown v0.17.2
+    Checking num-cmp v0.1.0
+    Checking bytecount v0.6.9
+    Checking vsimd v0.8.0
+    Checking micromap v0.3.0
+    Checking outref v0.5.2
+    Checking num-bigint v0.4.8
+    Checking jsonschema-regex v0.64.1
+    Checking uuid-simd v0.8.0
+    Checking data-encoding v2.11.1
+    Checking errno v0.3.15
+   Compiling signal-hook v0.4.6
+    Checking utf8parse v0.2.2
+    Checking signal-hook-registry v1.4.8
+    Checking colorchoice v1.0.6
+    Checking anstyle-parse v1.0.1
+    Checking anstyle v1.0.15
+    Checking is_terminal_polyfill v1.70.2
+    Checking anstyle-query v1.1.6
+    Checking strsim v0.11.1
+    Checking clap_lex v1.1.2
+    Checking anstream v1.0.1
+    Checking fancy-regex v0.20.2
+    Checking regex v1.13.2
+   Compiling strum_macros v0.28.0
+    Checking clap_builder v4.6.10
+   Compiling serde_derive v1.0.229
+   Compiling ref-cast-impl v1.0.27
+   Compiling clap_derive v4.6.9
+    Checking strum v0.28.0
+    Checking clap v4.6.10
+    Checking clap_complete v4.6.12
+    Checking runfoil-core v0.1.0 (<repo>/crates/runfoil-core)
+    Checking fluent-uri v0.4.1
+    Checking email_address v0.2.10
+    Checking referencing v0.64.1
+    Checking jsonschema v0.64.1
+    Checking runfoil-strace v0.1.0 (<repo>/crates/runfoil-strace)
+    Checking runfoil-runtime v0.1.0 (<repo>/crates/runfoil-runtime)
+    Checking runfoil-evidence v0.1.0 (<repo>/crates/runfoil-evidence)
+    Checking runfoil-capture v0.1.0 (<repo>/crates/runfoil-capture)
+    Checking runfoil-analysis v0.1.0 (<repo>/crates/runfoil-analysis)
+    Checking runfoil-compare v0.1.0 (<repo>/crates/runfoil-compare)
+    Checking runfoil-report v0.1.0 (<repo>/crates/runfoil-report)
+    Checking runfoil v0.1.0 (<repo>/crates/runfoil-cli)
+    Checking runfoil-acceptance v0.1.0 (<repo>/crates/runfoil-acceptance)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.44s

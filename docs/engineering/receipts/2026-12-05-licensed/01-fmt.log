@@ -1,0 +1,8 @@
+# gate: 01-fmt
+# tree: afbb92bcaa53398361a114bab13968e8eafa9a68
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: cargo fmt --all -- --check
+# exit: 0
+# seconds: 1
+

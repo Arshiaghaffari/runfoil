@@ -1,0 +1,4990 @@
+{
+  "format": "runfoil-bench",
+  "format_version": 1,
+  "harness_version": "1.0.0",
+  "provisional": false,
+  "note": "release candidate tree 40ad6552; macOS arm64 host otherwise idle",
+  "started_at": "2026-12-04T19:22:43Z",
+  "finished_at": "2026-12-04T19:27:32Z",
+  "invocation": {
+    "quick": false,
+    "sizes": [
+      10000,
+      100000,
+      800000
+    ],
+    "runs": 5,
+    "warmup": 1,
+    "timeout_s": 900,
+    "skip_live": false
+  },
+  "environment": {
+    "os": {
+      "system": "Darwin",
+      "kernel_release": "27.2.0",
+      "name": "macOS",
+      "version": "27.2.1",
+      "build": "26B131"
+    },
+    "arch": "arm64",
+    "cpu": {
+      "model": "Apple M4",
+      "logical_cores": 10,
+      "physical_cores": 10,
+      "performance_cores": 4,
+      "efficiency_cores": 6
+    },
+    "memory_bytes": 17179869184,
+    "python": "3.13.5",
+    "hardware_model": "Mac16,12",
+    "rust": {
+      "rustc_vV": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "release": "1.99.1",
+      "commit_hash": "58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "host": "aarch64-apple-darwin",
+      "llvm": "23.1.1",
+      "toolchain_file_channel": "1.99.1",
+      "binary_rustc_commits": [
+        "58cf8f9c35b355199727627d07ae34a4e2846d67"
+      ],
+      "binary_matches_rustc": true
+    },
+    "release_profile": {
+      "source": "<repo>/Cargo.toml [profile.release]",
+      "settings": {
+        "codegen-units": 1,
+        "lto": "thin"
+      },
+      "note": "keys not listed take Cargo's defaults for the release profile; the harness cannot prove which profile the binary was built with"
+    },
+    "load_average_start": [
+      4.54736328125,
+      4.99755859375,
+      4.19287109375
+    ]
+  },
+  "cli": {
+    "path": "<cli-dir>/runfoil",
+    "sha256": "22466cbb7d25187a539b4cbb1f27b2e95c4723f5606ec09b090f76c3d7ade7b4",
+    "bytes": 4520608,
+    "version": "runfoil 0.1.0",
+    "version_json": {
+      "tool": {
+        "name": "runfoil",
+        "version": "0.1.0"
+      },
+      "ruleset_version": "2",
+      "normalization_profile": "runfoil-norm/1",
+      "fingerprint_algorithm": "runfoil-fp/1"
+    },
+    "path_suggests_release_build": true
+  },
+  "measurement": {
+    "tool": "/usr/bin/time -l (maximum resident set size reported in bytes)",
+    "tool_kind": "darwin",
+    "clock": "Python time.perf_counter_ns() in the harness (monotonic), around spawning and reaping the measurement tool",
+    "timing_boundary": "each sample is one whole runfoil process: from just before the harness spawns the measurement tool until the harness has reaped it. Included: starting the time tool and runfoil (exec, dynamic loading), reading every input file, all computation, writing every output (the -o file, or standard output redirected to a file in the work directory) and process exit. Excluded: deleting the previous outputs, hashing outputs, parsing the time report. Inputs are in the OS file cache (written or read moments before).",
+    "time_tool_real_s": "the time tool's own wall-clock figure (10 ms resolution), kept as a cross-check",
+    "warmup_runs": 1,
+    "measured_runs": 5,
+    "order": "round-robin: each round runs every command once, in the order import, verify, graph, diagnose, diff, fingerprint, report, export",
+    "cold_start": "no genuine cold start was measured. Dropping the OS file cache needs root (Linux: sync; echo 3 > /proc/sys/vm/drop_caches; macOS: sudo purge), which the harness never does. The first (warm-up) run of every command is kept separately as `first_run` and is not a cold start: its inputs had just been written or read.",
+    "environment_variables_set": {
+      "SOURCE_DATE_EPOCH": "1796380000",
+      "LC_ALL": "C"
+    }
+  },
+  "generator": {
+    "path": "<repo>/research/lab/scenarios/14-large-trace/generate.py",
+    "sha256": "33258a2b89cd1ec8d1fb8cc7b8dd0502c1b40188c63d1dd492dc0fcfa55d9b52",
+    "seeds": {
+      "left": 1414,
+      "right": 1415
+    },
+    "pinned_sizes": [
+      100000,
+      1000000
+    ],
+    "pinned_seed": 1414
+  },
+  "evidence_read_limit_bytes": 1073741824,
+  "datasets": [
+    {
+      "lines": 10000,
+      "left": {
+        "seed": 1414,
+        "file": "left.strace",
+        "bytes": 1279051,
+        "sha256": "d9d8bedb593c979d70fa1116c2421189126f93a7449965a7ec29582fb066f237",
+        "generator_stats": {
+          "clone_lines": 21,
+          "events_if_resumed_lines_merge": 9784,
+          "execve_lines": 22,
+          "exit_lines": 22,
+          "failed_syscalls": 242,
+          "lines": 10000,
+          "processes": 22,
+          "resumed_lines": 216,
+          "seed": 1414,
+          "signal_lines": 21,
+          "syscall_lines": 9525,
+          "unfinished_lines": 216
+        },
+        "setup": {
+          "import_exit": 0,
+          "import_errors": [],
+          "evidence_bytes": 10880310,
+          "exceeds_evidence_read_limit": false,
+          "events": 9784,
+          "processes": 22,
+          "input_lines": 10000,
+          "counts_source": "runfoil inspect --format json",
+          "inspect_exit": 0,
+          "usable": true,
+          "integrity": "pass",
+          "completeness": {
+            "capture": "complete",
+            "parse": "complete",
+            "reasons": []
+          },
+          "lines_malformed": 0,
+          "lines_dropped": 0,
+          "events_dropped": 0,
+          "resumed_pairs": 216,
+          "truncated": false,
+          "stop_reason": "eof"
+        }
+      },
+      "right": {
+        "seed": 1415,
+        "file": "right.strace",
+        "bytes": 1281356,
+        "sha256": "70e83df33d176a612462e538bce568331fecb6cda579b124fbf14befee7f2340",
+        "generator_stats": {
+          "clone_lines": 22,
+          "events_if_resumed_lines_merge": 9796,
+          "execve_lines": 23,
+          "exit_lines": 23,
+          "failed_syscalls": 271,
+          "lines": 10000,
+          "processes": 23,
+          "resumed_lines": 204,
+          "seed": 1415,
+          "signal_lines": 22,
+          "syscall_lines": 9547,
+          "unfinished_lines": 204
+        },
+        "setup": {
+          "import_exit": 0,
+          "import_errors": [],
+          "evidence_bytes": 10897506,
+          "exceeds_evidence_read_limit": false,
+          "events": 9796,
+          "processes": 23,
+          "input_lines": 10000,
+          "counts_source": "runfoil inspect --format json",
+          "inspect_exit": 0,
+          "usable": true,
+          "integrity": "pass",
+          "completeness": {
+            "capture": "complete",
+            "parse": "complete",
+            "reasons": []
+          },
+          "lines_malformed": 0,
+          "lines_dropped": 0,
+          "events_dropped": 0,
+          "resumed_pairs": 204,
+          "truncated": false,
+          "stop_reason": "eof"
+        }
+      }
+    },
+    {
+      "lines": 100000,
+      "left": {
+        "seed": 1414,
+        "file": "left.strace",
+        "bytes": 12821855,
+        "sha256": "344e4591d5334b8d8a572d4668e9b840fc2fc280518fdc02bcdbd1301c407a83",
+        "generator_stats": {
+          "clone_lines": 192,
+          "events_if_resumed_lines_merge": 97984,
+          "execve_lines": 193,
+          "exit_lines": 193,
+          "failed_syscalls": 2681,
+          "lines": 100000,
+          "processes": 193,
+          "resumed_lines": 2016,
+          "seed": 1414,
+          "signal_lines": 192,
+          "syscall_lines": 95583,
+          "unfinished_lines": 2016
+        },
+        "pinned_sha256_check": "match",
+        "setup": {
+          "import_exit": 0,
+          "import_errors": [],
+          "evidence_bytes": 109384575,
+          "exceeds_evidence_read_limit": false,
+          "events": 97984,
+          "processes": 193,
+          "input_lines": 100000,
+          "counts_source": "runfoil inspect --format json",
+          "inspect_exit": 0,
+          "usable": true,
+          "integrity": "pass",
+          "completeness": {
+            "capture": "complete",
+            "parse": "complete",
+            "reasons": []
+          },
+          "lines_malformed": 0,
+          "lines_dropped": 0,
+          "events_dropped": 0,
+          "resumed_pairs": 2016,
+          "truncated": false,
+          "stop_reason": "eof"
+        }
+      },
+      "right": {
+        "seed": 1415,
+        "file": "right.strace",
+        "bytes": 12826906,
+        "sha256": "1eed8c44931b1f9adcde0a82b175c92b7ee83ebdecf030f28d24b2fcdca38dd3",
+        "generator_stats": {
+          "clone_lines": 194,
+          "events_if_resumed_lines_merge": 98022,
+          "execve_lines": 195,
+          "exit_lines": 195,
+          "failed_syscalls": 2822,
+          "lines": 100000,
+          "processes": 195,
+          "resumed_lines": 1978,
+          "seed": 1415,
+          "signal_lines": 194,
+          "syscall_lines": 95655,
+          "unfinished_lines": 1978
+        },
+        "setup": {
+          "import_exit": 0,
+          "import_errors": [],
+          "evidence_bytes": 109471818,
+          "exceeds_evidence_read_limit": false,
+          "events": 98022,
+          "processes": 195,
+          "input_lines": 100000,
+          "counts_source": "runfoil inspect --format json",
+          "inspect_exit": 0,
+          "usable": true,
+          "integrity": "pass",
+          "completeness": {
+            "capture": "complete",
+            "parse": "complete",
+            "reasons": []
+          },
+          "lines_malformed": 0,
+          "lines_dropped": 0,
+          "events_dropped": 0,
+          "resumed_pairs": 1978,
+          "truncated": false,
+          "stop_reason": "eof"
+        }
+      }
+    },
+    {
+      "lines": 800000,
+      "left": {
+        "seed": 1414,
+        "file": "left.strace",
+        "bytes": 102627168,
+        "sha256": "dfa85fe795cac355afb88843659a75e4bc7b77822352333ae7a871dfa53fe923",
+        "generator_stats": {
+          "clone_lines": 1449,
+          "events_if_resumed_lines_merge": 784333,
+          "execve_lines": 1450,
+          "exit_lines": 1450,
+          "failed_syscalls": 22238,
+          "lines": 800000,
+          "processes": 1450,
+          "resumed_lines": 15667,
+          "seed": 1414,
+          "signal_lines": 1449,
+          "syscall_lines": 765767,
+          "unfinished_lines": 15667
+        },
+        "setup": {
+          "import_exit": 0,
+          "import_errors": [],
+          "evidence_bytes": 804405095,
+          "exceeds_evidence_read_limit": false,
+          "events": 717309,
+          "processes": 1328,
+          "input_lines": 731656,
+          "counts_source": "runfoil inspect --format json",
+          "inspect_exit": 0,
+          "usable": true,
+          "integrity": "pass",
+          "completeness": {
+            "capture": "partial",
+            "parse": "partial",
+            "reasons": [
+              "dropped_events",
+              "dropped_lines",
+              "limit_max_evidence_bytes",
+              "process_without_exit"
+            ]
+          },
+          "lines_malformed": 0,
+          "lines_dropped": 1,
+          "events_dropped": 1,
+          "resumed_pairs": 14346,
+          "truncated": true,
+          "stop_reason": "limit_max_evidence_bytes"
+        }
+      },
+      "right": {
+        "seed": 1415,
+        "file": "right.strace",
+        "bytes": 102620278,
+        "sha256": "fe69557a5545f6ed80321c51a82f0defd4b3ce7fe13cb5f055f5737fe28e82f8",
+        "generator_stats": {
+          "clone_lines": 1426,
+          "events_if_resumed_lines_merge": 784281,
+          "execve_lines": 1427,
+          "exit_lines": 1427,
+          "failed_syscalls": 21855,
+          "lines": 800000,
+          "processes": 1427,
+          "resumed_lines": 15719,
+          "seed": 1415,
+          "signal_lines": 1426,
+          "syscall_lines": 765709,
+          "unfinished_lines": 15719
+        },
+        "setup": {
+          "import_exit": 0,
+          "import_errors": [],
+          "evidence_bytes": 804399792,
+          "exceeds_evidence_read_limit": false,
+          "events": 717276,
+          "processes": 1307,
+          "input_lines": 731676,
+          "counts_source": "runfoil inspect --format json",
+          "inspect_exit": 0,
+          "usable": true,
+          "integrity": "pass",
+          "completeness": {
+            "capture": "partial",
+            "parse": "partial",
+            "reasons": [
+              "dropped_events",
+              "dropped_lines",
+              "limit_max_evidence_bytes",
+              "process_without_exit"
+            ]
+          },
+          "lines_malformed": 0,
+          "lines_dropped": 1,
+          "events_dropped": 1,
+          "resumed_pairs": 14399,
+          "truncated": true,
+          "stop_reason": "limit_max_evidence_bytes"
+        }
+      }
+    }
+  ],
+  "startup": {
+    "size_lines": null,
+    "command": "startup (--version)",
+    "argv": [
+      "runfoil",
+      "--version"
+    ],
+    "stdout_to": null,
+    "expected_exit": [
+      0
+    ],
+    "input": "none",
+    "events": null,
+    "lines": null,
+    "input_bytes": null,
+    "warmup_runs": 1,
+    "measured_runs": 5,
+    "status": "ok",
+    "elapsed_s": {
+      "n": 5,
+      "median": 0.003677,
+      "min": 0.003516,
+      "max": 0.003819
+    },
+    "time_tool_real_s": {
+      "n": 5,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "user_s": {
+      "n": 5,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "sys_s": {
+      "n": 5,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "max_rss_bytes": {
+      "n": 5,
+      "median": 2703360,
+      "min": 2686976,
+      "max": 2703360
+    },
+    "peak_footprint_bytes": {
+      "n": 5,
+      "median": 1491352,
+      "min": 1474968,
+      "max": 1491352
+    },
+    "first_run": {
+      "elapsed_s": 0.004537,
+      "max_rss_bytes": 2703360,
+      "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+    },
+    "output_bytes": null,
+    "outputs_identical_across_runs": null,
+    "samples": [
+      {
+        "phase": "warmup",
+        "round": 1,
+        "elapsed_s": 0.004537,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2703360,
+        "peak_footprint_bytes": 1491352,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      },
+      {
+        "phase": "measured",
+        "round": 1,
+        "elapsed_s": 0.00378,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2703360,
+        "peak_footprint_bytes": 1491352,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      },
+      {
+        "phase": "measured",
+        "round": 2,
+        "elapsed_s": 0.003645,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2703360,
+        "peak_footprint_bytes": 1491352,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      },
+      {
+        "phase": "measured",
+        "round": 3,
+        "elapsed_s": 0.003677,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2686976,
+        "peak_footprint_bytes": 1474968,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      },
+      {
+        "phase": "measured",
+        "round": 4,
+        "elapsed_s": 0.003516,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2703360,
+        "peak_footprint_bytes": 1491352,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      },
+      {
+        "phase": "measured",
+        "round": 5,
+        "elapsed_s": 0.003819,
+        "time_tool_real_s": 0.0,
+        "user_s": 0.0,
+        "sys_s": 0.0,
+        "max_rss_bytes": 2686976,
+        "peak_footprint_bytes": 1474968,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "output_bytes": null,
+        "output_sha256": null
+      }
+    ],
+    "events_per_s": null,
+    "lines_per_s": null,
+    "input_mib_per_s": null,
+    "us_per_event": null
+  },
+  "results": [
+    {
+      "size_lines": 10000,
+      "command": "import",
+      "argv": [
+        "runfoil",
+        "import",
+        "strace",
+        "left.strace",
+        "-o",
+        "out/import.json"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "trace",
+      "events": 9784,
+      "lines": 10000,
+      "input_bytes": 1279051,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.123911,
+        "min": 0.120459,
+        "max": 0.125442
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.12,
+        "min": 0.11,
+        "max": 0.12
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.1,
+        "min": 0.09,
+        "max": 0.1
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 19349504,
+        "min": 19333120,
+        "max": 19496960
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 17351088,
+        "min": 17334704,
+        "max": 17498544
+      },
+      "first_run": {
+        "elapsed_s": 0.121877,
+        "max_rss_bytes": 19316736,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 10880310,
+        "min": 10880310,
+        "max": 10880310
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.121877,
+          "time_tool_real_s": 0.11,
+          "user_s": 0.09,
+          "sys_s": 0.0,
+          "max_rss_bytes": 19316736,
+          "peak_footprint_bytes": 17318320,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 10880310,
+          "output_sha256": "dff05e775e5b46d4c20971073c906cb095f296daec6a5792a40ae51662345e0a"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.120459,
+          "time_tool_real_s": 0.11,
+          "user_s": 0.09,
+          "sys_s": 0.0,
+          "max_rss_bytes": 19333120,
+          "peak_footprint_bytes": 17334704,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 10880310,
+          "output_sha256": "dff05e775e5b46d4c20971073c906cb095f296daec6a5792a40ae51662345e0a"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.125409,
+          "time_tool_real_s": 0.12,
+          "user_s": 0.1,
+          "sys_s": 0.0,
+          "max_rss_bytes": 19349504,
+          "peak_footprint_bytes": 17351088,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 10880310,
+          "output_sha256": "dff05e775e5b46d4c20971073c906cb095f296daec6a5792a40ae51662345e0a"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.123264,
+          "time_tool_real_s": 0.12,
+          "user_s": 0.1,
+          "sys_s": 0.0,
+          "max_rss_bytes": 19349504,
+          "peak_footprint_bytes": 17351088,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 10880310,
+          "output_sha256": "dff05e775e5b46d4c20971073c906cb095f296daec6a5792a40ae51662345e0a"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.125442,
+          "time_tool_real_s": 0.12,
+          "user_s": 0.1,
+          "sys_s": 0.0,
+          "max_rss_bytes": 19496960,
+          "peak_footprint_bytes": 17498544,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 10880310,
+          "output_sha256": "dff05e775e5b46d4c20971073c906cb095f296daec6a5792a40ae51662345e0a"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.123911,
+          "time_tool_real_s": 0.12,
+          "user_s": 0.1,
+          "sys_s": 0.0,
+          "max_rss_bytes": 19365888,
+          "peak_footprint_bytes": 17367472,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 10880310,
+          "output_sha256": "dff05e775e5b46d4c20971073c906cb095f296daec6a5792a40ae51662345e0a"
+        }
+      ],
+      "events_per_s": 78959.89863692489,
+      "lines_per_s": 80703.08527895022,
+      "input_mib_per_s": 9.84414691249147,
+      "us_per_event": 12.66465658217498,
+      "rss_per_input_byte": 15.128016005616665,
+      "rss_bytes_per_event": 1977.6680294358137
+    },
+    {
+      "size_lines": 10000,
+      "command": "verify",
+      "argv": [
+        "runfoil",
+        "verify",
+        "left.json"
+      ],
+      "stdout_to": "out/verify.txt",
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 9784,
+      "lines": null,
+      "input_bytes": 10880310,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.036513,
+        "min": 0.036295,
+        "max": 0.037002
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.03,
+        "min": 0.03,
+        "max": 0.03
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.03,
+        "min": 0.03,
+        "max": 0.03
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 25116672,
+        "min": 25083904,
+        "max": 25133056
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 23167408,
+        "min": 23134640,
+        "max": 23183792
+      },
+      "first_run": {
+        "elapsed_s": 0.035941,
+        "max_rss_bytes": 25100288,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 799,
+        "min": 799,
+        "max": 799
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.035941,
+          "time_tool_real_s": 0.03,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 25100288,
+          "peak_footprint_bytes": 23151024,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 799,
+          "output_sha256": "c1db68ca14be918cadc6d268351400046fdc9ff58017375c88f510cc0e7dc6a5"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.036684,
+          "time_tool_real_s": 0.03,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 25133056,
+          "peak_footprint_bytes": 23183792,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 799,
+          "output_sha256": "c1db68ca14be918cadc6d268351400046fdc9ff58017375c88f510cc0e7dc6a5"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.036339,
+          "time_tool_real_s": 0.03,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 25083904,
+          "peak_footprint_bytes": 23134640,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 799,
+          "output_sha256": "c1db68ca14be918cadc6d268351400046fdc9ff58017375c88f510cc0e7dc6a5"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.037002,
+          "time_tool_real_s": 0.03,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 25116672,
+          "peak_footprint_bytes": 23167408,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 799,
+          "output_sha256": "c1db68ca14be918cadc6d268351400046fdc9ff58017375c88f510cc0e7dc6a5"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.036513,
+          "time_tool_real_s": 0.03,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 25083904,
+          "peak_footprint_bytes": 23134640,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 799,
+          "output_sha256": "c1db68ca14be918cadc6d268351400046fdc9ff58017375c88f510cc0e7dc6a5"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.036295,
+          "time_tool_real_s": 0.03,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 25133056,
+          "peak_footprint_bytes": 23183792,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 799,
+          "output_sha256": "c1db68ca14be918cadc6d268351400046fdc9ff58017375c88f510cc0e7dc6a5"
+        }
+      ],
+      "events_per_s": 267959.35694136337,
+      "lines_per_s": null,
+      "input_mib_per_s": 284.1802153079201,
+      "us_per_event": 3.7319092395748155,
+      "rss_per_input_byte": 2.3084518731543495,
+      "rss_bytes_per_event": 2567.1169255928044
+    },
+    {
+      "size_lines": 10000,
+      "command": "graph",
+      "argv": [
+        "runfoil",
+        "graph",
+        "left.json",
+        "--format",
+        "json",
+        "-o",
+        "out/graph.json"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 9784,
+      "lines": null,
+      "input_bytes": 10880310,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.061287,
+        "min": 0.060048,
+        "max": 0.061743
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.05,
+        "min": 0.05,
+        "max": 0.05
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.04,
+        "min": 0.04,
+        "max": 0.04
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 38928384,
+        "min": 38912000,
+        "max": 38977536
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 36520368,
+        "min": 36503984,
+        "max": 36569520
+      },
+      "first_run": {
+        "elapsed_s": 0.059539,
+        "max_rss_bytes": 38944768,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 1912651,
+        "min": 1912651,
+        "max": 1912651
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.059539,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 38944768,
+          "peak_footprint_bytes": 36536752,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1912651,
+          "output_sha256": "ff37845d4589663e630061ed0f7a9680fdea57af1561042f13e72aaa26d7910f"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.060936,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 38928384,
+          "peak_footprint_bytes": 36520368,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1912651,
+          "output_sha256": "ff37845d4589663e630061ed0f7a9680fdea57af1561042f13e72aaa26d7910f"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.061476,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 38977536,
+          "peak_footprint_bytes": 36569520,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1912651,
+          "output_sha256": "ff37845d4589663e630061ed0f7a9680fdea57af1561042f13e72aaa26d7910f"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.060048,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 38928384,
+          "peak_footprint_bytes": 36520368,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1912651,
+          "output_sha256": "ff37845d4589663e630061ed0f7a9680fdea57af1561042f13e72aaa26d7910f"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.061287,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 38912000,
+          "peak_footprint_bytes": 36503984,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1912651,
+          "output_sha256": "ff37845d4589663e630061ed0f7a9680fdea57af1561042f13e72aaa26d7910f"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.061743,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 38928384,
+          "peak_footprint_bytes": 36520368,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1912651,
+          "output_sha256": "ff37845d4589663e630061ed0f7a9680fdea57af1561042f13e72aaa26d7910f"
+        }
+      ],
+      "events_per_s": 159642.338505719,
+      "lines_per_s": null,
+      "input_mib_per_s": 169.30625094290934,
+      "us_per_event": 6.264002452984465,
+      "rss_per_input_byte": 3.5778745274721033,
+      "rss_bytes_per_event": 3978.780049059689
+    },
+    {
+      "size_lines": 10000,
+      "command": "diagnose",
+      "argv": [
+        "runfoil",
+        "diagnose",
+        "left.json",
+        "--format",
+        "json"
+      ],
+      "stdout_to": "out/diagnose.json",
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 9784,
+      "lines": null,
+      "input_bytes": 10880310,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.044024,
+        "min": 0.043591,
+        "max": 0.044242
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.04,
+        "min": 0.04,
+        "max": 0.04
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.03,
+        "min": 0.03,
+        "max": 0.03
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 31784960,
+        "min": 31703040,
+        "max": 31817728
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 29229488,
+        "min": 29147568,
+        "max": 29262256
+      },
+      "first_run": {
+        "elapsed_s": 0.04385,
+        "max_rss_bytes": 31768576,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 376182,
+        "min": 376182,
+        "max": 376182
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.04385,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 31768576,
+          "peak_footprint_bytes": 29213104,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376182,
+          "output_sha256": "26d12d1dfbf2ab00426d3ff254d3ea309e6fc1fc06bc7ae00a446bb0e3a020c4"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.043798,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 31817728,
+          "peak_footprint_bytes": 29262256,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376182,
+          "output_sha256": "26d12d1dfbf2ab00426d3ff254d3ea309e6fc1fc06bc7ae00a446bb0e3a020c4"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.043591,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 31784960,
+          "peak_footprint_bytes": 29229488,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376182,
+          "output_sha256": "26d12d1dfbf2ab00426d3ff254d3ea309e6fc1fc06bc7ae00a446bb0e3a020c4"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.044242,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 31703040,
+          "peak_footprint_bytes": 29147568,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376182,
+          "output_sha256": "26d12d1dfbf2ab00426d3ff254d3ea309e6fc1fc06bc7ae00a446bb0e3a020c4"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.044045,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 31817728,
+          "peak_footprint_bytes": 29262256,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376182,
+          "output_sha256": "26d12d1dfbf2ab00426d3ff254d3ea309e6fc1fc06bc7ae00a446bb0e3a020c4"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.044024,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 31752192,
+          "peak_footprint_bytes": 29196720,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376182,
+          "output_sha256": "26d12d1dfbf2ab00426d3ff254d3ea309e6fc1fc06bc7ae00a446bb0e3a020c4"
+        }
+      ],
+      "events_per_s": 222242.41322914773,
+      "lines_per_s": null,
+      "input_mib_per_s": 235.6958068675742,
+      "us_per_event": 4.499591169255928,
+      "rss_per_input_byte": 2.921328528323182,
+      "rss_bytes_per_event": 3248.6672117743256
+    },
+    {
+      "size_lines": 10000,
+      "command": "diff",
+      "argv": [
+        "runfoil",
+        "diff",
+        "left.json",
+        "right.json",
+        "--format",
+        "json"
+      ],
+      "stdout_to": "out/diff.json",
+      "expected_exit": [
+        1
+      ],
+      "input": "two evidence files (seeds 1414 and 1415)",
+      "events": 19580,
+      "lines": null,
+      "input_bytes": 21777816,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.106757,
+        "min": 0.105897,
+        "max": 0.107323
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.1,
+        "min": 0.1,
+        "max": 0.1
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.09,
+        "min": 0.09,
+        "max": 0.09
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 71319552,
+        "min": 71286784,
+        "max": 71368704
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 68911560,
+        "min": 68895200,
+        "max": 68977120
+      },
+      "first_run": {
+        "elapsed_s": 0.106322,
+        "max_rss_bytes": 71335936,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 3318446,
+        "min": 3318446,
+        "max": 3318446
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.106322,
+          "time_tool_real_s": 0.1,
+          "user_s": 0.09,
+          "sys_s": 0.0,
+          "max_rss_bytes": 71335936,
+          "peak_footprint_bytes": 68944352,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 3318446,
+          "output_sha256": "91e17a64913d12884bae82aab7aa32917f368b708d997c08379bdeb3c56fbe83"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.106757,
+          "time_tool_real_s": 0.1,
+          "user_s": 0.09,
+          "sys_s": 0.0,
+          "max_rss_bytes": 71335936,
+          "peak_footprint_bytes": 68944352,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 3318446,
+          "output_sha256": "91e17a64913d12884bae82aab7aa32917f368b708d997c08379bdeb3c56fbe83"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.107323,
+          "time_tool_real_s": 0.1,
+          "user_s": 0.09,
+          "sys_s": 0.0,
+          "max_rss_bytes": 71368704,
+          "peak_footprint_bytes": 68977120,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 3318446,
+          "output_sha256": "91e17a64913d12884bae82aab7aa32917f368b708d997c08379bdeb3c56fbe83"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.106244,
+          "time_tool_real_s": 0.1,
+          "user_s": 0.09,
+          "sys_s": 0.0,
+          "max_rss_bytes": 71319552,
+          "peak_footprint_bytes": 68911560,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 3318446,
+          "output_sha256": "91e17a64913d12884bae82aab7aa32917f368b708d997c08379bdeb3c56fbe83"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.105897,
+          "time_tool_real_s": 0.1,
+          "user_s": 0.09,
+          "sys_s": 0.0,
+          "max_rss_bytes": 71286784,
+          "peak_footprint_bytes": 68895200,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 3318446,
+          "output_sha256": "91e17a64913d12884bae82aab7aa32917f368b708d997c08379bdeb3c56fbe83"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.10687,
+          "time_tool_real_s": 0.1,
+          "user_s": 0.09,
+          "sys_s": 0.0,
+          "max_rss_bytes": 71286784,
+          "peak_footprint_bytes": 68895200,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 3318446,
+          "output_sha256": "91e17a64913d12884bae82aab7aa32917f368b708d997c08379bdeb3c56fbe83"
+        }
+      ],
+      "events_per_s": 183407.17704693836,
+      "lines_per_s": null,
+      "input_mib_per_s": 194.544093470415,
+      "us_per_event": 5.4523493360572015,
+      "rss_per_input_byte": 3.2748716400212032,
+      "rss_bytes_per_event": 3642.469458631256
+    },
+    {
+      "size_lines": 10000,
+      "command": "fingerprint",
+      "argv": [
+        "runfoil",
+        "fingerprint",
+        "left.json",
+        "--format",
+        "json"
+      ],
+      "stdout_to": "out/fingerprint.json",
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 9784,
+      "lines": null,
+      "input_bytes": 10880310,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.043945,
+        "min": 0.043574,
+        "max": 0.044164
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.04,
+        "min": 0.04,
+        "max": 0.04
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.03,
+        "min": 0.03,
+        "max": 0.03
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 36110336,
+        "min": 36044800,
+        "max": 36126720
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 33669552,
+        "min": 33604016,
+        "max": 33685936
+      },
+      "first_run": {
+        "elapsed_s": 0.044095,
+        "max_rss_bytes": 36143104,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 486,
+        "min": 486,
+        "max": 486
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.044095,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 36143104,
+          "peak_footprint_bytes": 33702320,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 486,
+          "output_sha256": "5d683e2aa759e0f112a6f3f1a695c68bdf820c9b31cc5baebcc126bc47a8dd3c"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.043574,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 36126720,
+          "peak_footprint_bytes": 33685936,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 486,
+          "output_sha256": "5d683e2aa759e0f112a6f3f1a695c68bdf820c9b31cc5baebcc126bc47a8dd3c"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.044164,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 36044800,
+          "peak_footprint_bytes": 33604016,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 486,
+          "output_sha256": "5d683e2aa759e0f112a6f3f1a695c68bdf820c9b31cc5baebcc126bc47a8dd3c"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.043692,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 36093952,
+          "peak_footprint_bytes": 33653168,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 486,
+          "output_sha256": "5d683e2aa759e0f112a6f3f1a695c68bdf820c9b31cc5baebcc126bc47a8dd3c"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.044042,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 36110336,
+          "peak_footprint_bytes": 33669552,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 486,
+          "output_sha256": "5d683e2aa759e0f112a6f3f1a695c68bdf820c9b31cc5baebcc126bc47a8dd3c"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.043945,
+          "time_tool_real_s": 0.04,
+          "user_s": 0.03,
+          "sys_s": 0.0,
+          "max_rss_bytes": 36110336,
+          "peak_footprint_bytes": 33669552,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 486,
+          "output_sha256": "5d683e2aa759e0f112a6f3f1a695c68bdf820c9b31cc5baebcc126bc47a8dd3c"
+        }
+      ],
+      "events_per_s": 222641.93878712028,
+      "lines_per_s": null,
+      "input_mib_per_s": 236.11951761379194,
+      "us_per_event": 4.491516762060507,
+      "rss_per_input_byte": 3.318870142486749,
+      "rss_bytes_per_event": 3690.7538838920686
+    },
+    {
+      "size_lines": 10000,
+      "command": "report",
+      "argv": [
+        "runfoil",
+        "report",
+        "left.json",
+        "--format",
+        "markdown",
+        "-o",
+        "out/report.md"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 9784,
+      "lines": null,
+      "input_bytes": 10880310,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.061652,
+        "min": 0.061266,
+        "max": 0.063162
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.05,
+        "min": 0.05,
+        "max": 0.06
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.04,
+        "min": 0.04,
+        "max": 0.04
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 41123840,
+        "min": 41123840,
+        "max": 41189376
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 38175152,
+        "min": 38175152,
+        "max": 38240688
+      },
+      "first_run": {
+        "elapsed_s": 0.06179,
+        "max_rss_bytes": 42909696,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 314938,
+        "min": 314938,
+        "max": 314938
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.06179,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 42909696,
+          "peak_footprint_bytes": 39977416,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 314938,
+          "output_sha256": "e39cdd9630471665759a29f43bdd6d68dd00988c05e1411785aa34d0b526cfa4"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.061652,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 41156608,
+          "peak_footprint_bytes": 38224328,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 314938,
+          "output_sha256": "e39cdd9630471665759a29f43bdd6d68dd00988c05e1411785aa34d0b526cfa4"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.061266,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 41123840,
+          "peak_footprint_bytes": 38175152,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 314938,
+          "output_sha256": "e39cdd9630471665759a29f43bdd6d68dd00988c05e1411785aa34d0b526cfa4"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.06222,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 41189376,
+          "peak_footprint_bytes": 38240688,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 314938,
+          "output_sha256": "e39cdd9630471665759a29f43bdd6d68dd00988c05e1411785aa34d0b526cfa4"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.06132,
+          "time_tool_real_s": 0.05,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 41123840,
+          "peak_footprint_bytes": 38175152,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 314938,
+          "output_sha256": "e39cdd9630471665759a29f43bdd6d68dd00988c05e1411785aa34d0b526cfa4"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.063162,
+          "time_tool_real_s": 0.06,
+          "user_s": 0.04,
+          "sys_s": 0.0,
+          "max_rss_bytes": 41123840,
+          "peak_footprint_bytes": 38175152,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 314938,
+          "output_sha256": "e39cdd9630471665759a29f43bdd6d68dd00988c05e1411785aa34d0b526cfa4"
+        }
+      ],
+      "events_per_s": 158697.20365924868,
+      "lines_per_s": null,
+      "input_mib_per_s": 168.3039025747435,
+      "us_per_event": 6.30130825838103,
+      "rss_per_input_byte": 3.7796570134490652,
+      "rss_bytes_per_event": 4203.172526573999
+    },
+    {
+      "size_lines": 10000,
+      "command": "export",
+      "argv": [
+        "runfoil",
+        "export",
+        "left.json",
+        "-o",
+        "out/export.jsonl"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 9784,
+      "lines": null,
+      "input_bytes": 10880310,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.094649,
+        "min": 0.094358,
+        "max": 0.100161
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.09,
+        "min": 0.09,
+        "max": 0.09
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.07,
+        "min": 0.07,
+        "max": 0.07
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 42270720,
+        "min": 42270720,
+        "max": 42287104
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 39518664,
+        "min": 39518664,
+        "max": 39535048
+      },
+      "first_run": {
+        "elapsed_s": 0.092254,
+        "max_rss_bytes": 42270720,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 9526968,
+        "min": 9526968,
+        "max": 9526968
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.092254,
+          "time_tool_real_s": 0.08,
+          "user_s": 0.07,
+          "sys_s": 0.0,
+          "max_rss_bytes": 42270720,
+          "peak_footprint_bytes": 39518664,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 9526968,
+          "output_sha256": "e5b2b43f71b482cb642fe263a5d18071e68108187c7b910bd6c50e2634e29954"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.09647,
+          "time_tool_real_s": 0.09,
+          "user_s": 0.07,
+          "sys_s": 0.0,
+          "max_rss_bytes": 42270720,
+          "peak_footprint_bytes": 39518664,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 9526968,
+          "output_sha256": "e5b2b43f71b482cb642fe263a5d18071e68108187c7b910bd6c50e2634e29954"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.100161,
+          "time_tool_real_s": 0.09,
+          "user_s": 0.07,
+          "sys_s": 0.0,
+          "max_rss_bytes": 42287104,
+          "peak_footprint_bytes": 39535048,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 9526968,
+          "output_sha256": "e5b2b43f71b482cb642fe263a5d18071e68108187c7b910bd6c50e2634e29954"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.094498,
+          "time_tool_real_s": 0.09,
+          "user_s": 0.07,
+          "sys_s": 0.0,
+          "max_rss_bytes": 42270720,
+          "peak_footprint_bytes": 39518664,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 9526968,
+          "output_sha256": "e5b2b43f71b482cb642fe263a5d18071e68108187c7b910bd6c50e2634e29954"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.094649,
+          "time_tool_real_s": 0.09,
+          "user_s": 0.07,
+          "sys_s": 0.0,
+          "max_rss_bytes": 42287104,
+          "peak_footprint_bytes": 39535048,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 9526968,
+          "output_sha256": "e5b2b43f71b482cb642fe263a5d18071e68108187c7b910bd6c50e2634e29954"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.094358,
+          "time_tool_real_s": 0.09,
+          "user_s": 0.07,
+          "sys_s": 0.0,
+          "max_rss_bytes": 42270720,
+          "peak_footprint_bytes": 39518664,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 9526968,
+          "output_sha256": "e5b2b43f71b482cb642fe263a5d18071e68108187c7b910bd6c50e2634e29954"
+        }
+      ],
+      "events_per_s": 103371.40381831821,
+      "lines_per_s": null,
+      "input_mib_per_s": 109.62896809832208,
+      "us_per_event": 9.6738552739166,
+      "rss_per_input_byte": 3.885065774780314,
+      "rss_bytes_per_event": 4320.392477514309
+    },
+    {
+      "size_lines": 100000,
+      "command": "import",
+      "argv": [
+        "runfoil",
+        "import",
+        "strace",
+        "left.strace",
+        "-o",
+        "out/import.json"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "trace",
+      "events": 97984,
+      "lines": 100000,
+      "input_bytes": 12821855,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 1.035993,
+        "min": 1.033325,
+        "max": 1.087897
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 1.03,
+        "min": 1.03,
+        "max": 1.07
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.98,
+        "min": 0.98,
+        "max": 1.01
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.02,
+        "min": 0.02,
+        "max": 0.03
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 143392768,
+        "min": 143327232,
+        "max": 143409152
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 141476368,
+        "min": 141410832,
+        "max": 141492776
+      },
+      "first_run": {
+        "elapsed_s": 1.045254,
+        "max_rss_bytes": 143425536,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 109384575,
+        "min": 109384575,
+        "max": 109384575
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 1.045254,
+          "time_tool_real_s": 1.04,
+          "user_s": 0.99,
+          "sys_s": 0.03,
+          "max_rss_bytes": 143425536,
+          "peak_footprint_bytes": 141509136,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 109384575,
+          "output_sha256": "dfcb6f380d6e694fc7c80ea15c83a96ec5a12bb4ce13cd0dfc57704dddd1b969"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 1.035993,
+          "time_tool_real_s": 1.03,
+          "user_s": 0.98,
+          "sys_s": 0.02,
+          "max_rss_bytes": 143392768,
+          "peak_footprint_bytes": 141476368,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 109384575,
+          "output_sha256": "dfcb6f380d6e694fc7c80ea15c83a96ec5a12bb4ce13cd0dfc57704dddd1b969"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 1.035854,
+          "time_tool_real_s": 1.03,
+          "user_s": 0.98,
+          "sys_s": 0.02,
+          "max_rss_bytes": 143392768,
+          "peak_footprint_bytes": 141476368,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 109384575,
+          "output_sha256": "dfcb6f380d6e694fc7c80ea15c83a96ec5a12bb4ce13cd0dfc57704dddd1b969"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 1.087897,
+          "time_tool_real_s": 1.07,
+          "user_s": 1.01,
+          "sys_s": 0.03,
+          "max_rss_bytes": 143392768,
+          "peak_footprint_bytes": 141492776,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 109384575,
+          "output_sha256": "dfcb6f380d6e694fc7c80ea15c83a96ec5a12bb4ce13cd0dfc57704dddd1b969"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 1.033325,
+          "time_tool_real_s": 1.03,
+          "user_s": 0.98,
+          "sys_s": 0.02,
+          "max_rss_bytes": 143327232,
+          "peak_footprint_bytes": 141410832,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 109384575,
+          "output_sha256": "dfcb6f380d6e694fc7c80ea15c83a96ec5a12bb4ce13cd0dfc57704dddd1b969"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 1.043373,
+          "time_tool_real_s": 1.04,
+          "user_s": 0.98,
+          "sys_s": 0.02,
+          "max_rss_bytes": 143409152,
+          "peak_footprint_bytes": 141492752,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 109384575,
+          "output_sha256": "dfcb6f380d6e694fc7c80ea15c83a96ec5a12bb4ce13cd0dfc57704dddd1b969"
+        }
+      ],
+      "events_per_s": 94579.78963178323,
+      "lines_per_s": 96525.74872610143,
+      "input_mib_per_s": 11.803046740841936,
+      "us_per_event": 10.57308336054866,
+      "rss_per_input_byte": 11.183465107037945,
+      "rss_bytes_per_event": 1463.430437622469
+    },
+    {
+      "size_lines": 100000,
+      "command": "verify",
+      "argv": [
+        "runfoil",
+        "verify",
+        "left.json"
+      ],
+      "stdout_to": "out/verify.txt",
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 97984,
+      "lines": null,
+      "input_bytes": 109384575,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.32595,
+        "min": 0.32208,
+        "max": 0.327434
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.32,
+        "min": 0.31,
+        "max": 0.32
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.3,
+        "min": 0.3,
+        "max": 0.3
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.01,
+        "min": 0.01,
+        "max": 0.01
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 206077952,
+        "min": 206028800,
+        "max": 206094336
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 204358232,
+        "min": 204309080,
+        "max": 204374616
+      },
+      "first_run": {
+        "elapsed_s": 0.323442,
+        "max_rss_bytes": 206094336,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 803,
+        "min": 803,
+        "max": 803
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.323442,
+          "time_tool_real_s": 0.32,
+          "user_s": 0.3,
+          "sys_s": 0.01,
+          "max_rss_bytes": 206094336,
+          "peak_footprint_bytes": 204374616,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 803,
+          "output_sha256": "782453101ae76832615af4e2f6457709d98adaad17b4cd1580843158c488135d"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.322132,
+          "time_tool_real_s": 0.31,
+          "user_s": 0.3,
+          "sys_s": 0.01,
+          "max_rss_bytes": 206077952,
+          "peak_footprint_bytes": 204358232,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 803,
+          "output_sha256": "782453101ae76832615af4e2f6457709d98adaad17b4cd1580843158c488135d"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.32208,
+          "time_tool_real_s": 0.31,
+          "user_s": 0.3,
+          "sys_s": 0.01,
+          "max_rss_bytes": 206028800,
+          "peak_footprint_bytes": 204309080,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 803,
+          "output_sha256": "782453101ae76832615af4e2f6457709d98adaad17b4cd1580843158c488135d"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.326611,
+          "time_tool_real_s": 0.32,
+          "user_s": 0.3,
+          "sys_s": 0.01,
+          "max_rss_bytes": 206094336,
+          "peak_footprint_bytes": 204374616,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 803,
+          "output_sha256": "782453101ae76832615af4e2f6457709d98adaad17b4cd1580843158c488135d"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.327434,
+          "time_tool_real_s": 0.32,
+          "user_s": 0.3,
+          "sys_s": 0.01,
+          "max_rss_bytes": 206077952,
+          "peak_footprint_bytes": 204358232,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 803,
+          "output_sha256": "782453101ae76832615af4e2f6457709d98adaad17b4cd1580843158c488135d"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.32595,
+          "time_tool_real_s": 0.32,
+          "user_s": 0.3,
+          "sys_s": 0.01,
+          "max_rss_bytes": 206028800,
+          "peak_footprint_bytes": 204309080,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 803,
+          "output_sha256": "782453101ae76832615af4e2f6457709d98adaad17b4cd1580843158c488135d"
+        }
+      ],
+      "events_per_s": 300610.5230863629,
+      "lines_per_s": null,
+      "input_mib_per_s": 320.04068043722407,
+      "us_per_event": 3.326563520574788,
+      "rss_per_input_byte": 1.8839763467563868,
+      "rss_bytes_per_event": 2103.179621162639
+    },
+    {
+      "size_lines": 100000,
+      "command": "graph",
+      "argv": [
+        "runfoil",
+        "graph",
+        "left.json",
+        "--format",
+        "json",
+        "-o",
+        "out/graph.json"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 97984,
+      "lines": null,
+      "input_bytes": 109384575,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.507907,
+        "min": 0.503087,
+        "max": 0.517521
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.5,
+        "min": 0.5,
+        "max": 0.51
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.45,
+        "min": 0.45,
+        "max": 0.46
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.02,
+        "min": 0.02,
+        "max": 0.03
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 331120640,
+        "min": 286048256,
+        "max": 331153408
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 328925904,
+        "min": 283902624,
+        "max": 328958672
+      },
+      "first_run": {
+        "elapsed_s": 0.498897,
+        "max_rss_bytes": 286064640,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 19398621,
+        "min": 19398621,
+        "max": 19398621
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.498897,
+          "time_tool_real_s": 0.49,
+          "user_s": 0.45,
+          "sys_s": 0.02,
+          "max_rss_bytes": 286064640,
+          "peak_footprint_bytes": 283919008,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 19398621,
+          "output_sha256": "90deee78b752d59dda09b253a927f298f3ee598c5ce5d1683b86583d01a1ab23"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.507907,
+          "time_tool_real_s": 0.5,
+          "user_s": 0.46,
+          "sys_s": 0.02,
+          "max_rss_bytes": 331153408,
+          "peak_footprint_bytes": 328958672,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 19398621,
+          "output_sha256": "90deee78b752d59dda09b253a927f298f3ee598c5ce5d1683b86583d01a1ab23"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.517521,
+          "time_tool_real_s": 0.51,
+          "user_s": 0.45,
+          "sys_s": 0.03,
+          "max_rss_bytes": 331120640,
+          "peak_footprint_bytes": 328925904,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 19398621,
+          "output_sha256": "90deee78b752d59dda09b253a927f298f3ee598c5ce5d1683b86583d01a1ab23"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.511528,
+          "time_tool_real_s": 0.5,
+          "user_s": 0.45,
+          "sys_s": 0.03,
+          "max_rss_bytes": 286081024,
+          "peak_footprint_bytes": 283935392,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 19398621,
+          "output_sha256": "90deee78b752d59dda09b253a927f298f3ee598c5ce5d1683b86583d01a1ab23"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.503087,
+          "time_tool_real_s": 0.5,
+          "user_s": 0.45,
+          "sys_s": 0.02,
+          "max_rss_bytes": 331153408,
+          "peak_footprint_bytes": 328958672,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 19398621,
+          "output_sha256": "90deee78b752d59dda09b253a927f298f3ee598c5ce5d1683b86583d01a1ab23"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.503631,
+          "time_tool_real_s": 0.5,
+          "user_s": 0.45,
+          "sys_s": 0.02,
+          "max_rss_bytes": 286048256,
+          "peak_footprint_bytes": 283902624,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 19398621,
+          "output_sha256": "90deee78b752d59dda09b253a927f298f3ee598c5ce5d1683b86583d01a1ab23"
+        }
+      ],
+      "events_per_s": 192917.20728401066,
+      "lines_per_s": null,
+      "input_mib_per_s": 205.38653688276236,
+      "us_per_event": 5.183570787067277,
+      "rss_per_input_byte": 3.027123705513323,
+      "rss_bytes_per_event": 3379.333768778576
+    },
+    {
+      "size_lines": 100000,
+      "command": "diagnose",
+      "argv": [
+        "runfoil",
+        "diagnose",
+        "left.json",
+        "--format",
+        "json"
+      ],
+      "stdout_to": "out/diagnose.json",
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 97984,
+      "lines": null,
+      "input_bytes": 109384575,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.407084,
+        "min": 0.404216,
+        "max": 0.413706
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.4,
+        "min": 0.4,
+        "max": 0.41
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.37,
+        "min": 0.37,
+        "max": 0.38
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.02,
+        "min": 0.02,
+        "max": 0.02
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 254820352,
+        "min": 254803968,
+        "max": 254918656
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 252412528,
+        "min": 252396144,
+        "max": 252494424
+      },
+      "first_run": {
+        "elapsed_s": 0.403895,
+        "max_rss_bytes": 254918656,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 376241,
+        "min": 376241,
+        "max": 376241
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.403895,
+          "time_tool_real_s": 0.4,
+          "user_s": 0.37,
+          "sys_s": 0.02,
+          "max_rss_bytes": 254918656,
+          "peak_footprint_bytes": 252510832,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376241,
+          "output_sha256": "449887ca9bc30f19141baa86a1c05581eb08148b9d67259102ec3050d0eb16fc"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.404216,
+          "time_tool_real_s": 0.4,
+          "user_s": 0.37,
+          "sys_s": 0.02,
+          "max_rss_bytes": 254820352,
+          "peak_footprint_bytes": 252412528,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376241,
+          "output_sha256": "449887ca9bc30f19141baa86a1c05581eb08148b9d67259102ec3050d0eb16fc"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.413706,
+          "time_tool_real_s": 0.41,
+          "user_s": 0.37,
+          "sys_s": 0.02,
+          "max_rss_bytes": 254836736,
+          "peak_footprint_bytes": 252428912,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376241,
+          "output_sha256": "449887ca9bc30f19141baa86a1c05581eb08148b9d67259102ec3050d0eb16fc"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.412474,
+          "time_tool_real_s": 0.4,
+          "user_s": 0.38,
+          "sys_s": 0.02,
+          "max_rss_bytes": 254820352,
+          "peak_footprint_bytes": 252412528,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376241,
+          "output_sha256": "449887ca9bc30f19141baa86a1c05581eb08148b9d67259102ec3050d0eb16fc"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.407084,
+          "time_tool_real_s": 0.4,
+          "user_s": 0.38,
+          "sys_s": 0.02,
+          "max_rss_bytes": 254918656,
+          "peak_footprint_bytes": 252494424,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376241,
+          "output_sha256": "449887ca9bc30f19141baa86a1c05581eb08148b9d67259102ec3050d0eb16fc"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.404836,
+          "time_tool_real_s": 0.4,
+          "user_s": 0.37,
+          "sys_s": 0.02,
+          "max_rss_bytes": 254803968,
+          "peak_footprint_bytes": 252396144,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 376241,
+          "output_sha256": "449887ca9bc30f19141baa86a1c05581eb08148b9d67259102ec3050d0eb16fc"
+        }
+      ],
+      "events_per_s": 240697.25167287342,
+      "lines_per_s": null,
+      "input_mib_per_s": 256.25487562398223,
+      "us_per_event": 4.154596668843893,
+      "rss_per_input_byte": 2.329582137152336,
+      "rss_bytes_per_event": 2600.6322664924887
+    },
+    {
+      "size_lines": 100000,
+      "command": "diff",
+      "argv": [
+        "runfoil",
+        "diff",
+        "left.json",
+        "right.json",
+        "--format",
+        "json"
+      ],
+      "stdout_to": "out/diff.json",
+      "expected_exit": [
+        1
+      ],
+      "input": "two evidence files (seeds 1414 and 1415)",
+      "events": 196006,
+      "lines": null,
+      "input_bytes": 218856393,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 1.056069,
+        "min": 1.047386,
+        "max": 1.069515
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 1.05,
+        "min": 1.04,
+        "max": 1.06
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.99,
+        "min": 0.98,
+        "max": 0.99
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.05,
+        "min": 0.05,
+        "max": 0.06
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 539574272,
+        "min": 539541504,
+        "max": 539656192
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 537625440,
+        "min": 537576264,
+        "max": 537707360
+      },
+      "first_run": {
+        "elapsed_s": 1.050526,
+        "max_rss_bytes": 539590656,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 33020167,
+        "min": 33020167,
+        "max": 33020167
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 1.050526,
+          "time_tool_real_s": 1.04,
+          "user_s": 0.98,
+          "sys_s": 0.05,
+          "max_rss_bytes": 539590656,
+          "peak_footprint_bytes": 537641824,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 33020167,
+          "output_sha256": "1b2823e41d9a30868ecebe2e4c0982dae3140ecfcdb48bbaaa5a3a26e7df492c"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 1.048307,
+          "time_tool_real_s": 1.04,
+          "user_s": 0.98,
+          "sys_s": 0.05,
+          "max_rss_bytes": 539541504,
+          "peak_footprint_bytes": 537576264,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 33020167,
+          "output_sha256": "1b2823e41d9a30868ecebe2e4c0982dae3140ecfcdb48bbaaa5a3a26e7df492c"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 1.069515,
+          "time_tool_real_s": 1.06,
+          "user_s": 0.99,
+          "sys_s": 0.06,
+          "max_rss_bytes": 539656192,
+          "peak_footprint_bytes": 537707360,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 33020167,
+          "output_sha256": "1b2823e41d9a30868ecebe2e4c0982dae3140ecfcdb48bbaaa5a3a26e7df492c"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 1.06576,
+          "time_tool_real_s": 1.06,
+          "user_s": 0.99,
+          "sys_s": 0.06,
+          "max_rss_bytes": 539574272,
+          "peak_footprint_bytes": 537625440,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 33020167,
+          "output_sha256": "1b2823e41d9a30868ecebe2e4c0982dae3140ecfcdb48bbaaa5a3a26e7df492c"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 1.047386,
+          "time_tool_real_s": 1.04,
+          "user_s": 0.98,
+          "sys_s": 0.05,
+          "max_rss_bytes": 539623424,
+          "peak_footprint_bytes": 537674592,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 33020167,
+          "output_sha256": "1b2823e41d9a30868ecebe2e4c0982dae3140ecfcdb48bbaaa5a3a26e7df492c"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 1.056069,
+          "time_tool_real_s": 1.05,
+          "user_s": 0.99,
+          "sys_s": 0.05,
+          "max_rss_bytes": 539574272,
+          "peak_footprint_bytes": 537609032,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 33020167,
+          "output_sha256": "1b2823e41d9a30868ecebe2e4c0982dae3140ecfcdb48bbaaa5a3a26e7df492c"
+        }
+      ],
+      "events_per_s": 185599.61517665986,
+      "lines_per_s": null,
+      "input_mib_per_s": 197.63644324889057,
+      "us_per_event": 5.38794220585084,
+      "rss_per_input_byte": 2.4654261390481746,
+      "rss_bytes_per_event": 2752.845688397294
+    },
+    {
+      "size_lines": 100000,
+      "command": "fingerprint",
+      "argv": [
+        "runfoil",
+        "fingerprint",
+        "left.json",
+        "--format",
+        "json"
+      ],
+      "stdout_to": "out/fingerprint.json",
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 97984,
+      "lines": null,
+      "input_bytes": 109384575,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.415474,
+        "min": 0.414081,
+        "max": 0.417409
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.41,
+        "min": 0.41,
+        "max": 0.41
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.38,
+        "min": 0.38,
+        "max": 0.38
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.02,
+        "min": 0.02,
+        "max": 0.02
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 299515904,
+        "min": 299450368,
+        "max": 299532288
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 297435784,
+        "min": 297386656,
+        "max": 297468576
+      },
+      "first_run": {
+        "elapsed_s": 0.412076,
+        "max_rss_bytes": 299466752,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 487,
+        "min": 487,
+        "max": 487
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.412076,
+          "time_tool_real_s": 0.4,
+          "user_s": 0.38,
+          "sys_s": 0.02,
+          "max_rss_bytes": 299466752,
+          "peak_footprint_bytes": 297403040,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 487,
+          "output_sha256": "8a7ffea3806d47edf33b7571eb55f97cd94b8d3b43c132330e8677466f6841ec"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.414194,
+          "time_tool_real_s": 0.41,
+          "user_s": 0.38,
+          "sys_s": 0.02,
+          "max_rss_bytes": 299515904,
+          "peak_footprint_bytes": 297435784,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 487,
+          "output_sha256": "8a7ffea3806d47edf33b7571eb55f97cd94b8d3b43c132330e8677466f6841ec"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.417409,
+          "time_tool_real_s": 0.41,
+          "user_s": 0.38,
+          "sys_s": 0.02,
+          "max_rss_bytes": 299532288,
+          "peak_footprint_bytes": 297468576,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 487,
+          "output_sha256": "8a7ffea3806d47edf33b7571eb55f97cd94b8d3b43c132330e8677466f6841ec"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.415628,
+          "time_tool_real_s": 0.41,
+          "user_s": 0.38,
+          "sys_s": 0.02,
+          "max_rss_bytes": 299515904,
+          "peak_footprint_bytes": 297435784,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 487,
+          "output_sha256": "8a7ffea3806d47edf33b7571eb55f97cd94b8d3b43c132330e8677466f6841ec"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.414081,
+          "time_tool_real_s": 0.41,
+          "user_s": 0.38,
+          "sys_s": 0.02,
+          "max_rss_bytes": 299483136,
+          "peak_footprint_bytes": 297403016,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 487,
+          "output_sha256": "8a7ffea3806d47edf33b7571eb55f97cd94b8d3b43c132330e8677466f6841ec"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.415474,
+          "time_tool_real_s": 0.41,
+          "user_s": 0.38,
+          "sys_s": 0.02,
+          "max_rss_bytes": 299450368,
+          "peak_footprint_bytes": 297386656,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 487,
+          "output_sha256": "8a7ffea3806d47edf33b7571eb55f97cd94b8d3b43c132330e8677466f6841ec"
+        }
+      ],
+      "events_per_s": 235836.6588522988,
+      "lines_per_s": null,
+      "input_mib_per_s": 251.08011521422083,
+      "us_per_event": 4.240222893533638,
+      "rss_per_input_byte": 2.738191413186,
+      "rss_bytes_per_event": 3056.7838014369695
+    },
+    {
+      "size_lines": 100000,
+      "command": "report",
+      "argv": [
+        "runfoil",
+        "report",
+        "left.json",
+        "--format",
+        "markdown",
+        "-o",
+        "out/report.md"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 97984,
+      "lines": null,
+      "input_bytes": 109384575,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.540418,
+        "min": 0.533918,
+        "max": 0.550968
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.53,
+        "min": 0.53,
+        "max": 0.54
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.49,
+        "min": 0.49,
+        "max": 0.5
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.03,
+        "min": 0.02,
+        "max": 0.03
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 290668544,
+        "min": 290078720,
+        "max": 290701312
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 288342688,
+        "min": 287736480,
+        "max": 288375480
+      },
+      "first_run": {
+        "elapsed_s": 0.533614,
+        "max_rss_bytes": 290160640,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 345914,
+        "min": 345914,
+        "max": 345914
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.533614,
+          "time_tool_real_s": 0.53,
+          "user_s": 0.48,
+          "sys_s": 0.02,
+          "max_rss_bytes": 290160640,
+          "peak_footprint_bytes": 287834808,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 345914,
+          "output_sha256": "4478e3baea46045c778eb163ba5144d610ac3a02e1dd06ba0ed37008b240e81e"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.533918,
+          "time_tool_real_s": 0.53,
+          "user_s": 0.49,
+          "sys_s": 0.02,
+          "max_rss_bytes": 290652160,
+          "peak_footprint_bytes": 288309920,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 345914,
+          "output_sha256": "4478e3baea46045c778eb163ba5144d610ac3a02e1dd06ba0ed37008b240e81e"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.539962,
+          "time_tool_real_s": 0.53,
+          "user_s": 0.49,
+          "sys_s": 0.03,
+          "max_rss_bytes": 290078720,
+          "peak_footprint_bytes": 287736480,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 345914,
+          "output_sha256": "4478e3baea46045c778eb163ba5144d610ac3a02e1dd06ba0ed37008b240e81e"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.550968,
+          "time_tool_real_s": 0.54,
+          "user_s": 0.5,
+          "sys_s": 0.03,
+          "max_rss_bytes": 290701312,
+          "peak_footprint_bytes": 288375480,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 345914,
+          "output_sha256": "4478e3baea46045c778eb163ba5144d610ac3a02e1dd06ba0ed37008b240e81e"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.541153,
+          "time_tool_real_s": 0.53,
+          "user_s": 0.49,
+          "sys_s": 0.03,
+          "max_rss_bytes": 290684928,
+          "peak_footprint_bytes": 288342688,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 345914,
+          "output_sha256": "4478e3baea46045c778eb163ba5144d610ac3a02e1dd06ba0ed37008b240e81e"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.540418,
+          "time_tool_real_s": 0.53,
+          "user_s": 0.49,
+          "sys_s": 0.03,
+          "max_rss_bytes": 290668544,
+          "peak_footprint_bytes": 288342712,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 345914,
+          "output_sha256": "4478e3baea46045c778eb163ba5144d610ac3a02e1dd06ba0ed37008b240e81e"
+        }
+      ],
+      "events_per_s": 181311.50331780215,
+      "lines_per_s": null,
+      "input_mib_per_s": 193.03069066632347,
+      "us_per_event": 5.51536985630307,
+      "rss_per_input_byte": 2.657308345349424,
+      "rss_bytes_per_event": 2966.4898758981058
+    },
+    {
+      "size_lines": 100000,
+      "command": "export",
+      "argv": [
+        "runfoil",
+        "export",
+        "left.json",
+        "-o",
+        "out/export.jsonl"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 97984,
+      "lines": null,
+      "input_bytes": 109384575,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 0.843998,
+        "min": 0.82974,
+        "max": 0.850775
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 0.84,
+        "min": 0.82,
+        "max": 0.84
+      },
+      "user_s": {
+        "n": 5,
+        "median": 0.74,
+        "min": 0.73,
+        "max": 0.75
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.03,
+        "min": 0.03,
+        "max": 0.04
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 348798976,
+        "min": 348733440,
+        "max": 348848128
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 346243768,
+        "min": 346178232,
+        "max": 346292920
+      },
+      "first_run": {
+        "elapsed_s": 0.8383,
+        "max_rss_bytes": 348815360,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 93006979,
+        "min": 93006979,
+        "max": 93006979
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 0.8383,
+          "time_tool_real_s": 0.83,
+          "user_s": 0.74,
+          "sys_s": 0.03,
+          "max_rss_bytes": 348815360,
+          "peak_footprint_bytes": 346260152,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 93006979,
+          "output_sha256": "59340b1659ba8f3df6786956eed63596e4372ede657e89b434731a256eadfd59"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 0.82974,
+          "time_tool_real_s": 0.82,
+          "user_s": 0.73,
+          "sys_s": 0.03,
+          "max_rss_bytes": 348733440,
+          "peak_footprint_bytes": 346178232,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 93006979,
+          "output_sha256": "59340b1659ba8f3df6786956eed63596e4372ede657e89b434731a256eadfd59"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 0.843998,
+          "time_tool_real_s": 0.84,
+          "user_s": 0.74,
+          "sys_s": 0.04,
+          "max_rss_bytes": 348831744,
+          "peak_footprint_bytes": 346276536,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 93006979,
+          "output_sha256": "59340b1659ba8f3df6786956eed63596e4372ede657e89b434731a256eadfd59"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 0.850775,
+          "time_tool_real_s": 0.84,
+          "user_s": 0.75,
+          "sys_s": 0.03,
+          "max_rss_bytes": 348848128,
+          "peak_footprint_bytes": 346292920,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 93006979,
+          "output_sha256": "59340b1659ba8f3df6786956eed63596e4372ede657e89b434731a256eadfd59"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 0.833115,
+          "time_tool_real_s": 0.83,
+          "user_s": 0.74,
+          "sys_s": 0.03,
+          "max_rss_bytes": 348782592,
+          "peak_footprint_bytes": 346227384,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 93006979,
+          "output_sha256": "59340b1659ba8f3df6786956eed63596e4372ede657e89b434731a256eadfd59"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 0.845006,
+          "time_tool_real_s": 0.84,
+          "user_s": 0.74,
+          "sys_s": 0.04,
+          "max_rss_bytes": 348798976,
+          "peak_footprint_bytes": 346243768,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 93006979,
+          "output_sha256": "59340b1659ba8f3df6786956eed63596e4372ede657e89b434731a256eadfd59"
+        }
+      ],
+      "events_per_s": 116095.06183663942,
+      "lines_per_s": null,
+      "input_mib_per_s": 123.5989419270107,
+      "us_per_event": 8.613630796864793,
+      "rss_per_input_byte": 3.188740057727518,
+      "rss_bytes_per_event": 3559.7544088830828
+    },
+    {
+      "size_lines": 800000,
+      "command": "import",
+      "argv": [
+        "runfoil",
+        "import",
+        "strace",
+        "left.strace",
+        "-o",
+        "out/import.json"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "trace",
+      "events": 717309,
+      "lines": 800000,
+      "input_bytes": 102627168,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 7.413422,
+        "min": 7.384593,
+        "max": 7.440119
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 7.41,
+        "min": 7.38,
+        "max": 7.43
+      },
+      "user_s": {
+        "n": 5,
+        "median": 7.18,
+        "min": 7.16,
+        "max": 7.2
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.18,
+        "min": 0.18,
+        "max": 0.19
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 1016889344,
+        "min": 1016840192,
+        "max": 1017053184
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 1015415960,
+        "min": 1015366808,
+        "max": 1015596208
+      },
+      "first_run": {
+        "elapsed_s": 7.675751,
+        "max_rss_bytes": 1016889344,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 804405095,
+        "min": 804405095,
+        "max": 804405095
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 7.675751,
+          "time_tool_real_s": 7.67,
+          "user_s": 7.35,
+          "sys_s": 0.25,
+          "max_rss_bytes": 1016889344,
+          "peak_footprint_bytes": 1015415960,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 804405095,
+          "output_sha256": "3a14921ec68046b6ae4d3afc38a0b3860efbd61dcd3b64c90d3ac8881614dfc8"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 7.440119,
+          "time_tool_real_s": 7.43,
+          "user_s": 7.2,
+          "sys_s": 0.18,
+          "max_rss_bytes": 1016840192,
+          "peak_footprint_bytes": 1015366808,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 804405095,
+          "output_sha256": "3a14921ec68046b6ae4d3afc38a0b3860efbd61dcd3b64c90d3ac8881614dfc8"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 7.400193,
+          "time_tool_real_s": 7.39,
+          "user_s": 7.18,
+          "sys_s": 0.18,
+          "max_rss_bytes": 1017053184,
+          "peak_footprint_bytes": 1015596208,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 804405095,
+          "output_sha256": "3a14921ec68046b6ae4d3afc38a0b3860efbd61dcd3b64c90d3ac8881614dfc8"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 7.419779,
+          "time_tool_real_s": 7.41,
+          "user_s": 7.19,
+          "sys_s": 0.18,
+          "max_rss_bytes": 1017004032,
+          "peak_footprint_bytes": 1015547056,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 804405095,
+          "output_sha256": "3a14921ec68046b6ae4d3afc38a0b3860efbd61dcd3b64c90d3ac8881614dfc8"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 7.413422,
+          "time_tool_real_s": 7.41,
+          "user_s": 7.18,
+          "sys_s": 0.19,
+          "max_rss_bytes": 1016889344,
+          "peak_footprint_bytes": 1015415960,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 804405095,
+          "output_sha256": "3a14921ec68046b6ae4d3afc38a0b3860efbd61dcd3b64c90d3ac8881614dfc8"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 7.384593,
+          "time_tool_real_s": 7.38,
+          "user_s": 7.16,
+          "sys_s": 0.18,
+          "max_rss_bytes": 1016872960,
+          "peak_footprint_bytes": 1015399576,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 804405095,
+          "output_sha256": "3a14921ec68046b6ae4d3afc38a0b3860efbd61dcd3b64c90d3ac8881614dfc8"
+        }
+      ],
+      "events_per_s": 96758.15028471332,
+      "lines_per_s": 107912.37838612183,
+      "input_mib_per_s": 13.20212100256931,
+      "us_per_event": 10.335046681416237,
+      "rss_per_input_byte": 9.908578438021403,
+      "rss_bytes_per_event": 1417.6447583956146
+    },
+    {
+      "size_lines": 800000,
+      "command": "verify",
+      "argv": [
+        "runfoil",
+        "verify",
+        "left.json"
+      ],
+      "stdout_to": "out/verify.txt",
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 717309,
+      "lines": null,
+      "input_bytes": 804405095,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 2.32692,
+        "min": 2.317203,
+        "max": 2.331485
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 2.32,
+        "min": 2.31,
+        "max": 2.32
+      },
+      "user_s": {
+        "n": 5,
+        "median": 2.18,
+        "min": 2.18,
+        "max": 2.19
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.12,
+        "min": 0.12,
+        "max": 0.13
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 1479737344,
+        "min": 1479720960,
+        "max": 1479770112
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 1478641152,
+        "min": 1478624720,
+        "max": 1478673896
+      },
+      "first_run": {
+        "elapsed_s": 2.538071,
+        "max_rss_bytes": 1479737344,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 890,
+        "min": 890,
+        "max": 890
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 2.538071,
+          "time_tool_real_s": 2.53,
+          "user_s": 2.21,
+          "sys_s": 0.16,
+          "max_rss_bytes": 1479737344,
+          "peak_footprint_bytes": 1478657536,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 890,
+          "output_sha256": "6524330e7f1424c99377e2ce6f18ff87f45ae3d297deb30101e2d902c5200de7"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 2.317203,
+          "time_tool_real_s": 2.31,
+          "user_s": 2.18,
+          "sys_s": 0.12,
+          "max_rss_bytes": 1479770112,
+          "peak_footprint_bytes": 1478673896,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 890,
+          "output_sha256": "6524330e7f1424c99377e2ce6f18ff87f45ae3d297deb30101e2d902c5200de7"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 2.331485,
+          "time_tool_real_s": 2.32,
+          "user_s": 2.19,
+          "sys_s": 0.12,
+          "max_rss_bytes": 1479720960,
+          "peak_footprint_bytes": 1478641152,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 890,
+          "output_sha256": "6524330e7f1424c99377e2ce6f18ff87f45ae3d297deb30101e2d902c5200de7"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 2.32692,
+          "time_tool_real_s": 2.32,
+          "user_s": 2.18,
+          "sys_s": 0.13,
+          "max_rss_bytes": 1479737344,
+          "peak_footprint_bytes": 1478624720,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 890,
+          "output_sha256": "6524330e7f1424c99377e2ce6f18ff87f45ae3d297deb30101e2d902c5200de7"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 2.330349,
+          "time_tool_real_s": 2.32,
+          "user_s": 2.18,
+          "sys_s": 0.12,
+          "max_rss_bytes": 1479753728,
+          "peak_footprint_bytes": 1478657512,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 890,
+          "output_sha256": "6524330e7f1424c99377e2ce6f18ff87f45ae3d297deb30101e2d902c5200de7"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 2.324233,
+          "time_tool_real_s": 2.32,
+          "user_s": 2.19,
+          "sys_s": 0.12,
+          "max_rss_bytes": 1479720960,
+          "peak_footprint_bytes": 1478624744,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 890,
+          "output_sha256": "6524330e7f1424c99377e2ce6f18ff87f45ae3d297deb30101e2d902c5200de7"
+        }
+      ],
+      "events_per_s": 308265.43241710076,
+      "lines_per_s": null,
+      "input_mib_per_s": 329.6806418303292,
+      "us_per_event": 3.243957624956608,
+      "rss_per_input_byte": 1.8395424807695928,
+      "rss_bytes_per_event": 2062.900847472986
+    },
+    {
+      "size_lines": 800000,
+      "command": "graph",
+      "argv": [
+        "runfoil",
+        "graph",
+        "left.json",
+        "--format",
+        "json",
+        "-o",
+        "out/graph.json"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 717309,
+      "lines": null,
+      "input_bytes": 804405095,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 3.234741,
+        "min": 3.210457,
+        "max": 3.242839
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 3.23,
+        "min": 3.2,
+        "max": 3.24
+      },
+      "user_s": {
+        "n": 5,
+        "median": 3.0,
+        "min": 2.99,
+        "max": 3.01
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.18,
+        "min": 0.16,
+        "max": 0.18
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 1915879424,
+        "min": 1915813888,
+        "max": 1916207104
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 1914570528,
+        "min": 1914504992,
+        "max": 1914849056
+      },
+      "first_run": {
+        "elapsed_s": 3.264656,
+        "max_rss_bytes": 1915944960,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 74040622,
+        "min": 74040622,
+        "max": 74040622
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 3.264656,
+          "time_tool_real_s": 3.26,
+          "user_s": 3.0,
+          "sys_s": 0.2,
+          "max_rss_bytes": 1915944960,
+          "peak_footprint_bytes": 1914636064,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 74040622,
+          "output_sha256": "50b06f13d0554f7b28607c9e9dbc075f776d59e4cc2c5369977179a8e70d0166"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 3.210457,
+          "time_tool_real_s": 3.2,
+          "user_s": 2.99,
+          "sys_s": 0.16,
+          "max_rss_bytes": 1915813888,
+          "peak_footprint_bytes": 1914504992,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 74040622,
+          "output_sha256": "50b06f13d0554f7b28607c9e9dbc075f776d59e4cc2c5369977179a8e70d0166"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 3.228053,
+          "time_tool_real_s": 3.22,
+          "user_s": 3.0,
+          "sys_s": 0.18,
+          "max_rss_bytes": 1915863040,
+          "peak_footprint_bytes": 1914554144,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 74040622,
+          "output_sha256": "50b06f13d0554f7b28607c9e9dbc075f776d59e4cc2c5369977179a8e70d0166"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 3.234741,
+          "time_tool_real_s": 3.23,
+          "user_s": 3.0,
+          "sys_s": 0.18,
+          "max_rss_bytes": 1916207104,
+          "peak_footprint_bytes": 1914849056,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 74040622,
+          "output_sha256": "50b06f13d0554f7b28607c9e9dbc075f776d59e4cc2c5369977179a8e70d0166"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 3.241706,
+          "time_tool_real_s": 3.23,
+          "user_s": 3.0,
+          "sys_s": 0.18,
+          "max_rss_bytes": 1915879424,
+          "peak_footprint_bytes": 1914570528,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 74040622,
+          "output_sha256": "50b06f13d0554f7b28607c9e9dbc075f776d59e4cc2c5369977179a8e70d0166"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 3.242839,
+          "time_tool_real_s": 3.24,
+          "user_s": 3.01,
+          "sys_s": 0.17,
+          "max_rss_bytes": 1915912192,
+          "peak_footprint_bytes": 1914603296,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 74040622,
+          "output_sha256": "50b06f13d0554f7b28607c9e9dbc075f776d59e4cc2c5369977179a8e70d0166"
+        }
+      ],
+      "events_per_s": 221751.60236940143,
+      "lines_per_s": null,
+      "input_mib_per_s": 237.15669325235916,
+      "us_per_event": 4.509550277495473,
+      "rss_per_input_byte": 2.3817345711864246,
+      "rss_bytes_per_event": 2670.9262312336805
+    },
+    {
+      "size_lines": 800000,
+      "command": "diagnose",
+      "argv": [
+        "runfoil",
+        "diagnose",
+        "left.json",
+        "--format",
+        "json"
+      ],
+      "stdout_to": "out/diagnose.json",
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 717309,
+      "lines": null,
+      "input_bytes": 804405095,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 2.95784,
+        "min": 2.951817,
+        "max": 2.96714
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 2.95,
+        "min": 2.94,
+        "max": 2.96
+      },
+      "user_s": {
+        "n": 5,
+        "median": 2.8,
+        "min": 2.79,
+        "max": 2.8
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.15,
+        "min": 0.14,
+        "max": 0.15
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 1834352640,
+        "min": 1834303488,
+        "max": 1834369024
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 1832814296,
+        "min": 1832765168,
+        "max": 1832814320
+      },
+      "first_run": {
+        "elapsed_s": 2.998982,
+        "max_rss_bytes": 1834319872,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 402809,
+        "min": 402809,
+        "max": 402809
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 2.998982,
+          "time_tool_real_s": 2.99,
+          "user_s": 2.81,
+          "sys_s": 0.17,
+          "max_rss_bytes": 1834319872,
+          "peak_footprint_bytes": 1832781552,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 402809,
+          "output_sha256": "62d8e91a6b60e3fc38ad57e59d667d6aed60f0e5fa2612298d916d35e0754a44"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 2.951817,
+          "time_tool_real_s": 2.94,
+          "user_s": 2.8,
+          "sys_s": 0.14,
+          "max_rss_bytes": 1834303488,
+          "peak_footprint_bytes": 1832765168,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 402809,
+          "output_sha256": "62d8e91a6b60e3fc38ad57e59d667d6aed60f0e5fa2612298d916d35e0754a44"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 2.96714,
+          "time_tool_real_s": 2.96,
+          "user_s": 2.8,
+          "sys_s": 0.15,
+          "max_rss_bytes": 1834352640,
+          "peak_footprint_bytes": 1832814320,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 402809,
+          "output_sha256": "62d8e91a6b60e3fc38ad57e59d667d6aed60f0e5fa2612298d916d35e0754a44"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 2.95784,
+          "time_tool_real_s": 2.95,
+          "user_s": 2.79,
+          "sys_s": 0.15,
+          "max_rss_bytes": 1834352640,
+          "peak_footprint_bytes": 1832814320,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 402809,
+          "output_sha256": "62d8e91a6b60e3fc38ad57e59d667d6aed60f0e5fa2612298d916d35e0754a44"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 2.962679,
+          "time_tool_real_s": 2.96,
+          "user_s": 2.8,
+          "sys_s": 0.15,
+          "max_rss_bytes": 1834369024,
+          "peak_footprint_bytes": 1832814296,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 402809,
+          "output_sha256": "62d8e91a6b60e3fc38ad57e59d667d6aed60f0e5fa2612298d916d35e0754a44"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 2.953926,
+          "time_tool_real_s": 2.95,
+          "user_s": 2.8,
+          "sys_s": 0.14,
+          "max_rss_bytes": 1834336256,
+          "peak_footprint_bytes": 1832781528,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 402809,
+          "output_sha256": "62d8e91a6b60e3fc38ad57e59d667d6aed60f0e5fa2612298d916d35e0754a44"
+        }
+      ],
+      "events_per_s": 242511.08917318043,
+      "lines_per_s": null,
+      "input_mib_per_s": 259.35834226592027,
+      "us_per_event": 4.123522777491988,
+      "rss_per_input_byte": 2.280384163901896,
+      "rss_bytes_per_event": 2557.2697958620342
+    },
+    {
+      "size_lines": 800000,
+      "command": "diff",
+      "argv": [
+        "runfoil",
+        "diff",
+        "left.json",
+        "right.json",
+        "--format",
+        "json"
+      ],
+      "stdout_to": "out/diff.json",
+      "expected_exit": [
+        1
+      ],
+      "input": "two evidence files (seeds 1414 and 1415)",
+      "events": 1434585,
+      "lines": null,
+      "input_bytes": 1608804887,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 7.660441,
+        "min": 7.571487,
+        "max": 8.015234
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 7.65,
+        "min": 7.56,
+        "max": 8.01
+      },
+      "user_s": {
+        "n": 5,
+        "median": 7.15,
+        "min": 7.12,
+        "max": 7.2
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.43,
+        "min": 0.4,
+        "max": 0.61
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 3041148928,
+        "min": 2713157632,
+        "max": 3041181696
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 3040414288,
+        "min": 3040397880,
+        "max": 3040447056
+      },
+      "first_run": {
+        "elapsed_s": 8.0788,
+        "max_rss_bytes": 2710552576,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 236729235,
+        "min": 236729235,
+        "max": 236729235
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 8.0788,
+          "time_tool_real_s": 8.07,
+          "user_s": 7.22,
+          "sys_s": 0.67,
+          "max_rss_bytes": 2710552576,
+          "peak_footprint_bytes": 3040397904,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 236729235,
+          "output_sha256": "e450f6b100c6ecca8c6e5930d3c1b98f952e3e0aeed99d2a94168df844f2c8e6"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 7.617692,
+          "time_tool_real_s": 7.61,
+          "user_s": 7.15,
+          "sys_s": 0.43,
+          "max_rss_bytes": 3041148928,
+          "peak_footprint_bytes": 3040414288,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 236729235,
+          "output_sha256": "e450f6b100c6ecca8c6e5930d3c1b98f952e3e0aeed99d2a94168df844f2c8e6"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 7.571487,
+          "time_tool_real_s": 7.56,
+          "user_s": 7.14,
+          "sys_s": 0.4,
+          "max_rss_bytes": 3041148928,
+          "peak_footprint_bytes": 3040397880,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 236729235,
+          "output_sha256": "e450f6b100c6ecca8c6e5930d3c1b98f952e3e0aeed99d2a94168df844f2c8e6"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 7.720833,
+          "time_tool_real_s": 7.71,
+          "user_s": 7.16,
+          "sys_s": 0.51,
+          "max_rss_bytes": 2910044160,
+          "peak_footprint_bytes": 3040447032,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 236729235,
+          "output_sha256": "e450f6b100c6ecca8c6e5930d3c1b98f952e3e0aeed99d2a94168df844f2c8e6"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 8.015234,
+          "time_tool_real_s": 8.01,
+          "user_s": 7.12,
+          "sys_s": 0.61,
+          "max_rss_bytes": 2713157632,
+          "peak_footprint_bytes": 3040397904,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 236729235,
+          "output_sha256": "e450f6b100c6ecca8c6e5930d3c1b98f952e3e0aeed99d2a94168df844f2c8e6"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 7.660441,
+          "time_tool_real_s": 7.65,
+          "user_s": 7.2,
+          "sys_s": 0.42,
+          "max_rss_bytes": 3041181696,
+          "peak_footprint_bytes": 3040447056,
+          "exit_code": 1,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 236729235,
+          "output_sha256": "e450f6b100c6ecca8c6e5930d3c1b98f952e3e0aeed99d2a94168df844f2c8e6"
+        }
+      ],
+      "events_per_s": 187271.8554976143,
+      "lines_per_s": null,
+      "input_mib_per_s": 200.2855841903566,
+      "us_per_event": 5.339830682741002,
+      "rss_per_input_byte": 1.8903155706289199,
+      "rss_bytes_per_event": 2119.8806121630996
+    },
+    {
+      "size_lines": 800000,
+      "command": "fingerprint",
+      "argv": [
+        "runfoil",
+        "fingerprint",
+        "left.json",
+        "--format",
+        "json"
+      ],
+      "stdout_to": "out/fingerprint.json",
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 717309,
+      "lines": null,
+      "input_bytes": 804405095,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 2.980543,
+        "min": 2.968044,
+        "max": 3.420273
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 2.97,
+        "min": 2.96,
+        "max": 3.41
+      },
+      "user_s": {
+        "n": 5,
+        "median": 2.79,
+        "min": 2.79,
+        "max": 2.88
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.17,
+        "min": 0.16,
+        "max": 0.24
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 2087387136,
+        "min": 2049916928,
+        "max": 2087452672
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 2086193048,
+        "min": 2086176640,
+        "max": 2086242176
+      },
+      "first_run": {
+        "elapsed_s": 2.979562,
+        "max_rss_bytes": 2087485440,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 1028,
+        "min": 1028,
+        "max": 1028
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 2.979562,
+          "time_tool_real_s": 2.97,
+          "user_s": 2.8,
+          "sys_s": 0.16,
+          "max_rss_bytes": 2087485440,
+          "peak_footprint_bytes": 2086307760,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1028,
+          "output_sha256": "3ebf34105ac57e7c5792de2dc05f3e4dff1b6c17fbc93a0b5edbf1314b47dfed"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 2.980543,
+          "time_tool_real_s": 2.97,
+          "user_s": 2.79,
+          "sys_s": 0.17,
+          "max_rss_bytes": 2087403520,
+          "peak_footprint_bytes": 2086193024,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1028,
+          "output_sha256": "3ebf34105ac57e7c5792de2dc05f3e4dff1b6c17fbc93a0b5edbf1314b47dfed"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 3.420273,
+          "time_tool_real_s": 3.41,
+          "user_s": 2.88,
+          "sys_s": 0.24,
+          "max_rss_bytes": 2049916928,
+          "peak_footprint_bytes": 2086193048,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1028,
+          "output_sha256": "3ebf34105ac57e7c5792de2dc05f3e4dff1b6c17fbc93a0b5edbf1314b47dfed"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 2.968044,
+          "time_tool_real_s": 2.96,
+          "user_s": 2.79,
+          "sys_s": 0.16,
+          "max_rss_bytes": 2087387136,
+          "peak_footprint_bytes": 2086193048,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1028,
+          "output_sha256": "3ebf34105ac57e7c5792de2dc05f3e4dff1b6c17fbc93a0b5edbf1314b47dfed"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 3.096948,
+          "time_tool_real_s": 3.09,
+          "user_s": 2.8,
+          "sys_s": 0.18,
+          "max_rss_bytes": 2087452672,
+          "peak_footprint_bytes": 2086242176,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1028,
+          "output_sha256": "3ebf34105ac57e7c5792de2dc05f3e4dff1b6c17fbc93a0b5edbf1314b47dfed"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 2.979648,
+          "time_tool_real_s": 2.97,
+          "user_s": 2.79,
+          "sys_s": 0.17,
+          "max_rss_bytes": 2087387136,
+          "peak_footprint_bytes": 2086176640,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 1028,
+          "output_sha256": "3ebf34105ac57e7c5792de2dc05f3e4dff1b6c17fbc93a0b5edbf1314b47dfed"
+        }
+      ],
+      "events_per_s": 240663.86561106483,
+      "lines_per_s": null,
+      "input_mib_per_s": 257.3827920240807,
+      "us_per_event": 4.155173014697989,
+      "rss_per_input_byte": 2.594945194871,
+      "rss_bytes_per_event": 2910.025018506669
+    },
+    {
+      "size_lines": 800000,
+      "command": "report",
+      "argv": [
+        "runfoil",
+        "report",
+        "left.json",
+        "--format",
+        "markdown",
+        "-o",
+        "out/report.md"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 717309,
+      "lines": null,
+      "input_bytes": 804405095,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 3.73249,
+        "min": 3.715448,
+        "max": 3.744067
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 3.73,
+        "min": 3.71,
+        "max": 3.74
+      },
+      "user_s": {
+        "n": 5,
+        "median": 3.52,
+        "min": 3.51,
+        "max": 3.53
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.18,
+        "min": 0.17,
+        "max": 0.2
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 1834418176,
+        "min": 1834352640,
+        "max": 1834450944
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 1832830704,
+        "min": 1832748760,
+        "max": 1832847064
+      },
+      "first_run": {
+        "elapsed_s": 3.724319,
+        "max_rss_bytes": 1834352640,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 440022,
+        "min": 440022,
+        "max": 440022
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 3.724319,
+          "time_tool_real_s": 3.72,
+          "user_s": 3.53,
+          "sys_s": 0.17,
+          "max_rss_bytes": 1834352640,
+          "peak_footprint_bytes": 1832765168,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 440022,
+          "output_sha256": "2b209bdf5163040b9a0a7510331feb0b4596ed6e9257f79cca0240e6cf2417cd"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 3.73249,
+          "time_tool_real_s": 3.73,
+          "user_s": 3.52,
+          "sys_s": 0.19,
+          "max_rss_bytes": 1834352640,
+          "peak_footprint_bytes": 1832748760,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 440022,
+          "output_sha256": "2b209bdf5163040b9a0a7510331feb0b4596ed6e9257f79cca0240e6cf2417cd"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 3.744067,
+          "time_tool_real_s": 3.74,
+          "user_s": 3.52,
+          "sys_s": 0.2,
+          "max_rss_bytes": 1834418176,
+          "peak_footprint_bytes": 1832830704,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 440022,
+          "output_sha256": "2b209bdf5163040b9a0a7510331feb0b4596ed6e9257f79cca0240e6cf2417cd"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 3.715448,
+          "time_tool_real_s": 3.71,
+          "user_s": 3.51,
+          "sys_s": 0.17,
+          "max_rss_bytes": 1834418176,
+          "peak_footprint_bytes": 1832830704,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 440022,
+          "output_sha256": "2b209bdf5163040b9a0a7510331feb0b4596ed6e9257f79cca0240e6cf2417cd"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 3.723976,
+          "time_tool_real_s": 3.72,
+          "user_s": 3.52,
+          "sys_s": 0.18,
+          "max_rss_bytes": 1834385408,
+          "peak_footprint_bytes": 1832781528,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 440022,
+          "output_sha256": "2b209bdf5163040b9a0a7510331feb0b4596ed6e9257f79cca0240e6cf2417cd"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 3.73849,
+          "time_tool_real_s": 3.73,
+          "user_s": 3.53,
+          "sys_s": 0.18,
+          "max_rss_bytes": 1834450944,
+          "peak_footprint_bytes": 1832847064,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 440022,
+          "output_sha256": "2b209bdf5163040b9a0a7510331feb0b4596ed6e9257f79cca0240e6cf2417cd"
+        }
+      ],
+      "events_per_s": 192179.7513188247,
+      "lines_per_s": null,
+      "input_mib_per_s": 205.53048476695975,
+      "us_per_event": 5.203461827469055,
+      "rss_per_input_byte": 2.2804656352903883,
+      "rss_bytes_per_event": 2557.361159556063
+    },
+    {
+      "size_lines": 800000,
+      "command": "export",
+      "argv": [
+        "runfoil",
+        "export",
+        "left.json",
+        "-o",
+        "out/export.jsonl"
+      ],
+      "stdout_to": null,
+      "expected_exit": [
+        0
+      ],
+      "input": "evidence",
+      "events": 717309,
+      "lines": null,
+      "input_bytes": 804405095,
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "status": "ok",
+      "elapsed_s": {
+        "n": 5,
+        "median": 6.124177,
+        "min": 6.111654,
+        "max": 6.13854
+      },
+      "time_tool_real_s": {
+        "n": 5,
+        "median": 6.12,
+        "min": 6.1,
+        "max": 6.13
+      },
+      "user_s": {
+        "n": 5,
+        "median": 5.53,
+        "min": 5.51,
+        "max": 5.54
+      },
+      "sys_s": {
+        "n": 5,
+        "median": 0.27,
+        "min": 0.26,
+        "max": 0.29
+      },
+      "max_rss_bytes": {
+        "n": 5,
+        "median": 1834319872,
+        "min": 1834270720,
+        "max": 1834385408
+      },
+      "peak_footprint_bytes": {
+        "n": 5,
+        "median": 1832732400,
+        "min": 1832666840,
+        "max": 1832797936
+      },
+      "first_run": {
+        "elapsed_s": 6.168177,
+        "max_rss_bytes": 1834287104,
+        "note": "first (warm-up) run of this command at this size; NOT a cold start: the inputs had just been written and were in the OS file cache"
+      },
+      "output_bytes": {
+        "n": 5,
+        "median": 683129789,
+        "min": 683129789,
+        "max": 683129789
+      },
+      "outputs_identical_across_runs": true,
+      "samples": [
+        {
+          "phase": "warmup",
+          "round": 1,
+          "elapsed_s": 6.168177,
+          "time_tool_real_s": 6.16,
+          "user_s": 5.57,
+          "sys_s": 0.26,
+          "max_rss_bytes": 1834287104,
+          "peak_footprint_bytes": 1832699632,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 683129789,
+          "output_sha256": "74a9b639ae25a68b8d8452ec296cd63e99ac746bd1d01c403ac54d24650bb16e"
+        },
+        {
+          "phase": "measured",
+          "round": 1,
+          "elapsed_s": 6.111654,
+          "time_tool_real_s": 6.1,
+          "user_s": 5.51,
+          "sys_s": 0.28,
+          "max_rss_bytes": 1834270720,
+          "peak_footprint_bytes": 1832666840,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 683129789,
+          "output_sha256": "74a9b639ae25a68b8d8452ec296cd63e99ac746bd1d01c403ac54d24650bb16e"
+        },
+        {
+          "phase": "measured",
+          "round": 2,
+          "elapsed_s": 6.123056,
+          "time_tool_real_s": 6.12,
+          "user_s": 5.54,
+          "sys_s": 0.27,
+          "max_rss_bytes": 1834352640,
+          "peak_footprint_bytes": 1832748760,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 683129789,
+          "output_sha256": "74a9b639ae25a68b8d8452ec296cd63e99ac746bd1d01c403ac54d24650bb16e"
+        },
+        {
+          "phase": "measured",
+          "round": 3,
+          "elapsed_s": 6.13854,
+          "time_tool_real_s": 6.13,
+          "user_s": 5.53,
+          "sys_s": 0.29,
+          "max_rss_bytes": 1834303488,
+          "peak_footprint_bytes": 1832699608,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 683129789,
+          "output_sha256": "74a9b639ae25a68b8d8452ec296cd63e99ac746bd1d01c403ac54d24650bb16e"
+        },
+        {
+          "phase": "measured",
+          "round": 4,
+          "elapsed_s": 6.124177,
+          "time_tool_real_s": 6.12,
+          "user_s": 5.54,
+          "sys_s": 0.26,
+          "max_rss_bytes": 1834319872,
+          "peak_footprint_bytes": 1832732400,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 683129789,
+          "output_sha256": "74a9b639ae25a68b8d8452ec296cd63e99ac746bd1d01c403ac54d24650bb16e"
+        },
+        {
+          "phase": "measured",
+          "round": 5,
+          "elapsed_s": 6.12851,
+          "time_tool_real_s": 6.12,
+          "user_s": 5.53,
+          "sys_s": 0.27,
+          "max_rss_bytes": 1834385408,
+          "peak_footprint_bytes": 1832797936,
+          "exit_code": 0,
+          "timed_out": false,
+          "ok": true,
+          "output_bytes": 683129789,
+          "output_sha256": "74a9b639ae25a68b8d8452ec296cd63e99ac746bd1d01c403ac54d24650bb16e"
+        }
+      ],
+      "events_per_s": 117127.41156893407,
+      "lines_per_s": null,
+      "input_mib_per_s": 125.26425658301997,
+      "us_per_event": 8.537711084065585,
+      "rss_per_input_byte": 2.2803434282076496,
+      "rss_bytes_per_event": 2557.22411401502
+    }
+  ],
+  "scaling": [
+    {
+      "command": "import",
+      "from_lines": 10000,
+      "to_lines": 100000,
+      "events_ratio": 10.01471790678659,
+      "time_ratio": 8.360783142739546,
+      "time_exponent": 0.9216582769172923,
+      "net_time_ratio": 8.585890846183277,
+      "net_time_exponent": 0.9331893156327291,
+      "rss_ratio": 7.410668924640135,
+      "rss_exponent": 0.869302170125285,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "import",
+      "from_lines": 100000,
+      "to_lines": 800000,
+      "events_ratio": 7.3206748040496405,
+      "time_ratio": 7.155861091725523,
+      "time_exponent": 0.9885614470580005,
+      "net_time_ratio": 7.177787615420084,
+      "net_time_exponent": 0.9900983165744599,
+      "rss_ratio": 7.091636197440585,
+      "rss_exponent": 0.9840325610631803,
+      "largest_pair": true,
+      "flags": []
+    },
+    {
+      "command": "import",
+      "from_lines": 10000,
+      "to_lines": 800000,
+      "events_ratio": 73.31449304987736,
+      "time_ratio": 59.82860278748457,
+      "time_exponent": 0.9526691741701799,
+      "net_time_ratio": 61.62770098308299,
+      "net_time_exponent": 0.9595677245669669,
+      "rss_ratio": 52.55376799322608,
+      "rss_exponent": 0.9224818977476961,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "verify",
+      "from_lines": 10000,
+      "to_lines": 100000,
+      "events_ratio": 10.01471790678659,
+      "time_ratio": 8.926957521978474,
+      "time_exponent": 0.9500966218969304,
+      "net_time_ratio": 9.814624192958949,
+      "net_time_exponent": 0.9912405490821574,
+      "rss_ratio": 8.204827136333986,
+      "rss_exponent": 0.9134859731800182,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "verify",
+      "from_lines": 100000,
+      "to_lines": 800000,
+      "events_ratio": 7.3206748040496405,
+      "time_ratio": 7.138886332259548,
+      "time_exponent": 0.9873684181183666,
+      "net_time_ratio": 7.208928455067596,
+      "net_time_exponent": 0.9922729845320567,
+      "rss_ratio": 7.1804738432183175,
+      "rss_exponent": 0.990286276220423,
+      "largest_pair": true,
+      "flags": []
+    },
+    {
+      "command": "verify",
+      "from_lines": 10000,
+      "to_lines": 800000,
+      "events_ratio": 73.31449304987736,
+      "time_ratio": 63.7285350423137,
+      "time_exponent": 0.9673728113603387,
+      "net_time_ratio": 70.75292362041661,
+      "net_time_exponent": 0.991719102633353,
+      "rss_ratio": 58.91454664057404,
+      "rss_exponent": 0.9490843805733844,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "graph",
+      "from_lines": 10000,
+      "to_lines": 100000,
+      "events_ratio": 10.01471790678659,
+      "time_ratio": 8.287352945975492,
+      "time_exponent": 0.9178295984691256,
+      "net_time_ratio": 8.752473528901232,
+      "net_time_exponent": 0.9415294316587056,
+      "rss_ratio": 8.505892255892256,
+      "rss_exponent": 0.9291264249684187,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "graph",
+      "from_lines": 100000,
+      "to_lines": 800000,
+      "events_ratio": 7.3206748040496405,
+      "time_ratio": 6.368766329268941,
+      "time_exponent": 0.9300263462712205,
+      "net_time_ratio": 6.407917021993931,
+      "net_time_exponent": 0.9331048969692386,
+      "rss_ratio": 5.786046511627907,
+      "rss_exponent": 0.8818239974539557,
+      "largest_pair": true,
+      "flags": []
+    },
+    {
+      "command": "graph",
+      "from_lines": 10000,
+      "to_lines": 800000,
+      "events_ratio": 73.31449304987736,
+      "time_ratio": 52.78021440109648,
+      "time_exponent": 0.9234830240409582,
+      "net_time_ratio": 56.0851241103975,
+      "net_time_exponent": 0.9376244989162213,
+      "rss_ratio": 49.215488215488215,
+      "rss_exponent": 0.9072008463093197,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "diagnose",
+      "from_lines": 10000,
+      "to_lines": 100000,
+      "events_ratio": 10.01471790678659,
+      "time_ratio": 9.246865346174813,
+      "time_exponent": 0.9653779266123679,
+      "net_time_ratio": 9.998438545616775,
+      "net_time_exponent": 0.9992939119419647,
+      "rss_ratio": 8.017010309278351,
+      "rss_exponent": 0.9034353992191527,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "diagnose",
+      "from_lines": 100000,
+      "to_lines": 800000,
+      "events_ratio": 7.3206748040496405,
+      "time_ratio": 7.26592054711067,
+      "time_exponent": 0.9962287126379996,
+      "net_time_ratio": 7.323033561638741,
+      "net_time_exponent": 1.0001618288227043,
+      "rss_ratio": 7.198611200411496,
+      "rss_exponent": 0.9915535388135521,
+      "largest_pair": true,
+      "flags": []
+    },
+    {
+      "command": "diagnose",
+      "from_lines": 10000,
+      "to_lines": 800000,
+      "events_ratio": 73.31449304987736,
+      "time_ratio": 67.18698891513719,
+      "time_exponent": 0.9796778552046838,
+      "net_time_ratio": 73.21890103353408,
+      "net_time_exponent": 0.9996962079939464,
+      "rss_ratio": 57.71134020618557,
+      "rss_exponent": 0.9442798400330987,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "diff",
+      "from_lines": 10000,
+      "to_lines": 100000,
+      "events_ratio": 10.010520939734423,
+      "time_ratio": 9.892269359386269,
+      "time_exponent": 0.9948416106870764,
+      "net_time_ratio": 10.209468374078385,
+      "net_time_exponent": 1.0085425485454502,
+      "rss_ratio": 7.565586951527682,
+      "rss_exponent": 0.8784414617408475,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "diff",
+      "from_lines": 100000,
+      "to_lines": 800000,
+      "events_ratio": 7.319087170800894,
+      "time_ratio": 7.253731527011967,
+      "time_exponent": 0.9954937695400756,
+      "net_time_ratio": 7.275581722400018,
+      "net_time_exponent": 0.9970048288710502,
+      "rss_ratio": 5.6362007712628674,
+      "rss_exponent": 0.8687378606772046,
+      "largest_pair": true,
+      "flags": []
+    },
+    {
+      "command": "diff",
+      "from_lines": 10000,
+      "to_lines": 800000,
+      "events_ratio": 73.26787538304393,
+      "time_ratio": 71.75586612587465,
+      "time_exponent": 0.9951439106079822,
+      "net_time_ratio": 74.27982149786573,
+      "net_time_exponent": 1.0031943857029708,
+      "rss_ratio": 42.641167011256606,
+      "rss_exponent": 0.873943481194313,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "fingerprint",
+      "from_lines": 10000,
+      "to_lines": 100000,
+      "events_ratio": 10.01471790678659,
+      "time_ratio": 9.454408920241212,
+      "time_exponent": 0.9750116223319274,
+      "net_time_ratio": 10.226408065958083,
+      "net_time_exponent": 1.0090785991141344,
+      "rss_ratio": 8.294464609800363,
+      "rss_exponent": 0.9182018839643241,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "fingerprint",
+      "from_lines": 100000,
+      "to_lines": 800000,
+      "events_ratio": 7.3206748040496405,
+      "time_ratio": 7.173837592725417,
+      "time_exponent": 0.9898217993753702,
+      "net_time_ratio": 7.2289647569069215,
+      "net_time_exponent": 0.9936672248929623,
+      "rss_ratio": 6.969202997647831,
+      "rss_exponent": 0.9752842832484883,
+      "largest_pair": true,
+      "flags": []
+    },
+    {
+      "command": "fingerprint",
+      "from_lines": 10000,
+      "to_lines": 800000,
+      "events_ratio": 73.31449304987736,
+      "time_ratio": 67.82439412902492,
+      "time_exponent": 0.9818764222752685,
+      "net_time_ratio": 73.92634349855965,
+      "net_time_exponent": 1.0019351327956711,
+      "rss_ratio": 57.80580762250454,
+      "rss_exponent": 0.9446606663422974,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "report",
+      "from_lines": 10000,
+      "to_lines": 100000,
+      "events_ratio": 10.01471790678659,
+      "time_ratio": 8.765619931226885,
+      "time_exponent": 0.9421808457729952,
+      "net_time_ratio": 9.258145752479516,
+      "net_time_exponent": 0.965907068873923,
+      "rss_ratio": 7.06812749003984,
+      "rss_exponent": 0.8487622524307208,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "report",
+      "from_lines": 100000,
+      "to_lines": 800000,
+      "events_ratio": 7.3206748040496405,
+      "time_ratio": 6.906672242597397,
+      "time_exponent": 0.9707567686649822,
+      "net_time_ratio": 6.947136514631825,
+      "net_time_exponent": 0.9736912233687132,
+      "rss_ratio": 6.3110309452680236,
+      "rss_exponent": 0.9254517119743977,
+      "largest_pair": true,
+      "flags": []
+    },
+    {
+      "command": "report",
+      "from_lines": 10000,
+      "to_lines": 800000,
+      "events_ratio": 73.31449304987736,
+      "time_ratio": 60.54126386816324,
+      "time_exponent": 0.9554263318515488,
+      "net_time_ratio": 64.31760241483397,
+      "net_time_exponent": 0.9695151731645097,
+      "rss_ratio": 44.60717131474104,
+      "rss_exponent": 0.884309281746173,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "export",
+      "from_lines": 10000,
+      "to_lines": 100000,
+      "events_ratio": 10.01471790678659,
+      "time_ratio": 8.917135944383988,
+      "time_exponent": 0.9496188464700125,
+      "net_time_ratio": 9.237138899881282,
+      "net_time_exponent": 0.9649211591324719,
+      "rss_ratio": 8.251550387596899,
+      "rss_exponent": 0.9159505194919492,
+      "largest_pair": false,
+      "flags": []
+    },
+    {
+      "command": "export",
+      "from_lines": 100000,
+      "to_lines": 800000,
+      "events_ratio": 7.3206748040496405,
+      "time_ratio": 7.256151080926732,
+      "time_exponent": 0.995552838300986,
+      "net_time_ratio": 7.283526176306436,
+      "net_time_exponent": 0.9974444196332125,
+      "rss_ratio": 5.258960026304664,
+      "rss_exponent": 0.8338429700945749,
+      "largest_pair": true,
+      "flags": []
+    },
+    {
+      "command": "export",
+      "from_lines": 10000,
+      "to_lines": 800000,
+      "events_ratio": 73.31449304987736,
+      "time_ratio": 64.70408562161249,
+      "time_exponent": 0.9709101290518309,
+      "net_time_ratio": 67.27894297146376,
+      "net_time_exponent": 0.979996311589316,
+      "rss_ratio": 43.39457364341085,
+      "rss_exponent": 0.877892102040381,
+      "largest_pair": false,
+      "flags": []
+    }
+  ],
+  "live_overhead": {
+    "status": "unavailable",
+    "reason": "live capture unavailable on this host: doctor capture.status=unavailable (live capture with strace requires Linux; no tracer was found); a probe capture exited 5 error[tracer_not_found]",
+    "doctor": {
+      "capture_status": "unavailable",
+      "reasons": [
+        "live capture with strace requires Linux",
+        "no tracer was found"
+      ],
+      "os": "macos",
+      "arch": "aarch64",
+      "tracer_version": null,
+      "yama_ptrace_scope": null
+    },
+    "probe": {
+      "argv": [
+        "runfoil",
+        "capture",
+        "-o",
+        "probe.json",
+        "--",
+        "/bin/sh",
+        "-c",
+        "exit 0"
+      ],
+      "exit_code": 5,
+      "error_classes": [
+        "tracer_not_found"
+      ]
+    },
+    "workloads": [],
+    "method": "the same benign workload is timed directly and under `runfoil capture` with the same measurement tool, working directory and environment, interleaved run by run; capture time includes tracing, the import of the trace and writing the evidence bundle; capture.live.wall_time_ms (launch to tracer exit) is read from the evidence",
+    "linux_commands": [
+      "# On Linux with strace installed and ptrace permitted (check: runfoil doctor):",
+      "W=$(mktemp -d) && cd \"$W\"",
+      "LOOP='i=0; while [ \"$i\" -lt 20000 ]; do : > bench-io.tmp; i=$((i+1)); done; rm -f bench-io.tmp'",
+      "# direct: 1 warm-up + 5 measured runs",
+      "for r in 0 1 2 3 4 5; do /usr/bin/time -v /bin/sh -c \"$LOOP\" 2>&1 | grep -E 'Elapsed|Maximum resident'; done",
+      "# under capture: 1 warm-up + 5 measured runs (same workload, same directory)",
+      "for r in 0 1 2 3 4 5; do rm -f cap.json cap.json.manifest.json; /usr/bin/time -v runfoil capture -o cap.json -- /bin/sh -c \"$LOOP\" 2>&1 | grep -E 'Elapsed|Maximum resident|capture finished|wrote evidence'; done",
+      "runfoil inspect cap.json --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"live\"][\"wall_time_ms\"])'",
+      "# or let the harness do all of it: research/bench/run-bench.sh --cli \"$(command -v runfoil)\" --out results"
+    ]
+  },
+  "failures": [],
+  "load_average_end": [
+    2.20751953125,
+    3.41650390625,
+    3.712890625
+  ],
+  "flags": []
+}

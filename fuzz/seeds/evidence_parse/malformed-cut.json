@@ -1,0 +1,1135 @@
+{
+  "format": "runfoil-evidence",
+  "format_version": 1,
+  "capture": {
+    "capture_id": "cap-d8afe6369e0999ea",
+    "source": {
+      "kind": "strace_import",
+      "name": "15-malformed-input--input-cut.strace",
+      "sha256": "ab54b366ab1c7b85bae0ffd5069c2d37e3dc2a81d8b52fd498cfb8fa6fb44f35",
+      "bytes": 6760
+    },
+    "created_at": "2025-12-04T00:00:00Z",
+    "producer": {
+      "name": "runfoil",
+      "version": "0.1.0"
+    },
+    "timestamp_format": "epoch",
+    "redaction": {
+      "profile": "runfoil-redact/1",
+      "payloads": true,
+      "env_values": true,
+      "home_paths": false,
+      "redacted_values": 4
+    },
+    "completeness": {
+      "capture": "complete",
+      "parse": "partial",
+      "reasons": [
+        "args_truncated",
+        "malformed_lines",
+        "mismatched_resume",
+        "orphan_resume",
+        "partial_events"
+      ]
+    },
+    "live": null
+  },
+  "accounting": {
+    "input_bytes": 6760,
+    "bytes_read": 6760,
+    "input_lines": 22,
+    "blank_lines": 1,
+    "lines_parsed": 19,
+    "tracer_message_lines": 0,
+    "lines_malformed": 2,
+    "lines_dropped": 0,
+    "events_total": 19,
+    "events_complete": 11,
+    "events_partial": 6,
+    "events_unknown_syscall": 2,
+    "events_dropped": 0,
+    "resumed_pairs": 0,
+    "warnings_total": 12,
+    "warnings_retained": 12,
+    "truncated": false,
+    "stop_reason": "eof"
+  },
+  "limits": {
+    "max_input_bytes": 268435456,
+    "max_line_bytes": 65536,
+    "max_events": 2000000,
+    "max_pending_calls": 65536,
+    "max_processes": 65536,
+    "max_nesting": 16,
+    "max_elements": 64,
+    "max_string_bytes": 4096,
+    "max_warnings": 100,
+    "max_evidence_bytes": 805306368
+  },
+  "warnings": [
+    {
+      "code": "malformed_line",
+      "line": 4,
+      "message": "line was not recognized as any strace record; no event produced"
+    },
+    {
+      "code": "partial_record",
+      "line": 8,
+      "message": "syscall record is incomplete (missing closing parenthesis or return value)"
+    },
+    {
+      "code": "partial_record",
+      "line": 9,
+      "message": "syscall record is incomplete (missing closing parenthesis or return value)"
+    },
+    {
+      "code": "orphan_resume",
+      "line": 10,
+      "message": "resumed line has no matching unfinished call for its task"
+    },
+    {
+      "code": "mismatched_resume",
+      "line": 11,
+      "message": "resumed line names a different syscall than the task's unfinished call"
+    },
+    {
+      "code": "orphan_resume",
+      "line": 12,
+      "message": "resumed line has no matching unfinished call for its task"
+    },
+    {
+      "code": "args_truncated",
+      "line": 13,
+      "message": "arguments exceeded max_elements, max_nesting or the expression bound"
+    },
+    {
+      "code": "unknown_syscall",
+      "line": 14,
+      "message": "syscall name is unknown to this parser; kept in bounded form"
+    },
+    {
+      "code": "unknown_syscall",
+      "line": 15,
+      "message": "syscall name is unknown to this parser; kept in bounded form"
+    },
+    {
+      "code": "malformed_line",
+      "line": 16,
+      "message": "line was not recognized as any strace record; no event produced"
+    },
+    {
+      "code": "partial_record",
+      "line": 19,
+      "message": "syscall record is incomplete (missing closing parenthesis or return value)"
+    },
+    {
+      "code": "string_truncated",
+      "line": 19,
+      "message": "a decoded string exceeded max_string_bytes and was cut"
+    }
+  ],
+  "processes": [
+    {
+      "id": "p1",
+      "pid": 4515,
+      "generation": 0,
+      "tasks": [
+        4515
+      ],
+      "parent": {
+        "process": null,
+        "relation": "unknown",
+        "event": null
+      },
+      "first_event": "e1",
+      "last_event": "e19",
+      "exec_events": [
+        "e1"
+      ],
+      "executable": "/usr/bin/scrapyard",
+      "exit": {
+        "kind": "exited",
+        "code": 0,
+        "signal": null,
+        "core_dumped": false,
+        "event": "e19"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "seq": 1,
+      "source": [
+        {
+          "line": 1,
+          "byte_start": 0,
+          "byte_end": 122
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.000137",
+        "kind": "epoch",
+        "micros": 1796380800000137
+      },
+      "kind": "syscall",
+      "family": "process",
+      "name": "execve",
+      "args": [
+        {
+          "t": "str",
+          "v": "/usr/bin/scrapyard",
+          "truncated": false
+        },
+        {
+          "t": "array",
+          "v": [
+            {
+              "t": "str",
+              "v": "scrapyard",
+              "truncated": false
+            },
+            {
+              "t": "str",
+              "v": "--scan",
+              "truncated": false
+            }
+          ],
+          "truncated": false
+        },
+        {
+          "t": "omitted",
+          "note": "10 vars"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 431,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e2",
+      "seq": 2,
+      "source": [
+        {
+          "line": 2,
+          "byte_start": 123,
+          "byte_end": 184
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.000274",
+        "kind": "epoch",
+        "micros": 1796380800000274
+      },
+      "kind": "syscall",
+      "family": "memory",
+      "name": "brk",
+      "args": [
+        {
+          "t": "sym",
+          "v": "NULL"
+        }
+      ],
+      "ret": {
+        "raw": "0x55e0c0de1000",
+        "value": 94423796813824,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 6,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e3",
+      "seq": 3,
+      "source": [
+        {
+          "line": 3,
+          "byte_start": 185,
+          "byte_end": 324
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.000411",
+        "kind": "epoch",
+        "micros": 1796380800000411
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "openat",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AT_FDCWD"
+        },
+        {
+          "t": "str",
+          "v": "/etc/scrapyard/scrapyard.conf",
+          "truncated": false
+        },
+        {
+          "t": "flags",
+          "v": [
+            "O_RDONLY",
+            "O_CLOEXEC"
+          ]
+        }
+      ],
+      "ret": {
+        "raw": "3",
+        "value": 3,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": "/etc/scrapyard/scrapyard.conf",
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 18,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e4",
+      "seq": 4,
+      "source": [
+        {
+          "line": 5,
+          "byte_start": 393,
+          "byte_end": 489
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.000685",
+        "kind": "epoch",
+        "micros": 1796380800000685
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "read",
+      "args": [
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/etc/scrapyard/scrapyard.conf"
+        },
+        {
+          "t": "redacted",
+          "reason": "payload",
+          "len": 8
+        },
+        {
+          "t": "int",
+          "v": 4096
+        }
+      ],
+      "ret": {
+        "raw": "8",
+        "value": 8,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 9,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": true,
+      "notes": []
+    },
+    {
+      "id": "e5",
+      "seq": 5,
+      "source": [
+        {
+          "line": 6,
+          "byte_start": 490,
+          "byte_end": 568
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.000822",
+        "kind": "epoch",
+        "micros": 1796380800000822
+      },
+      "kind": "syscall",
+      "family": "descriptor",
+      "name": "close",
+      "args": [
+        {
+          "t": "fd",
+          "v": 3,
+          "path": "/etc/scrapyard/scrapyard.conf"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 5,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e6",
+      "seq": 6,
+      "source": [
+        {
+          "line": 8,
+          "byte_start": 570,
+          "byte_end": 672
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.001096",
+        "kind": "epoch",
+        "micros": 1796380800001096
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "openat",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AT_FDCWD"
+        },
+        {
+          "t": "str",
+          "v": "/etc/scrapyard/rules.d",
+          "truncated": false
+        },
+        {
+          "t": "expr",
+          "v": "O_RDONLY|O_DIRECTORY = 3 <0.000012>"
+        }
+      ],
+      "ret": null,
+      "outcome": "unknown",
+      "duration_us": null,
+      "parse": "partial",
+      "confidence": "unknown",
+      "redacted": false,
+      "notes": [
+        "truncated_record"
+      ]
+    },
+    {
+      "id": "e7",
+      "seq": 7,
+      "source": [
+        {
+          "line": 9,
+          "byte_start": 673,
+          "byte_end": 812
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.001233",
+        "kind": "epoch",
+        "micros": 1796380800001233
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "openat",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AT_FDCWD"
+        },
+        {
+          "t": "str",
+          "v": "/etc/scrapyard/extra.conf, O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory) <0.000009>",
+          "truncated": true
+        }
+      ],
+      "ret": null,
+      "outcome": "unknown",
+      "duration_us": null,
+      "parse": "partial",
+      "confidence": "unknown",
+      "redacted": false,
+      "notes": [
+        "truncated_record"
+      ]
+    },
+    {
+      "id": "e8",
+      "seq": 8,
+      "source": [
+        {
+          "line": 10,
+          "byte_start": 813,
+          "byte_end": 885
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.001370",
+        "kind": "epoch",
+        "micros": 1796380800001370
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "read",
+      "args": [
+        {
+          "t": "redacted",
+          "reason": "payload",
+          "len": 6
+        },
+        {
+          "t": "int",
+          "v": 4096
+        }
+      ],
+      "ret": {
+        "raw": "6",
+        "value": 6,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 11,
+      "parse": "partial",
+      "confidence": "unknown",
+      "redacted": true,
+      "notes": [
+        "orphan_resume"
+      ]
+    },
+    {
+      "id": "e9",
+      "seq": 9,
+      "source": [
+        {
+          "line": 11,
+          "byte_start": 886,
+          "byte_end": 946
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.001507",
+        "kind": "epoch",
+        "micros": 1796380800001507
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "read",
+      "args": [
+        {
+          "t": "fd",
+          "v": 0,
+          "path": "/dev/null"
+        }
+      ],
+      "ret": null,
+      "outcome": "attempted",
+      "duration_us": null,
+      "parse": "partial",
+      "confidence": "unknown",
+      "redacted": false,
+      "notes": [
+        "mismatched_resume"
+      ]
+    },
+    {
+      "id": "e10",
+      "seq": 10,
+      "source": [
+        {
+          "line": 12,
+          "byte_start": 947,
+          "byte_end": 1006
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.001644",
+        "kind": "epoch",
+        "micros": 1796380800001644
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "write",
+      "args": [],
+      "ret": {
+        "raw": "5",
+        "value": 5,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 20,
+      "parse": "partial",
+      "confidence": "unknown",
+      "redacted": false,
+      "notes": [
+        "orphan_resume"
+      ]
+    },
+    {
+      "id": "e11",
+      "seq": 11,
+      "source": [
+        {
+          "line": 13,
+          "byte_start": 1007,
+          "byte_end": 1157
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.001781",
+        "kind": "epoch",
+        "micros": 1796380800001781
+      },
+      "kind": "syscall",
+      "family": "descriptor",
+      "name": "ioctl",
+      "args": [
+        {
+          "t": "fd",
+          "v": 1,
+          "path": "/dev/pts/0"
+        },
+        {
+          "t": "sym",
+          "v": "TCGETS"
+        },
+        {
+          "t": "array",
+          "v": [
+            {
+              "t": "array",
+              "v": [
+                {
+                  "t": "array",
+                  "v": [
+                    {
+                      "t": "array",
+                      "v": [
+                        {
+                          "t": "array",
+                          "v": [
+                            {
+                              "t": "array",
+                              "v": [
+                                {
+                                  "t": "array",
+                                  "v": [
+                                    {
+                                      "t": "array",
+                                      "v": [
+                                        {
+                                          "t": "array",
+                                          "v": [
+                                            {
+                                              "t": "array",
+                                              "v": [
+                                                {
+                                                  "t": "array",
+                                                  "v": [
+                                                    {
+                                                      "t": "array",
+                                                      "v": [
+                                                        {
+                                                          "t": "array",
+                                                          "v": [
+                                                            {
+                                                              "t": "array",
+                                                              "v": [
+                                                                {
+                                                                  "t": "array",
+                                                                  "v": [
+                                                                    {
+                                                                      "t": "array",
+                                                                      "v": [
+                                                                        {
+                                                                          "t": "omitted",
+                                                                          "note": "nesting_limit"
+                                                                        }
+                                                                      ],
+                                                                      "truncated": false
+                                                                    }
+                                                                  ],
+                                                                  "truncated": false
+                                                                }
+                                                              ],
+                                                              "truncated": false
+                                                            }
+                                                          ],
+                                                          "truncated": false
+                                                        }
+                                                      ],
+                                                      "truncated": false
+                                                    }
+                                                  ],
+                                                  "truncated": false
+                                                }
+                                              ],
+                                              "truncated": false
+                                            }
+                                          ],
+                                          "truncated": false
+                                        }
+                                      ],
+                                      "truncated": false
+                                    }
+                                  ],
+                                  "truncated": false
+                                }
+                              ],
+                              "truncated": false
+                            }
+                          ],
+                          "truncated": false
+                        }
+                      ],
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 4,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": [
+        "args_truncated"
+      ]
+    },
+    {
+      "id": "e12",
+      "seq": 12,
+      "source": [
+        {
+          "line": 14,
+          "byte_start": 1158,
+          "byte_end": 1234
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.001918",
+        "kind": "epoch",
+        "micros": 1796380800001918
+      },
+      "kind": "syscall",
+      "family": "other",
+      "name": "frobnicate_widgets",
+      "args": [
+        {
+          "t": "int",
+          "v": 3
+        },
+        {
+          "t": "hex",
+          "v": "0x7ffd5e8a0f00"
+        }
+      ],
+      "ret": {
+        "raw": "0",
+        "value": 0,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 4,
+      "parse": "unknown_syscall",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e13",
+      "seq": 13,
+      "source": [
+        {
+          "line": 15,
+          "byte_start": 1235,
+          "byte_end": 1355
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.002055",
+        "kind": "epoch",
+        "micros": 1796380800002055
+      },
+      "kind": "syscall",
+      "family": "other",
+      "name": "syscall_0x1c7",
+      "args": [
+        {
+          "t": "hex",
+          "v": "0x1"
+        },
+        {
+          "t": "hex",
+          "v": "0x7ffd5e8a0f00"
+        },
+        {
+          "t": "int",
+          "v": 0
+        },
+        {
+          "t": "int",
+          "v": 0
+        },
+        {
+          "t": "int",
+          "v": 0
+        },
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": {
+        "raw": "-1",
+        "value": -1,
+        "errno": "ENOSYS",
+        "errno_text": "Function not implemented",
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "failed",
+      "duration_us": 3,
+      "parse": "unknown_syscall",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e14",
+      "seq": 14,
+      "source": [
+        {
+          "line": 17,
+          "byte_start": 1398,
+          "byte_end": 1538
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.002329",
+        "kind": "epoch",
+        "micros": 1796380800002329
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "newfstatat",
+      "args": [
+        {
+          "t": "sym",
+          "v": "AT_FDCWD"
+        },
+        {
+          "t": "str",
+          "v": "/var/lib/scrapyard/a\u0000b",
+          "truncated": false
+        },
+        {
+          "t": "hex",
+          "v": "0x7ffd5e8a0e10"
+        },
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": {
+        "raw": "-1",
+        "value": -1,
+        "errno": "ENOENT",
+        "errno_text": "No such file or directory",
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "failed",
+      "duration_us": 7,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e15",
+      "seq": 15,
+      "source": [
+        {
+          "line": 18,
+          "byte_start": 1539,
+          "byte_end": 1589
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.002466",
+        "kind": "epoch",
+        "micros": 1796380800002466
+      },
+      "kind": "syscall",
+      "family": "permission",
+      "name": "getuid",
+      "args": [],
+      "ret": {
+        "raw": "1000",
+        "value": 1000,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 3,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    },
+    {
+      "id": "e16",
+      "seq": 16,
+      "source": [
+        {
+          "line": 19,
+          "byte_start": 1591,
+          "byte_end": 6591
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.002603",
+        "kind": "epoch",
+        "micros": 1796380800002603
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "write",
+      "args": [
+        {
+          "t": "fd",
+          "v": 1,
+          "path": "/dev/pts/0"
+        },
+        {
+          "t": "redacted",
+          "reason": "payload",
+          "len": 4096
+        }
+      ],
+      "ret": null,
+      "outcome": "unknown",
+      "duration_us": null,
+      "parse": "partial",
+      "confidence": "unknown",
+      "redacted": true,
+      "notes": [
+        "string_truncated",
+        "truncated_record"
+      ]
+    },
+    {
+      "id": "e17",
+      "seq": 17,
+      "source": [
+        {
+          "line": 20,
+          "byte_start": 6592,
+          "byte_end": 6671
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.002740",
+        "kind": "epoch",
+        "micros": 1796380800002740
+      },
+      "kind": "syscall",
+      "family": "file",
+      "name": "write",
+      "args": [
+        {
+          "t": "fd",
+          "v": 1,
+          "path": "/dev/pts/0"
+        },
+        {
+          "t": "redacted",
+          "reason": "payload",
+          "len": 10
+        },
+        {
+          "t": "int",
+          "v": 10
+        }
+      ],
+      "ret": {
+        "raw": "10",
+        "value": 10,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "completed",
+      "duration_us": 15,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": true,
+      "notes": []
+    },
+    {
+      "id": "e18",
+      "seq": 18,
+      "source": [
+        {
+          "line": 21,
+          "byte_start": 6672,
+          "byte_end": 6713
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.002877",
+        "kind": "epoch",
+        "micros": 1796380800002877
+      },
+      "kind": "syscall",
+      "family": "process",
+      "name": "exit_group",
+      "args": [
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": {
+        "raw": "?",
+        "value": null,
+        "errno": null,
+        "errno_text": null,
+        "fd_path": null,
+        "annotation": null
+      },
+      "outcome": "attempted",
+      "duration_us": null,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": [
+        "no_return"
+      ]
+    },
+    {
+      "id": "e19",
+      "seq": 19,
+      "source": [
+        {
+          "line": 22,
+          "byte_start": 6714,
+          "byte_end": 6759
+        }
+      ],
+      "task": 4515,
+      "process": "p1",
+      "timestamp": {
+        "raw": "1796380800.003014",
+        "kind": "epoch",
+        "micros": 1796380800003014
+      },
+      "kind": "exit",
+      "family": "process",
+      "name": "exit",
+      "args": [
+        {
+          "t": "int",
+          "v": 0
+        }
+      ],
+      "ret": null,
+      "outcome": "completed",
+      "duration_us": null,
+      "parse": "complete",
+      "confidence": "verified",
+      "redacted": false,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runfoil.invalid/schemas/baseline.v1.schema.json",
+  "title": "Runfoil explicit baseline (runfoil-baseline/1)",
+  "description": "Behaviors observed in explicitly chosen, verified evidence, normalized with runfoil-norm/1. `content_sha256` is the SHA-256 of the canonical behavior list (preimage runfoil-baseline-content/1) and is recomputed by `baseline inspect` and `baseline compare`; the dependencies, destinations, executions and exits sections must equal their derivation from `behaviors`. Integrity is not trust: the fixed `trust` section states that no claim is made about the sources being good. Files are written as hardened JSON (terminal-dangerous characters as \\u escapes), which decodes to the same values and does not affect content_sha256. See docs/BASELINES.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "format_version", "name", "created_at", "producer", "profile", "options", "sources", "behaviors", "dependencies", "destinations", "executions", "exits", "coverage_limitations", "content_preimage", "content_sha256", "trust"],
+  "properties": {
+    "format": { "const": "runfoil-baseline" },
+    "format_version": { "const": 1 },
+    "name": {
+      "description": "Operator-chosen name: 1 to 128 bytes, no control or invisible formatting characters.",
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "description": "RFC 3339 creation time, or null for reproducible output.",
+      "anyOf": [{ "type": "string", "pattern": "^[0-9][0-9A-Za-z:.+-]{0,63}$" }, { "type": "null" }]
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "profile": { "const": "runfoil-norm/1" },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keep_temp_paths", "count_multiplicity"],
+      "properties": {
+        "keep_temp_paths": { "type": "boolean" },
+        "count_multiplicity": { "type": "boolean" }
+      }
+    },
+    "sources": {
+      "description": "Explicitly supplied, verified evidence, sorted by capture ID; no capture ID appears twice (checked by the parser, not expressible in this schema).",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "behaviors": {
+      "description": "One entry per (kind, actor, op, target, outcome, errno), sorted, unique.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/behavior" }
+    },
+    "dependencies": { "$ref": "#/$defs/string_set" },
+    "destinations": { "$ref": "#/$defs/string_set" },
+    "executions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["actor", "program"],
+        "properties": {
+          "actor": { "type": "string" },
+          "program": { "type": "string" }
+        }
+      }
+    },
+    "exits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "statuses"],
+        "properties": {
+          "role": { "type": "string" },
+          "statuses": { "$ref": "#/$defs/string_set" }
+        }
+      }
+    },
+    "coverage_limitations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capture_id", "codes"],
+        "properties": {
+          "capture_id": { "anyOf": [{ "$ref": "#/$defs/capture_id" }, { "type": "null" }] },
+          "codes": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/code" } }
+        }
+      }
+    },
+    "content_preimage": { "const": "runfoil-baseline-content/1" },
+    "content_sha256": { "$ref": "#/$defs/sha256" },
+    "trust": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["integrity", "operator_trust", "statement"],
+      "properties": {
+        "integrity": { "type": "string", "minLength": 1 },
+        "operator_trust": { "const": "not_established" },
+        "statement": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "uint64": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "capture_id": { "type": "string", "pattern": "^cap-[0-9a-f]{16}$" },
+    "code": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+    "string_set": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capture_id", "evidence_sha256", "input_sha256", "input_bytes", "event_count", "manifest", "completeness", "partial", "behavior_count"],
+      "properties": {
+        "capture_id": { "$ref": "#/$defs/capture_id" },
+        "evidence_sha256": { "description": "SHA-256 of the exact evidence file bytes that were verified.", "$ref": "#/$defs/sha256" },
+        "input_sha256": { "description": "SHA-256 of the raw trace input (capture.source.sha256).", "$ref": "#/$defs/sha256" },
+        "input_bytes": { "$ref": "#/$defs/uint64" },
+        "event_count": { "$ref": "#/$defs/uint64" },
+        "manifest": { "const": "verified" },
+        "completeness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["capture", "parse", "reasons"],
+          "properties": {
+            "capture": { "enum": ["complete", "partial", "unknown"] },
+            "parse": { "enum": ["complete", "partial"] },
+            "reasons": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "partial": { "type": "boolean" },
+        "behavior_count": { "$ref": "#/$defs/uint64" },
+        "events_sha256": {
+          "description": "SHA-256 of the source's event sequence (preimage runfoil-baseline-events/1: that name and a line feed, then the compact JSON serialization of the evidence document's `events`). A comparison refuses an observed run that carries this capture ID but whose events have another digest (capture_id_collision). Optional: baselines written before it was introduced omit it.",
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "actor", "op", "target", "outcome", "errno", "seen_in", "count_min", "count_max"],
+      "properties": {
+        "kind": { "enum": ["exec", "process", "file", "library", "network", "signal", "credential", "memory"] },
+        "actor": { "type": "string" },
+        "op": {
+          "enum": ["exec", "spawn", "exit", "killed", "ptrace", "open_read", "open_write_capable", "create_new", "create_or_truncate", "write", "truncate", "delete", "rename", "link", "mkdir", "chmod", "chown", "probe", "chdir", "load", "connect", "bind", "listen", "accept", "send", "signal_received", "signal_sent", "set_credentials", "map_exec_writable", "protect_exec_writable"]
+        },
+        "target": { "type": "string" },
+        "outcome": { "enum": ["attempted", "completed", "failed", "pending", "unknown"] },
+        "errno": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+        "seen_in": { "type": "integer", "minimum": 1, "maximum": 18446744073709551615 },
+        "count_min": {
+          "description": "Only with count_multiplicity; otherwise null.",
+          "anyOf": [{ "type": "integer", "minimum": 1, "maximum": 18446744073709551615 }, { "type": "null" }]
+        },
+        "count_max": {
+          "description": "Only with count_multiplicity; otherwise null.",
+          "anyOf": [{ "type": "integer", "minimum": 1, "maximum": 18446744073709551615 }, { "type": "null" }]
+        }
+      }
+    }
+  }
+}

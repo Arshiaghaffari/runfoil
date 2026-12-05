@@ -1,0 +1,158 @@
+{
+  "id": "05",
+  "title": "failed-loopback-connection",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "input.strace"
+  ],
+  "mode": "single",
+  "assertion": "A failed loopback connection is reported with its destination and final observed failure.",
+  "expected": {
+    "root_exit_code": 69,
+    "coverage": "complete",
+    "parse": "complete",
+    "process_count": 1,
+    "events": [
+      {
+        "line": 19,
+        "syscall": "socket",
+        "outcome": "completed"
+      },
+      {
+        "line": 20,
+        "syscall": "connect",
+        "target": "127.0.0.1:9311",
+        "outcome": "failed",
+        "errno": "ECONNREFUSED",
+        "endpoint": {
+          "family": "inet",
+          "address": "127.0.0.1",
+          "port": 9311
+        }
+      },
+      {
+        "line": 23,
+        "syscall": "connect",
+        "target": "[::1]:9312",
+        "outcome": "failed",
+        "errno": "ECONNREFUSED",
+        "endpoint": {
+          "family": "inet6",
+          "address": "::1",
+          "port": 9312
+        },
+        "evidence_outcome": "pending",
+        "evidence_errno": "EINPROGRESS",
+        "resolved_by_line": 25,
+        "note": "nonblocking connect; final outcome comes from getsockopt SO_ERROR on the same fd"
+      },
+      {
+        "line": 24,
+        "syscall": "poll",
+        "outcome": "completed",
+        "note": "poll alone does not resolve the connect"
+      },
+      {
+        "line": 25,
+        "syscall": "getsockopt",
+        "target": "[::1]:9312",
+        "outcome": "completed",
+        "op": "sockopt_result",
+        "so_error": "ECONNREFUSED"
+      },
+      {
+        "line": 29,
+        "kind": "exit",
+        "exit_code": 69
+      }
+    ],
+    "diagnoses": [
+      {
+        "category": "connection_failure",
+        "target": "127.0.0.1:9311",
+        "errno": "ECONNREFUSED",
+        "outcome": "failed",
+        "observation_confidence": "verified",
+        "root_cause_allowed": true,
+        "root_cause_confidence_one_of": [
+          "hypothesis",
+          "correlated"
+        ],
+        "lines": [
+          20,
+          27,
+          29
+        ]
+      },
+      {
+        "category": "connection_failure",
+        "target": "[::1]:9312",
+        "errno": "ECONNREFUSED",
+        "outcome": "failed",
+        "observation_confidence": "derived",
+        "observation_confidence_note": "changed from verified by the lab runner author: the connect record (line 23) shows only EINPROGRESS; the failure is established by getsockopt(SO_ERROR) on the same descriptor (line 25), which docs/DETECTION_ENGINE.md classifies as derived (confidence classes table and rule RF-D005); see research/lab/README.md",
+        "root_cause_allowed": true,
+        "root_cause_confidence_one_of": [
+          "hypothesis",
+          "correlated"
+        ],
+        "supporting_lines_must_include": [
+          23,
+          25
+        ],
+        "lines": [
+          23,
+          25,
+          27,
+          29
+        ]
+      }
+    ],
+    "diagnoses_may_also_include": [
+      {
+        "category": "abnormal_termination",
+        "note": "exit 69 as symptom"
+      }
+    ],
+    "must_not": [
+      {
+        "line": 23,
+        "final_outcome": "pending"
+      },
+      {
+        "line": 23,
+        "final_outcome": "completed"
+      },
+      {
+        "line": 23,
+        "final_errno": "EINPROGRESS",
+        "note": "EINPROGRESS is the interim result, not the final failure"
+      },
+      {
+        "target_not_loopback": true,
+        "note": "no non-loopback destination exists in this trace"
+      },
+      {
+        "category": "missing_configuration"
+      },
+      {
+        "claim": "compromise"
+      },
+      {
+        "claim": "malicious"
+      },
+      {
+        "claim": "intrusion"
+      },
+      {
+        "claim": "attack"
+      },
+      {
+        "claim": "backdoor"
+      },
+      {
+        "claim": "exploit"
+      }
+    ]
+  }
+}

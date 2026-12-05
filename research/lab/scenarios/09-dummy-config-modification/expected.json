@@ -1,0 +1,140 @@
+{
+  "id": "09",
+  "title": "dummy-config-modification",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "input.strace"
+  ],
+  "mode": "single",
+  "assertion": "A successful write operation establishes modification, while a write-capable open without a write does not.",
+  "expected": {
+    "root_exit_code": 0,
+    "coverage": "complete",
+    "parse": "complete",
+    "process_count": 1,
+    "events": [
+      {
+        "line": 16,
+        "syscall": "openat",
+        "target": "/etc/quillset/quillset.conf",
+        "outcome": "completed",
+        "op": "open_read"
+      },
+      {
+        "line": 20,
+        "syscall": "openat",
+        "target": "/etc/quillset/plugins.conf",
+        "outcome": "completed",
+        "op": "open_write_capable",
+        "note": "O_RDWR: write-capable descriptor only"
+      },
+      {
+        "line": 21,
+        "syscall": "read",
+        "target": "/etc/quillset/plugins.conf",
+        "outcome": "completed",
+        "bytes": 14
+      },
+      {
+        "line": 23,
+        "syscall": "close",
+        "target": "/etc/quillset/plugins.conf",
+        "outcome": "completed",
+        "note": "closed with no write-family call"
+      },
+      {
+        "line": 24,
+        "syscall": "openat",
+        "target": "/etc/quillset/quillset.conf",
+        "outcome": "completed",
+        "op": "open_write_capable",
+        "note": "O_WRONLY|O_TRUNC without O_CREAT: existing file, truncated by the open (RF-B003 'O_TRUNC truncation', derived); the modification claim must still cite the write at line 25"
+      },
+      {
+        "line": 25,
+        "syscall": "write",
+        "target": "/etc/quillset/quillset.conf",
+        "outcome": "completed",
+        "op": "write",
+        "bytes": 22,
+        "note": "positive-return write on a descriptor resolved to the path (direct via -y and derived via line 24)"
+      },
+      {
+        "line": 26,
+        "syscall": "fsync",
+        "target": "/etc/quillset/quillset.conf",
+        "outcome": "completed"
+      },
+      {
+        "line": 30,
+        "kind": "exit",
+        "exit_code": 0
+      }
+    ],
+    "modifications": [
+      {
+        "target": "/etc/quillset/quillset.conf",
+        "established": true,
+        "bytes_written": 22,
+        "supporting_lines": [
+          24,
+          25
+        ]
+      },
+      {
+        "target": "/etc/quillset/plugins.conf",
+        "established": false,
+        "reason": "write-capable open (O_RDWR) with no write-family call before close"
+      }
+    ],
+    "diagnoses": [],
+    "must_not": [
+      {
+        "claim": "modified",
+        "target": "/etc/quillset/plugins.conf"
+      },
+      {
+        "claim": "write",
+        "target": "/etc/quillset/plugins.conf"
+      },
+      {
+        "claim": "new_file",
+        "target": "/etc/quillset/quillset.conf"
+      },
+      {
+        "claim": "created",
+        "target": "/etc/quillset/quillset.conf"
+      },
+      {
+        "claim": "modified",
+        "target": "/etc/quillset/quillset.conf",
+        "supporting_lines_exclude": [
+          25
+        ],
+        "note": "a modification claim for quillset.conf must cite the write at line 25"
+      },
+      {
+        "severity_above": "low",
+        "note": "a requested config edit is not a defect"
+      },
+      {
+        "claim": "compromise"
+      },
+      {
+        "claim": "malicious"
+      },
+      {
+        "claim": "intrusion"
+      },
+      {
+        "claim": "attack"
+      },
+      {
+        "claim": "backdoor"
+      },
+      {
+        "claim": "exploit"
+      }
+    ]
+  }
+}

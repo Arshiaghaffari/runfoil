@@ -1,0 +1,59 @@
+# gate: 09-fuzz-lib
+# tree: 40ad6552a68b6aefc44de41b0d2fffccd8f9360f
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: bash -c cd fuzz && cargo +nightly-2026-12-03 test --locked --offline --lib
+# exit: 0
+# seconds: 5
+
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling const-oid v0.10.3
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling arbitrary v1.5.0
+   Compiling syn v3.0.10
+   Compiling hybrid-array v0.4.15
+   Compiling cpufeatures v0.3.1
+   Compiling jobserver v0.1.35
+   Compiling cc v1.12.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling serde_derive v1.0.229
+   Compiling libfuzzer-sys v0.4.13
+   Compiling runfoil-core v0.1.0 (<repo>/crates/runfoil-core)
+   Compiling runfoil-runtime v0.1.0 (<repo>/crates/runfoil-runtime)
+   Compiling runfoil-strace v0.1.0 (<repo>/crates/runfoil-strace)
+   Compiling runfoil-evidence v0.1.0 (<repo>/crates/runfoil-evidence)
+   Compiling runfoil-compare v0.1.0 (<repo>/crates/runfoil-compare)
+   Compiling runfoil-analysis v0.1.0 (<repo>/crates/runfoil-analysis)
+   Compiling runfoil-fuzz v0.0.0 (<repo>/fuzz)
+    Finished `test` profile [unoptimized + partial debuginfo] target(s) in 5.36s
+     Running unittests src/lib.rs (~/.cache/runfoil/target/debug/build/runfoil-fuzz/8f0f4428d5950d63/out/runfoil_fuzz-8f0f4428d5950d63)
+
+running 10 tests
+test tests::parse_limits_set_a_small_evidence_budget ... ok
+test tests::arg_extent_counts_nested_arrays_and_utf8_bytes ... ok
+test tests::schema_example_seeds_are_the_current_schema_examples ... ok
+test tests::reference_bundle_verifies ... ok
+test tests::reference_evidence_is_what_the_current_importer_writes ... ok
+test tests::every_cli_written_seed_bundle_verifies ... ok
+test tests::dictionaries_hold_exactly_the_words_of_the_current_seeds ... ok
+test tests::small_events_reach_max_events_before_the_evidence_budget_within_the_fuzzing_length ... ok
+test tests::budget_seed_stops_on_the_evidence_budget_within_the_fuzzing_length ... ok
+test tests::argument_ceiling_seeds_are_one_past_the_ceilings ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+

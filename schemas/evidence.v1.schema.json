@@ -1,0 +1,496 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runfoil.invalid/schemas/evidence.v1.schema.json",
+  "title": "Runfoil evidence document (runfoil-evidence/1)",
+  "description": "Persisted, redacted observations parsed from a trace. Every field is always written; optional values are written as null. The reader also accepts an absent optional field as null. Relationship rules (references that must resolve, accounting identities, ownership of exec/exit events, exec_events listing every exec record of its process in seq order, completeness reasons naming the stop reason's code) are enforced by `runfoil verify`, not by this schema; see docs/INTEGRITY.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "format_version", "capture", "accounting", "limits", "warnings", "processes", "events"],
+  "properties": {
+    "format": { "const": "runfoil-evidence" },
+    "format_version": { "const": 1 },
+    "capture": { "$ref": "#/$defs/capture" },
+    "accounting": { "$ref": "#/$defs/accounting" },
+    "limits": { "$ref": "#/$defs/limits" },
+    "warnings": { "type": "array", "items": { "$ref": "#/$defs/warning" } },
+    "processes": {
+      "description": "Process instances numbered p1, p2, ... in document order (processes[i].id is p{i+1}; the importer numbers them in order of first event). verify reports any other order or a gap as schema_violation.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/process" }
+    },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } }
+  },
+  "if": { "properties": { "accounting": { "properties": { "truncated": { "const": true } } } } },
+  "then": {
+    "description": "A truncated import (processing stopped before the end of the input) has partial capture completeness.",
+    "properties": { "capture": { "properties": { "completeness": { "properties": { "capture": { "const": "partial" } } } } } }
+  },
+  "$defs": {
+    "uint64": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+    "uint32": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "int64": { "type": "integer", "minimum": -9223372036854775808, "maximum": 9223372036854775807 },
+    "int32": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+    "nullable_uint64": { "anyOf": [{ "$ref": "#/$defs/uint64" }, { "type": "null" }] },
+    "nullable_int64": { "anyOf": [{ "$ref": "#/$defs/int64" }, { "type": "null" }] },
+    "nullable_int32": { "anyOf": [{ "$ref": "#/$defs/int32" }, { "type": "null" }] },
+    "nullable_string": { "type": ["string", "null"] },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "capture_id": { "type": "string", "pattern": "^cap-[0-9a-f]{16}$" },
+    "code": {
+      "description": "Machine-readable snake_case code.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "event_id": { "type": "string", "pattern": "^e[1-9][0-9]*$" },
+    "process_id": { "type": "string", "pattern": "^p[1-9][0-9]*$" },
+    "event_ref": {
+      "description": "Local (e12) or qualified (cap-0123456789abcdef:e12) event reference. A qualified reference to another capture is schema-valid but rejected by verify as foreign_reference.",
+      "type": "string",
+      "pattern": "^(cap-[0-9a-f]{16}:)?e[1-9][0-9]*$"
+    },
+    "process_ref": {
+      "description": "Local (p3) or qualified (cap-0123456789abcdef:p3) process reference.",
+      "type": "string",
+      "pattern": "^(cap-[0-9a-f]{16}:)?p[1-9][0-9]*$"
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capture_id", "source", "created_at", "producer", "timestamp_format", "redaction", "completeness", "live"],
+      "properties": {
+        "capture_id": {
+          "description": "Derived, not chosen: cap- and the first 16 hex digits of the SHA-256 of the runfoil-capture-id/1 preimage over source.sha256, every limits field and the redaction policy (profile, payloads, env_values, home_paths; not the redaction count). verify recomputes it and reports inconsistent_metadata when it differs (docs/adr/0001-evidence-identity.md).",
+          "$ref": "#/$defs/capture_id"
+        },
+        "source": { "$ref": "#/$defs/source" },
+        "created_at": {
+          "description": "RFC 3339 date-time, or null for reproducible output.",
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "producer": { "$ref": "#/$defs/producer" },
+        "timestamp_format": {
+          "enum": ["none", "time_of_day", "time_of_day_fraction", "epoch", "relative", "mixed"]
+        },
+        "redaction": { "$ref": "#/$defs/redaction" },
+        "completeness": { "$ref": "#/$defs/completeness" },
+        "live": { "anyOf": [{ "$ref": "#/$defs/live" }, { "type": "null" }] }
+      },
+      "if": { "properties": { "source": { "properties": { "kind": { "const": "live_capture" } } } } },
+      "then": { "properties": { "live": { "type": "object" } } },
+      "else": { "properties": { "live": { "type": "null" } } }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "sha256", "bytes"],
+      "properties": {
+        "kind": { "enum": ["strace_import", "live_capture"] },
+        "name": {
+          "description": "Base name only (no directory components), redacted and sanitized.",
+          "type": ["string", "null"],
+          "pattern": "^[^/\\u0000]*$"
+        },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "bytes": { "$ref": "#/$defs/uint64" }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "payloads", "env_values", "home_paths", "redacted_values"],
+      "properties": {
+        "profile": { "type": "string", "minLength": 1 },
+        "payloads": { "type": "boolean" },
+        "env_values": { "type": "boolean" },
+        "home_paths": { "type": "boolean" },
+        "redacted_values": { "$ref": "#/$defs/uint64" }
+      }
+    },
+    "completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capture", "parse", "reasons"],
+      "properties": {
+        "capture": { "enum": ["complete", "partial", "unknown"] },
+        "parse": { "enum": ["complete", "partial"] },
+        "reasons": {
+          "description": "Sorted, unique reason codes. Hard cap: 64 entries (MAX_COMPLETENESS_REASONS); verify rejects more as schema_violation without building the document. When accounting.stop_reason is not eof, the reasons contain its code (limit_max_input_bytes, limit_max_events, limit_max_evidence_bytes or read_error) and no other of those four codes; with eof they contain none of them (checked by verify).",
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/code" }
+        }
+      }
+    },
+    "live": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argv", "completion", "child_exit", "wall_time_ms", "timeout_ms", "max_trace_bytes", "tracer_version", "tracer_options", "platform"],
+      "properties": {
+        "argv": {
+          "description": "Hard cap: 4096 entries (MAX_LIVE_ARGV_ELEMENTS; a capture records at most 1025). verify rejects more as schema_violation without building the document.",
+          "type": "array",
+          "maxItems": 4096,
+          "items": { "type": "string" }
+        },
+        "completion": { "enum": ["child_exited", "timeout", "output_limit", "interrupted", "tracer_failed"] },
+        "child_exit": { "anyOf": [{ "$ref": "#/$defs/child_exit" }, { "type": "null" }] },
+        "wall_time_ms": { "$ref": "#/$defs/uint64" },
+        "timeout_ms": { "$ref": "#/$defs/nullable_uint64" },
+        "max_trace_bytes": { "$ref": "#/$defs/uint64" },
+        "tracer_version": { "$ref": "#/$defs/nullable_string" },
+        "tracer_options": {
+          "description": "Hard cap: 256 entries (MAX_LIVE_TRACER_OPTIONS). verify rejects more as schema_violation without building the document.",
+          "type": "array",
+          "maxItems": 256,
+          "items": { "type": "string" }
+        },
+        "platform": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["os", "arch"],
+          "properties": {
+            "os": { "type": "string" },
+            "arch": { "type": "string" }
+          }
+        }
+      }
+    },
+    "child_exit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "code", "signal", "event"],
+      "properties": {
+        "kind": { "enum": ["exited", "killed", "unknown"] },
+        "code": { "$ref": "#/$defs/nullable_int32" },
+        "signal": { "$ref": "#/$defs/nullable_string" },
+        "event": { "anyOf": [{ "$ref": "#/$defs/event_ref" }, { "type": "null" }] }
+      }
+    },
+    "accounting": {
+      "description": "Identities checked by verify: events_total = len(events) = events_complete + events_partial + events_unknown_syscall; warnings_retained = len(warnings) <= warnings_total; input_lines = blank_lines + lines_parsed + tracer_message_lines + lines_malformed + lines_dropped; truncated is true exactly when stop_reason is not eof (verify reports any other combination as inconsistent_metadata).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_bytes", "bytes_read", "input_lines", "blank_lines", "lines_parsed", "tracer_message_lines", "lines_malformed", "lines_dropped", "events_total", "events_complete", "events_partial", "events_unknown_syscall", "events_dropped", "resumed_pairs", "warnings_total", "warnings_retained", "truncated", "stop_reason"],
+      "properties": {
+        "input_bytes": { "$ref": "#/$defs/nullable_uint64" },
+        "bytes_read": { "$ref": "#/$defs/uint64" },
+        "input_lines": { "$ref": "#/$defs/uint64" },
+        "blank_lines": { "$ref": "#/$defs/uint64" },
+        "lines_parsed": { "$ref": "#/$defs/uint64" },
+        "tracer_message_lines": { "$ref": "#/$defs/uint64" },
+        "lines_malformed": { "$ref": "#/$defs/uint64" },
+        "lines_dropped": { "$ref": "#/$defs/uint64" },
+        "events_total": { "$ref": "#/$defs/uint64" },
+        "events_complete": { "$ref": "#/$defs/uint64" },
+        "events_partial": { "$ref": "#/$defs/uint64" },
+        "events_unknown_syscall": { "$ref": "#/$defs/uint64" },
+        "events_dropped": { "$ref": "#/$defs/uint64" },
+        "resumed_pairs": { "$ref": "#/$defs/uint64" },
+        "warnings_total": { "$ref": "#/$defs/uint64" },
+        "warnings_retained": { "$ref": "#/$defs/uint64" },
+        "truncated": { "type": "boolean" },
+        "stop_reason": { "enum": ["eof", "limit_max_input_bytes", "limit_max_events", "limit_max_evidence_bytes", "read_error"] }
+      },
+      "if": { "properties": { "stop_reason": { "const": "eof" } } },
+      "then": { "properties": { "truncated": { "const": false } } },
+      "else": { "properties": { "truncated": { "const": true } } }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_input_bytes", "max_line_bytes", "max_events", "max_pending_calls", "max_processes", "max_nesting", "max_elements", "max_string_bytes", "max_warnings", "max_evidence_bytes"],
+      "properties": {
+        "max_input_bytes": { "$ref": "#/$defs/uint64" },
+        "max_line_bytes": { "$ref": "#/$defs/uint64" },
+        "max_events": { "$ref": "#/$defs/uint64" },
+        "max_pending_calls": { "$ref": "#/$defs/uint64" },
+        "max_processes": { "$ref": "#/$defs/uint64" },
+        "max_nesting": { "$ref": "#/$defs/uint32" },
+        "max_elements": { "$ref": "#/$defs/uint32" },
+        "max_string_bytes": { "$ref": "#/$defs/uint32" },
+        "max_warnings": { "$ref": "#/$defs/uint32" },
+        "max_evidence_bytes": { "$ref": "#/$defs/uint64" }
+      }
+    },
+    "warning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "line", "message"],
+      "properties": {
+        "code": { "$ref": "#/$defs/code" },
+        "line": { "anyOf": [{ "type": "integer", "minimum": 1, "maximum": 18446744073709551615 }, { "type": "null" }] },
+        "message": { "type": "string" }
+      }
+    },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pid", "generation", "tasks", "parent", "first_event", "last_event", "exec_events", "executable", "exit"],
+      "properties": {
+        "id": { "$ref": "#/$defs/process_id" },
+        "pid": { "$ref": "#/$defs/uint32" },
+        "generation": { "$ref": "#/$defs/uint32" },
+        "tasks": {
+          "description": "Task IDs of this instance, each once: the leader first, then threads in the order they were attributed.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/uint32" }
+        },
+        "parent": { "$ref": "#/$defs/parent" },
+        "first_event": { "$ref": "#/$defs/event_ref" },
+        "last_event": { "$ref": "#/$defs/event_ref" },
+        "exec_events": {
+          "description": "Every execve/execveat syscall record attributed to this instance, successful or not, each once, in seq order. verify reports an entry out of order or repeated as schema_violation, and an entry that is not such a record, or such a record left out, as inconsistent_metadata. The entries of all processes together never outnumber the events; verify rejects more as inconsistent_metadata without building the document.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/event_ref" }
+        },
+        "executable": { "$ref": "#/$defs/nullable_string" },
+        "exit": { "anyOf": [{ "$ref": "#/$defs/process_exit" }, { "type": "null" }] }
+      }
+    },
+    "parent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["process", "relation", "event"],
+      "properties": {
+        "process": { "anyOf": [{ "$ref": "#/$defs/process_ref" }, { "type": "null" }] },
+        "relation": { "enum": ["direct", "derived", "correlated", "unknown"] },
+        "event": { "anyOf": [{ "$ref": "#/$defs/event_ref" }, { "type": "null" }] }
+      },
+      "if": { "properties": { "process": { "type": "null" } } },
+      "then": { "properties": { "event": { "type": "null" } } }
+    },
+    "process_exit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "code", "signal", "core_dumped", "event"],
+      "properties": {
+        "kind": { "enum": ["exited", "killed"] },
+        "code": { "$ref": "#/$defs/nullable_int32" },
+        "signal": { "$ref": "#/$defs/nullable_string" },
+        "core_dumped": { "type": "boolean" },
+        "event": { "$ref": "#/$defs/event_ref" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "seq", "source", "task", "process", "timestamp", "kind", "family", "name", "args", "ret", "outcome", "duration_us", "parse", "confidence", "redacted", "notes"],
+      "properties": {
+        "id": { "$ref": "#/$defs/event_id" },
+        "seq": { "type": "integer", "minimum": 1, "maximum": 18446744073709551615 },
+        "source": {
+          "description": "One span for a single line, two for an unfinished/resumed pair.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/span" }
+        },
+        "task": { "$ref": "#/$defs/uint32" },
+        "process": { "$ref": "#/$defs/process_ref" },
+        "timestamp": { "anyOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] },
+        "kind": { "enum": ["syscall", "signal", "exit", "killed"] },
+        "family": { "enum": ["process", "file", "descriptor", "network", "memory", "permission", "signal", "ipc", "time", "other"] },
+        "name": { "type": "string" },
+        "args": {
+          "description": "Hard cap: at most 65536 elements in this list and in every flag set, array, struct and call inside it (MAX_ARG_ELEMENTS); verify rejects more as schema_violation without building the document. A document is also inconsistent_metadata when a list exceeds its own limits.max_elements.",
+          "type": "array",
+          "maxItems": 65536,
+          "items": { "$ref": "#/$defs/arg" }
+        },
+        "ret": { "anyOf": [{ "$ref": "#/$defs/ret" }, { "type": "null" }] },
+        "outcome": { "enum": ["attempted", "completed", "failed", "pending", "unknown"] },
+        "duration_us": { "$ref": "#/$defs/nullable_uint64" },
+        "parse": { "enum": ["complete", "partial", "unknown_syscall"] },
+        "confidence": { "enum": ["verified", "derived", "correlated", "hypothesis", "unknown"] },
+        "redacted": { "type": "boolean" },
+        "notes": {
+          "description": "Note codes defined by the format, sorted and unique (verify reports an unknown code or an unsorted or repeated list as schema_violation). Hard cap: 18 entries (MAX_EVENT_NOTES, one per defined code); verify rejects more, or an entry longer than 64 bytes, as schema_violation without building the document.",
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 18,
+          "items": {
+            "enum": ["ambiguous_pid_reuse", "args_truncated", "core_dumped", "interrupted", "malformed_return", "mismatched_resume", "missing_return", "no_return", "orphan_resume", "pending_limit", "restarted", "stopped", "string_truncated", "truncated_record", "unfinished_at_eof", "unfinished_at_exit", "unfinished_superseded", "unknown_syscall"]
+          }
+        }
+      },
+      "if": { "properties": { "outcome": { "const": "failed" } } },
+      "then": {
+        "description": "A failed event carries an errno.",
+        "properties": {
+          "ret": {
+            "type": "object",
+            "required": ["errno"],
+            "properties": { "errno": { "type": "string", "minLength": 1 } }
+          }
+        }
+      }
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "byte_start", "byte_end"],
+      "properties": {
+        "line": { "type": "integer", "minimum": 1, "maximum": 18446744073709551615 },
+        "byte_start": { "$ref": "#/$defs/uint64" },
+        "byte_end": { "$ref": "#/$defs/uint64" }
+      }
+    },
+    "timestamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw", "kind", "micros"],
+      "properties": {
+        "raw": { "type": "string", "pattern": "^[0-9:.]+$" },
+        "kind": { "enum": ["time_of_day", "time_of_day_fraction", "epoch", "relative"] },
+        "micros": { "$ref": "#/$defs/nullable_int64" }
+      }
+    },
+    "ret": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw", "value", "errno", "errno_text", "fd_path", "annotation"],
+      "properties": {
+        "raw": { "type": "string" },
+        "value": { "$ref": "#/$defs/nullable_int64" },
+        "errno": { "$ref": "#/$defs/nullable_string" },
+        "errno_text": { "$ref": "#/$defs/nullable_string" },
+        "fd_path": { "$ref": "#/$defs/nullable_string" },
+        "annotation": { "$ref": "#/$defs/nullable_string" }
+      }
+    },
+    "arg_string": {
+      "description": "A string inside an argument. Hard cap: at most 1048576 UTF-8 bytes (MAX_ARG_STRING_BYTES); verify rejects longer strings as schema_violation without building the document (maxLength counts characters, so it is the weaker form of that cap). A document is also inconsistent_metadata when an argument string exceeds its own limits.max_string_bytes.",
+      "type": "string",
+      "maxLength": 1048576
+    },
+    "nullable_arg_string": { "anyOf": [{ "$ref": "#/$defs/arg_string" }, { "type": "null" }] },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["k", "v"],
+      "properties": {
+        "k": { "$ref": "#/$defs/nullable_arg_string" },
+        "v": { "$ref": "#/$defs/arg" }
+      }
+    },
+    "arg": {
+      "description": "Structured argument, internally tagged by `t`. Containers (array, struct, call) nest at most min(limits.max_nesting, 30) deep (in_out does not count as a level); deeper nesting is inconsistent_metadata.",
+      "type": "object",
+      "required": ["t"],
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": ["t", "v"],
+          "properties": { "t": { "const": "int" }, "v": { "$ref": "#/$defs/int64" } }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "v"],
+          "properties": { "t": { "const": "num" }, "v": { "$ref": "#/$defs/arg_string" } }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "v"],
+          "properties": { "t": { "const": "hex" }, "v": { "$ref": "#/$defs/arg_string" } }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "v", "truncated"],
+          "properties": { "t": { "const": "str" }, "v": { "$ref": "#/$defs/arg_string" }, "truncated": { "type": "boolean" } }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "hex", "truncated"],
+          "properties": {
+            "t": { "const": "bytes" },
+            "hex": { "type": "string", "pattern": "^([0-9a-f]{2})*$", "maxLength": 1048576 },
+            "truncated": { "type": "boolean" }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "v"],
+          "properties": { "t": { "const": "flags" }, "v": { "type": "array", "maxItems": 65536, "items": { "$ref": "#/$defs/arg_string" } } }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "v"],
+          "properties": { "t": { "const": "sym" }, "v": { "$ref": "#/$defs/arg_string" } }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "v", "path"],
+          "properties": { "t": { "const": "fd" }, "v": { "$ref": "#/$defs/int64" }, "path": { "$ref": "#/$defs/arg_string" } }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "v", "truncated"],
+          "properties": {
+            "t": { "const": "array" },
+            "v": { "type": "array", "maxItems": 65536, "items": { "$ref": "#/$defs/arg" } },
+            "truncated": { "type": "boolean" }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "v", "truncated"],
+          "properties": {
+            "t": { "const": "struct" },
+            "v": { "type": "array", "maxItems": 65536, "items": { "$ref": "#/$defs/field" } },
+            "truncated": { "type": "boolean" }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "name", "args"],
+          "properties": {
+            "t": { "const": "call" },
+            "name": { "$ref": "#/$defs/arg_string" },
+            "args": { "type": "array", "maxItems": 65536, "items": { "$ref": "#/$defs/arg" } }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "before", "after"],
+          "properties": {
+            "t": { "const": "in_out" },
+            "before": { "$ref": "#/$defs/arg" },
+            "after": { "$ref": "#/$defs/arg" }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "note"],
+          "properties": { "t": { "const": "omitted" }, "note": { "$ref": "#/$defs/nullable_arg_string" } }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "v"],
+          "properties": { "t": { "const": "expr" }, "v": { "$ref": "#/$defs/arg_string" } }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["t", "reason", "len"],
+          "properties": {
+            "t": { "const": "redacted" },
+            "reason": { "$ref": "#/$defs/arg_string" },
+            "len": { "$ref": "#/$defs/nullable_uint64" }
+          }
+        }
+      ]
+    }
+  }
+}

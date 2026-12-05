@@ -1,0 +1,711 @@
+{
+  "format": "runfoil-package-receipt",
+  "format_version": 1,
+  "archive": {
+    "name": "runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz",
+    "sha256": "3228123538ca45f62e7cb693b77fcb41f2e2383319ff719847e050af13fd2a79",
+    "bytes": 4355967,
+    "root": "runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed/",
+    "checksum_file": "runfoil-0.1.0-aarch64-apple-darwin-local-unlicensed.tar.gz.sha256"
+  },
+  "version": "0.1.0",
+  "target": "aarch64-apple-darwin",
+  "redistribution": {
+    "permitted": false,
+    "license_files": [],
+    "declared_license": null,
+    "ignored_license_like_files": [],
+    "status": "BLOCKED: no license; local verification only"
+  },
+  "source": {
+    "identity": "git-tree:35e960f0253018f78bd91a233923c1c902e15f95",
+    "identity_check": "the working tree equals the tree: no tracked file differs (git diff), no untracked file exists, and every packed repository file is a blob of the tree",
+    "cargo_lock_sha256": "57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2",
+    "cargo_toml_sha256": "4fee120dfc0e055fa766c9a71b88d85ffe40a27811c46783a9420a4db67c9023",
+    "rust_toolchain_toml_sha256": "01df35223546af4c8b598b84741d22f089a1a33e8484234a90ff5ae9d192c4c7"
+  },
+  "toolchain": {
+    "rustc_vV": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1",
+    "msrv": "1.88"
+  },
+  "source_date_epoch": 1796342400,
+  "source_date_epoch_origin": "default",
+  "binaries": {
+    "bin/runfoil": {
+      "sha256": "22466cbb7d25187a539b4cbb1f27b2e95c4723f5606ec09b090f76c3d7ade7b4",
+      "bytes": 4520608,
+      "source": "target-dir:release/runfoil",
+      "format": "macho aarch64"
+    },
+    "bin/runfoil-acceptance": {
+      "sha256": "e2b0538177c21aea2c6a9f26ef49ed99d21cc5369a6f6989e8ca4726d747a356",
+      "bytes": 5690880,
+      "source": "target-dir:release/runfoil-acceptance",
+      "format": "macho aarch64"
+    }
+  },
+  "release_notes_crosscheck": "passed: runfoil version --format json matches the release notes",
+  "missing_optional": [],
+  "third_party": {
+    "crates": 89,
+    "crates_per_binary": {
+      "bin/runfoil": 38,
+      "bin/runfoil-acceptance": 74
+    },
+    "rust_std": {
+      "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "components": [
+        "addr2line 0.27.1",
+        "adler2 unrecorded (the toolchain's rlib names no version)",
+        "alloc 1.99.1",
+        "cfg-if 1.0.4",
+        "compiler_builtins 1.99.1",
+        "core 1.99.1",
+        "gimli 0.34.0",
+        "hashbrown 0.17.1",
+        "libc 0.2.189",
+        "memchr 2.8.3",
+        "miniz-oxide 0.9.1",
+        "object unrecorded (the toolchain's rlib names no version)",
+        "panic_abort 1.99.1",
+        "panic_unwind 1.99.1",
+        "rustc-demangle 0.1.28",
+        "rustc_std_workspace_alloc 1.99.1",
+        "rustc_std_workspace_core 1.99.1",
+        "std 1.99.1",
+        "std_detect 1.99.1",
+        "unwind 1.99.1"
+      ],
+      "notice": "share/doc/rust/COPYRIGHT-library.html of the toolchain"
+    },
+    "without_license_file": [
+      "jsonschema-regex 0.64.1",
+      "jsonschema-value 0.64.1",
+      "uuid-simd 0.8.0",
+      "vsimd 0.8.0",
+      "addr2line 0.27.1",
+      "adler2 unrecorded (the toolchain's rlib names no version)",
+      "memchr 2.8.3",
+      "miniz-oxide 0.9.1",
+      "object unrecorded (the toolchain's rlib names no version)"
+    ],
+    "without_license_file_per_binary": {
+      "bin/runfoil": [
+        "addr2line 0.27.1",
+        "adler2 unrecorded (the toolchain's rlib names no version)",
+        "memchr 2.8.3",
+        "miniz-oxide 0.9.1",
+        "object unrecorded (the toolchain's rlib names no version)"
+      ],
+      "bin/runfoil-acceptance": [
+        "jsonschema-regex 0.64.1",
+        "jsonschema-value 0.64.1",
+        "uuid-simd 0.8.0",
+        "vsimd 0.8.0",
+        "addr2line 0.27.1",
+        "adler2 unrecorded (the toolchain's rlib names no version)",
+        "memchr 2.8.3",
+        "miniz-oxide 0.9.1",
+        "object unrecorded (the toolchain's rlib names no version)"
+      ]
+    }
+  },
+  "reproducibility": {
+    "tar_format": "ustar (no pax extended headers)",
+    "member_order": "sorted by path",
+    "owner": "uid 0, gid 0, empty user and group names",
+    "mtime": "SOURCE_DATE_EPOCH for every member",
+    "gzip": "level 9, mtime 0, no file name",
+    "python": "3.13.5",
+    "zlib": "1.2.12"
+  },
+  "packaging_inputs": {
+    "scripts/package.sh": "a768a24147edab05d8489e428af45e6230f0c58bbf71a6546a7d2f0bcdd672ea",
+    "packaging/runfoil_archive.py": "4cb01bc830a19dc98e49bb6727afd0ffb05569e29f7088b57e3df3807f447106",
+    "packaging/archive-allowlist.txt": "a9aa3cf2311f786be87307688eaa7299bf56bc8b8f2ad55baf1d211eefd6dde1",
+    "packaging/RELEASE_NOTES.md.in": "717bf532845365c4f2b2d0fc782f24a30615c9edf367cefb8de6296c869402b5",
+    "packaging/NOTICE-UNLICENSED.txt": "837dc6f9c20eff19c85fa8400e8e5e9863251c960a60fda23f2550ab118c2dad",
+    "scripts/secret-scan.py": "e6d37b93b4515a2a66b316b9e5f8678728b934292fa53d84c695102de17c1009",
+    "packaging/secret-scan-allowlist.txt": "0e992d3b8ec9e07b585b5027f0afe5b4ff219a256d737feb5e2de9e62fd6843b"
+  },
+  "members": [
+    {
+      "path": "",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 25637,
+      "sha256": "a1b7717105ce54660aa8e9730985e49003535dc3c1460be0e6a2881b42a138f0",
+      "origin": "repo:CHANGELOG.md"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 626,
+      "sha256": "fd7b5cb20d42025e5de48feeb7a5e94bf2cf52b327baf81bbd7eaede47834e34",
+      "origin": "repo:CODE_OF_CONDUCT.md"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 8356,
+      "sha256": "7da925fa3c9a0d279dba65a49e4a3d36a49f4d69198ea5f1f474674583fe6275",
+      "origin": "repo:CONTRIBUTING.md"
+    },
+    {
+      "path": "NOTICE.txt",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 1455,
+      "sha256": "837dc6f9c20eff19c85fa8400e8e5e9863251c960a60fda23f2550ab118c2dad",
+      "origin": "repo:packaging/NOTICE-UNLICENSED.txt"
+    },
+    {
+      "path": "README.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 25963,
+      "sha256": "9b5541be9596f2c420b3091909c2b1e42a7865c6ef77c84c40158cba03f10273",
+      "origin": "repo:README.md"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 9800,
+      "sha256": "f0f5f313a6fbf2ba74208e3cb25d8adda79d13a18f03115d5c71d5ac2db31d50",
+      "origin": "generated:packaging/RELEASE_NOTES.md.in"
+    },
+    {
+      "path": "SECURITY.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 1998,
+      "sha256": "d27914ee3e212b76982681f7df0d383a40713f4a6ea6e6d20d7845aa84183a1c",
+      "origin": "repo:SECURITY.md"
+    },
+    {
+      "path": "THIRD_PARTY_LICENSES.txt",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 984586,
+      "sha256": "15cd207bddd601d19402308e2d96e8d9aa545f3a0d87d13f620d097f737ca516",
+      "origin": "generated:cargo-metadata+toolchain"
+    },
+    {
+      "path": "bin",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "bin/runfoil",
+      "type": "file",
+      "mode": "0755",
+      "bytes": 4520608,
+      "sha256": "22466cbb7d25187a539b4cbb1f27b2e95c4723f5606ec09b090f76c3d7ade7b4",
+      "origin": "target-dir:release/runfoil"
+    },
+    {
+      "path": "bin/runfoil-acceptance",
+      "type": "file",
+      "mode": "0755",
+      "bytes": 5690880,
+      "sha256": "e2b0538177c21aea2c6a9f26ef49ed99d21cc5369a6f6989e8ca4726d747a356",
+      "origin": "target-dir:release/runfoil-acceptance"
+    },
+    {
+      "path": "docs",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "docs/ACCEPTANCE.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 32904,
+      "sha256": "33a6b63244a0bce42ce03e08a93ccb70cf13b8a602a605dfdaf062aa609559bf",
+      "origin": "repo:docs/ACCEPTANCE.md"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 8866,
+      "sha256": "afe8a41e357baacc38d7129b069c94517351deedcf417eafc2ad6e3097f36ff8",
+      "origin": "repo:docs/ARCHITECTURE.md"
+    },
+    {
+      "path": "docs/BASELINES.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 26054,
+      "sha256": "a0baf8be8008165a3bf606b5675d2104aa92c93306f0aebbaec54e363a1f191e",
+      "origin": "repo:docs/BASELINES.md"
+    },
+    {
+      "path": "docs/CAPTURE.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 27873,
+      "sha256": "52cec3f17d36b66786dcd8e90fc5ad100c889faf42833cbc544397b6678c3a8c",
+      "origin": "repo:docs/CAPTURE.md"
+    },
+    {
+      "path": "docs/CLI_REFERENCE.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 68023,
+      "sha256": "b26793dfa65667d48ae65749fc285271df0e9a25cfafc63929ad9d1dbb2b625f",
+      "origin": "repo:docs/CLI_REFERENCE.md"
+    },
+    {
+      "path": "docs/DETECTION_ENGINE.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 43587,
+      "sha256": "e928e02644883aa81ac8e22620b98b2acc5d18a8635741678283175b3d41572e",
+      "origin": "repo:docs/DETECTION_ENGINE.md"
+    },
+    {
+      "path": "docs/EVIDENCE_MODEL.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 43586,
+      "sha256": "b0e0ed0786b194e9d232756238185488b6efc26123bf79fe17dfa69c43fc6d81",
+      "origin": "repo:docs/EVIDENCE_MODEL.md"
+    },
+    {
+      "path": "docs/INSTALLATION.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 11917,
+      "sha256": "cfd2ff3315b6e1d4bc3159a1e099aab437e2dbf306d4c0cc1248effa8962d557",
+      "origin": "repo:docs/INSTALLATION.md"
+    },
+    {
+      "path": "docs/INTEGRATIONS.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 13085,
+      "sha256": "4ad1bffc5db65cf784127dc67d53fd904149a27330d2df70daa86dfbeb80cfbe",
+      "origin": "repo:docs/INTEGRATIONS.md"
+    },
+    {
+      "path": "docs/INTEGRITY.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 29441,
+      "sha256": "80fed3cb6852b5d9a2a46f9bbd35c3db3a0f077d42cf78978d2ceb919d52f78c",
+      "origin": "repo:docs/INTEGRITY.md"
+    },
+    {
+      "path": "docs/LIMITATIONS.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 23477,
+      "sha256": "58288a06b81e92c3589052a50cee1b926c459bd34bc023010e40ea4a9a8f8d33",
+      "origin": "repo:docs/LIMITATIONS.md"
+    },
+    {
+      "path": "docs/OUTPUTS.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 23326,
+      "sha256": "987362db2ad6db666b9bea784f070ac8d29d58efb1b2ef0bec346fe1ee7596a9",
+      "origin": "repo:docs/OUTPUTS.md"
+    },
+    {
+      "path": "docs/PRIVACY.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 29196,
+      "sha256": "474a9e54c3d9deb8b86bc1ab369b082549a80a5070b7b7ca21d7f113f79dd8f6",
+      "origin": "repo:docs/PRIVACY.md"
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 24157,
+      "sha256": "912e055c0910bc994b7938281626de37863c8cf7ea92a72018ea014567673d20",
+      "origin": "repo:docs/QUICKSTART.md"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 4863,
+      "sha256": "01e9d73d986423ea05b6b28978793fade6b2647c448e88870e29b7b1fa8ecc65",
+      "origin": "repo:docs/ROADMAP.md"
+    },
+    {
+      "path": "docs/adr",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "docs/adr/0001-evidence-identity.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 5626,
+      "sha256": "f7b93f3fabc68f847a0c17836fba067ea5c287ce0e2a54316aafd52c8df738a5",
+      "origin": "repo:docs/adr/0001-evidence-identity.md"
+    },
+    {
+      "path": "docs/adr/0002-detached-manifest.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 3656,
+      "sha256": "b60f1ad5ed3ba2ac727b4c58dcbc4d03301a3d3e35791e7f3a733dbd514a4282",
+      "origin": "repo:docs/adr/0002-detached-manifest.md"
+    },
+    {
+      "path": "docs/adr/0003-normalization-profile.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 6974,
+      "sha256": "a111b851a52eb56cd0b51030736cd98fac78d349977947fb2793e9e117900947",
+      "origin": "repo:docs/adr/0003-normalization-profile.md"
+    },
+    {
+      "path": "docs/adr/0004-strace-subprocess-capture.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 1475,
+      "sha256": "85b92a700c8e2db8c079d274f1ffab4057e41edde3b8e68fef4f94e32b0c9948",
+      "origin": "repo:docs/adr/0004-strace-subprocess-capture.md"
+    },
+    {
+      "path": "docs/engineering",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "docs/engineering/BASELINE.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 6030,
+      "sha256": "9862f02ffc4984d799c6264d83031724686861a39e013750d94778bacbea70b7",
+      "origin": "repo:docs/engineering/BASELINE.md"
+    },
+    {
+      "path": "docs/engineering/CONTRACTS.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 35783,
+      "sha256": "27c48ec17ee5e8fb9fe424ca953c92e2e9c42882f6b9ff42004fd71754536928",
+      "origin": "repo:docs/engineering/CONTRACTS.md"
+    },
+    {
+      "path": "docs/engineering/QUICKSTART_RUN.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 15056,
+      "sha256": "81f5fc82834cf79a60e50ff2867bffb40c24cec827a70f60e2fb1f79809731b1",
+      "origin": "repo:docs/engineering/QUICKSTART_RUN.md"
+    },
+    {
+      "path": "docs/engineering/SUPPLY_CHAIN.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 40441,
+      "sha256": "c5b78dfc365164c6a370f0aee711bc80c97e6e2ebd907f238eaa6b33f9009d4d",
+      "origin": "repo:docs/engineering/SUPPLY_CHAIN.md"
+    },
+    {
+      "path": "docs/engineering/VERIFICATION.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 15910,
+      "sha256": "717902f65eba99556b547a218947132f7fba715369f377da89a2133c5881fd79",
+      "origin": "repo:docs/engineering/VERIFICATION.md"
+    },
+    {
+      "path": "docs/security",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "docs/security/SECURITY_REVIEW.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 68969,
+      "sha256": "a1fbda8832775711294ebe2877199a352423236335b9c3f5ef1d3e582fb5f0ed",
+      "origin": "repo:docs/security/SECURITY_REVIEW.md"
+    },
+    {
+      "path": "docs/security/THREAT_MODEL.md",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 37389,
+      "sha256": "025294e74ed97a1129c2b1bf6e0d3a2aa4a82c1eba2fcc77f69455d31264ce2c",
+      "origin": "repo:docs/security/THREAT_MODEL.md"
+    },
+    {
+      "path": "fixtures",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "fixtures/acceptance",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "fixtures/acceptance/labels.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 4164,
+      "sha256": "5bb0c99f40378bedea3ac737aade0fdf005196c116a5137ebe0ecf8b26f20eca",
+      "origin": "repo:fixtures/acceptance/labels.json"
+    },
+    {
+      "path": "fixtures/acceptance/notewell-changed.strace",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 2797,
+      "sha256": "947d6f661c695f12c0f8ab5072b30176933fefd6fe36b640dd11cd15f2736595",
+      "origin": "repo:fixtures/acceptance/notewell-changed.strace"
+    },
+    {
+      "path": "fixtures/acceptance/notewell-good-renumbered.strace",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 3672,
+      "sha256": "92cc5971a506041ac70a73ab88f2f4f01222ee104d3fb174f9d2307f3bd6c161",
+      "origin": "repo:fixtures/acceptance/notewell-good-renumbered.strace"
+    },
+    {
+      "path": "fixtures/acceptance/notewell-good.strace",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 3672,
+      "sha256": "8678a60071a9c5cd99b03aa6bb864337d42c52d2a68163756b73171519bb96c0",
+      "origin": "repo:fixtures/acceptance/notewell-good.strace"
+    },
+    {
+      "path": "schemas",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "schemas/baseline.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 7964,
+      "sha256": "3d0452943defd8e8e038dc5e7885dffc84cfedcbe49bb97ca12e584a98c9fde5",
+      "origin": "repo:schemas/baseline.v1.schema.json"
+    },
+    {
+      "path": "schemas/diagnosis.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 7113,
+      "sha256": "080910768d3fc403d3c5be2b27e92b94b151bb9e9468440b75c920bbeca01448",
+      "origin": "repo:schemas/diagnosis.v1.schema.json"
+    },
+    {
+      "path": "schemas/diff.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 7201,
+      "sha256": "b70ab0de4307a5fb5f567221691ea587af2693477d43a76c75093e1934b7c653",
+      "origin": "repo:schemas/diff.v1.schema.json"
+    },
+    {
+      "path": "schemas/evidence.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 24457,
+      "sha256": "21eeabeaa9693ad778c3403fb03681a9f5f43c76eaa97057f78c1dd00b5457db",
+      "origin": "repo:schemas/evidence.v1.schema.json"
+    },
+    {
+      "path": "schemas/examples",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "schemas/examples/baseline.v1.example.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 5153,
+      "sha256": "0d9d53ded3068522aef896398bfc3b2ec8597f8bc823076e922df897a4b95f08",
+      "origin": "repo:schemas/examples/baseline.v1.example.json"
+    },
+    {
+      "path": "schemas/examples/diagnosis.v1.example.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 7120,
+      "sha256": "8eb47eee496f80b864a095fbabaa778bd50c6296e56c57aeb2e92d009b0b510c",
+      "origin": "repo:schemas/examples/diagnosis.v1.example.json"
+    },
+    {
+      "path": "schemas/examples/diff.v1.example.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 4834,
+      "sha256": "57ad66bd10c32243313d8c285d1e54a5e25882eca9aea6cda6296f012a8c6fdb",
+      "origin": "repo:schemas/examples/diff.v1.example.json"
+    },
+    {
+      "path": "schemas/examples/evidence.v1.example.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 11901,
+      "sha256": "9aa18a7154cac0a9ea31659413b2147e44e175937fb0784fc9e2eb2dfd3cd9b0",
+      "origin": "repo:schemas/examples/evidence.v1.example.json"
+    },
+    {
+      "path": "schemas/examples/export.v1.example.jsonl",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 24694,
+      "sha256": "5bd1c9d702973bb2600871563221f11a63d7672c38491431816f8fc4f67d8105",
+      "origin": "repo:schemas/examples/export.v1.example.jsonl"
+    },
+    {
+      "path": "schemas/examples/fingerprint.v1.example.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 484,
+      "sha256": "bac478f38d56b907fa692ba4d073a5ad7258dada8216e10cba06c7ca5fb359c8",
+      "origin": "repo:schemas/examples/fingerprint.v1.example.json"
+    },
+    {
+      "path": "schemas/examples/graph.v1.example.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 3899,
+      "sha256": "d27e72c0cefac672bd46ba1a0156ca26290198097bf71629157df0fde1958443",
+      "origin": "repo:schemas/examples/graph.v1.example.json"
+    },
+    {
+      "path": "schemas/examples/manifest.v1.example.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 564,
+      "sha256": "e939a6403e5f2d2e638f0f53fb3cf3366cae72485b6f6b524a126a60b51ee640",
+      "origin": "repo:schemas/examples/manifest.v1.example.json"
+    },
+    {
+      "path": "schemas/examples/report.v1.example.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 25286,
+      "sha256": "46b5b90555fdc06a0559d97816f10effc54b0fe04cc114cb294e22d3e2a3ccc8",
+      "origin": "repo:schemas/examples/report.v1.example.json"
+    },
+    {
+      "path": "schemas/examples/rules.v1.example.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 30339,
+      "sha256": "fbf73a61450fb59e2c3a4926e885b0f3fc47237b18f845031f7eff9d56a8ed6f",
+      "origin": "repo:schemas/examples/rules.v1.example.json"
+    },
+    {
+      "path": "schemas/examples/verify.v1.example.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 1191,
+      "sha256": "8884808da51504961c77c3e89ef163a5e60468a828bd81debd58f305be6cd3e4",
+      "origin": "repo:schemas/examples/verify.v1.example.json"
+    },
+    {
+      "path": "schemas/export.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 40688,
+      "sha256": "41ff3b2389978f2fa6c836d0f6ebe1b258b46bea7b9c9608ce0e57d6f27cdcdc",
+      "origin": "repo:schemas/export.v1.schema.json"
+    },
+    {
+      "path": "schemas/fingerprint.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 2496,
+      "sha256": "675811ec11833d811638c356a23f8df7c13c54dc5c855927fe6bf291d6be97a7",
+      "origin": "repo:schemas/fingerprint.v1.schema.json"
+    },
+    {
+      "path": "schemas/graph.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 5319,
+      "sha256": "6cb35205b0beedf94bc3d4a6c589254e6f6fee75c050da98bc8c8ada6827a55d",
+      "origin": "repo:schemas/graph.v1.schema.json"
+    },
+    {
+      "path": "schemas/manifest.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 3195,
+      "sha256": "53ed09a2560fadf5b6e30dfbed66f80fc45505edc8b01ba457f5ccb581f26818",
+      "origin": "repo:schemas/manifest.v1.schema.json"
+    },
+    {
+      "path": "schemas/report.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 54126,
+      "sha256": "2318e2b5f850aef59948c87913d767b2a6ae2d1d7322b6e2e7eed94c40558cf5",
+      "origin": "repo:schemas/report.v1.schema.json"
+    },
+    {
+      "path": "schemas/rules.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 3363,
+      "sha256": "ddeeed5a8956a9548b0f9e0767fa6ef3ad476fda6d95c60c765e666402ea9c89",
+      "origin": "repo:schemas/rules.v1.schema.json"
+    },
+    {
+      "path": "schemas/verify.v1.schema.json",
+      "type": "file",
+      "mode": "0644",
+      "bytes": 5398,
+      "sha256": "dfbb060850d4da969312b6890d1dae02d846fabcb959883b11d76ac249a890d1",
+      "origin": "repo:schemas/verify.v1.schema.json"
+    },
+    {
+      "path": "scripts",
+      "type": "dir",
+      "mode": "0755",
+      "origin": "directory"
+    },
+    {
+      "path": "scripts/check-export.py",
+      "type": "file",
+      "mode": "0755",
+      "bytes": 29260,
+      "sha256": "46f944bcc21d62bacc7b25d40b1ce59e9195649f88fedca9c0be200e930c963d",
+      "origin": "repo:scripts/check-export.py"
+    },
+    {
+      "path": "scripts/live-gate.sh",
+      "type": "file",
+      "mode": "0755",
+      "bytes": 15227,
+      "sha256": "2212422b70c8b2ae6a5cf75044a52c2d1c27fdffad83195576375493b4833db2",
+      "origin": "repo:scripts/live-gate.sh"
+    }
+  ]
+}

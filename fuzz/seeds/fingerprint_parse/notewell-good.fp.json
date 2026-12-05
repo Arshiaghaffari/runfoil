@@ -1,0 +1,20 @@
+{
+  "format": "runfoil-fingerprint",
+  "format_version": 1,
+  "algorithm": "runfoil-fp/1",
+  "profile": "runfoil-norm/1",
+  "options": {
+    "keep_temp_paths": false,
+    "count_multiplicity": false
+  },
+  "capture_id": "cap-5677e84b8e513a70",
+  "fingerprint": "9125d5e8a46ce021793423d8ec2494040fd7b3e188909f1377f65188d152b114",
+  "behavior_count": 17,
+  "partial": false,
+  "completeness": {
+    "capture": "complete",
+    "parse": "complete",
+    "reasons": []
+  },
+  "notes": []
+}

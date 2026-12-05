@@ -1,0 +1,32 @@
+3101  1796371800.000110 execve("/usr/bin/tallyclock", ["tallyclock", "--summary"], 0x7ffe3c1d2a88 /* 14 vars */) = 0 <0.000480>
+3101  1796371800.000593 brk(NULL) = 0x5581d4a6f000 <0.000007>
+3101  1796371800.000723 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f2b8c6f9000 <0.000009>
+3101  1796371800.000793 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000011>
+3101  1796371800.000943 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+3101  1796371800.001043 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+3101  1796371800.001163 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f2b8c6f1000 <0.000010>
+3101  1796371800.001243 close(3</etc/ld.so.cache>) = 0 <0.000005>
+3101  1796371800.001383 openat(AT_FDCWD, "/usr/lib/x86_64-linux-gnu/libtally.so.2", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libtally.so.2> <0.000013>
+3101  1796371800.001443 read(3</usr/lib/x86_64-linux-gnu/libtally.so.2>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+3101  1796371800.001553 fstat(3</usr/lib/x86_64-linux-gnu/libtally.so.2>, {st_mode=S_IFREG|0644, st_size=43520, ...}) = 0 <0.000006>
+3101  1796371800.001643 mmap(NULL, 45064, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libtally.so.2>, 0) = 0x7f2b8c6e5000 <0.000011>
+3101  1796371800.001773 mmap(0x7f2b8c6e7000, 20480, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libtally.so.2>, 0x2000) = 0x7f2b8c6e7000 <0.000016>
+3101  1796371800.001843 close(3</usr/lib/x86_64-linux-gnu/libtally.so.2>) = 0 <0.000005>
+3101  1796371800.001993 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+3101  1796371800.002093 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+3101  1796371800.002213 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+3101  1796371800.002293 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7f2b8c400000 <0.000011>
+3101  1796371800.002433 mmap(0x7f2b8c428000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7f2b8c428000 <0.000016>
+3101  1796371800.002493 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+3101  1796371800.002603 set_tid_address(0x7f2b8c6dfa10) = 3101 <0.000004>
+3101  1796371800.002693 openat(AT_FDCWD, "/etc/tallyclock/tallyclock.conf", O_RDONLY|O_CLOEXEC) = 3</etc/tallyclock/tallyclock.conf> <0.000020>
+3101  1796371800.002823 read(3</etc/tallyclock/tallyclock.conf>, "interval=60\nstate=/var/lib/tallyclock/state\n", 4096) = 44 <0.000008>
+3101  1796371800.002893 read(3</etc/tallyclock/tallyclock.conf>, "", 4096) = 0 <0.000005>
+3101  1796371800.003043 close(3</etc/tallyclock/tallyclock.conf>) = 0 <0.000005>
+3101  1796371800.003143 newfstatat(AT_FDCWD, "/etc/tallyclock/tallyclock.local.conf", 0x7ffe3c1d1b40, 0) = -1 ENOENT (No such file or directory) <0.000008>
+3101  1796371800.003263 openat(AT_FDCWD, "/var/lib/tallyclock/state", O_RDONLY|O_CLOEXEC) = 3</var/lib/tallyclock/state> <0.000017>
+3101  1796371800.003343 read(3</var/lib/tallyclock/state>, "ticks=1042\n", 4096) = 11 <0.000008>
+3101  1796371800.003483 close(3</var/lib/tallyclock/state>) = 0 <0.000005>
+3101  1796371800.003543 write(1</dev/pts/2>, "tallyclock: 1042 ticks recorded\n", 32) = 32 <0.000012>
+3101  1796371800.003653 exit_group(0) = ?
+3101  1796371800.003693 +++ exited with 0 +++

@@ -1,0 +1,77 @@
+# Explicit allowlist of the Runfoil candidate archive.
+#
+# Read by packaging/runfoil_archive.py: `build` (scripts/package.sh) packs exactly these
+# entries, and `inspect` (scripts/smoke-archive.sh) fails on any archive member that no
+# entry permits. Nothing else is ever packed: no Git metadata, build caches, editor files,
+# research data or raw traces.
+#
+# Format: KIND  ARCHIVE-PATH  [SOURCE]
+#
+#   binary     built binary; SOURCE is relative to the cargo target directory
+#              (TARGET-DIR/TRIPLE/release/... is used instead when it exists for --target)
+#   required   repository file that must exist (missing -> refused)
+#   optional   repository file that may be missing (warning; error with --strict)
+#   glob       repository glob (`*` within one path segment); must match at least one
+#              regular file; dot files are never packed
+#   license    repository glob for the project license. Only an exact, non-empty LICENSE,
+#              LICENCE or COPYING (optionally .md/.txt), or LICENSE-<ID> for an ID of the
+#              license that Cargo.toml [workspace.package] declares, counts; other matches
+#              (LICENSE-TODO.md) are ignored with a warning. None -> BLOCKED: no license
+#   generated  file generated from the template SOURCE (placeholders @NAME@)
+#   thirdparty license texts of the third-party crates compiled into the binaries
+#   notice     packed only with --local-unlicensed, from SOURCE
+#
+# Archive paths are relative to the archive root directory runfoil-VERSION-TARGET[-local-unlicensed]/.
+# Modes are normalized: 0755 for bin/*, scripts/*.sh and scripts/*.py, 0644 for every other
+# file and 0755 for directories.
+
+binary      bin/runfoil                       release/runfoil
+binary      bin/runfoil-acceptance            release/runfoil-acceptance
+
+required    README.md
+required    CHANGELOG.md                      # RELEASE_NOTES.md points to it for migrations
+required    SECURITY.md
+required    CONTRIBUTING.md
+required    CODE_OF_CONDUCT.md
+license     LICENSE*
+license     LICENCE*
+license     COPYING*
+generated   RELEASE_NOTES.md                  packaging/RELEASE_NOTES.md.in
+thirdparty  THIRD_PARTY_LICENSES.txt
+notice      NOTICE.txt                        packaging/NOTICE-UNLICENSED.txt
+
+required    docs/QUICKSTART.md
+optional    docs/INSTALLATION.md
+required    docs/CLI_REFERENCE.md
+optional    docs/OUTPUTS.md
+optional    docs/INTEGRATIONS.md
+optional    docs/PRIVACY.md
+optional    docs/LIMITATIONS.md
+optional    docs/EVIDENCE_MODEL.md
+optional    docs/INTEGRITY.md
+optional    docs/DETECTION_ENGINE.md
+optional    docs/BASELINES.md
+optional    docs/CAPTURE.md
+optional    docs/ACCEPTANCE.md
+optional    docs/ARCHITECTURE.md
+optional    docs/ROADMAP.md
+glob        docs/adr/*.md
+optional    docs/security/THREAT_MODEL.md
+optional    docs/security/SECURITY_REVIEW.md
+# Engineering records that the packed documents link to. The link check of
+# scripts/smoke-archive.sh fails on a relative link to a file that is not packed: pack the
+# target here or change the link.
+optional    docs/engineering/BASELINE.md
+optional    docs/engineering/CONTRACTS.md
+optional    docs/engineering/QUICKSTART_RUN.md
+optional    docs/engineering/SUPPLY_CHAIN.md
+optional    docs/engineering/VERIFICATION.md
+
+glob        schemas/*.schema.json
+glob        schemas/examples/*.example.json
+glob        schemas/examples/*.example.jsonl
+glob        fixtures/acceptance/*.strace
+glob        fixtures/acceptance/*.json
+
+required    scripts/live-gate.sh
+required    scripts/check-export.py

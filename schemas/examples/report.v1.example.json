@@ -1,0 +1,778 @@
+{
+  "format": "runfoil-report",
+  "format_version": 1,
+  "tool": {
+    "name": "runfoil",
+    "version": "0.1.0"
+  },
+  "scope": {
+    "capture_id": "cap-085b1f3cbeda6e72",
+    "evidence_sha256": "e65f2d8c20cd03fd95e00f56278efa2a9517a78f0fc8d31270f434975b0f0bf8",
+    "evidence_bytes": 23502,
+    "input_sha256": "23a9e41c8d2ca6b80d348b8e29851207520afc3efadeac8c019627e128f57810",
+    "input_bytes": 1967,
+    "events": 19,
+    "processes": 2,
+    "first_timestamp": "1700000000.100000",
+    "last_timestamp": "1700000000.101900",
+    "statement": "This report covers only the processes and system calls recorded in this capture. It describes what the trace shows; it is not a statement about the host, about other processes, or about activity outside the capture window."
+  },
+  "environment": {
+    "source_kind": "strace_import",
+    "source_name": null,
+    "producer": {
+      "name": "runfoil",
+      "version": "0.1.0"
+    },
+    "created_at": null,
+    "timestamp_format": "epoch",
+    "redaction": {
+      "profile": "runfoil-redact/1",
+      "payloads": true,
+      "env_values": true,
+      "home_paths": false,
+      "redacted_values": 2
+    },
+    "live": null
+  },
+  "verification": {
+    "status": "verified",
+    "overall": "pass",
+    "evidence": {
+      "file": "evidence.json",
+      "sha256": "e65f2d8c20cd03fd95e00f56278efa2a9517a78f0fc8d31270f434975b0f0bf8",
+      "bytes": 23502,
+      "format_version": 1
+    },
+    "manifest": {
+      "file": "evidence.json.manifest.json",
+      "present": true,
+      "format_version": 1
+    },
+    "integrity": {
+      "status": "pass",
+      "expected_sha256": "e65f2d8c20cd03fd95e00f56278efa2a9517a78f0fc8d31270f434975b0f0bf8",
+      "expected_bytes": 23502,
+      "file_name_matches": true
+    },
+    "structure": {
+      "status": "pass",
+      "events": 19,
+      "processes": 2
+    },
+    "completeness": {
+      "status": "complete",
+      "capture": "complete",
+      "parse": "complete",
+      "reasons": []
+    },
+    "provenance": {
+      "status": "not_established",
+      "basis": "unkeyed_sha256_manifest",
+      "note": "A matching unkeyed SHA-256 digest only shows that the evidence bytes are consistent with the supplied manifest. Anyone able to replace both files can produce another consistent pair; trusted origin or custody requires independent evidence."
+    },
+    "statement": "Integrity passed: the evidence bytes match the digest and length recorded in the detached manifest, and the structure is valid. The digest is an unkeyed SHA-256, so this proves consistency with the supplied manifest only. It does not prove who produced the evidence, and anyone able to replace both files can produce another consistent pair. Provenance is not established.",
+    "errors_total": 0,
+    "errors": [],
+    "errors_not_shown": 0
+  },
+  "coverage": {
+    "capture": "complete",
+    "parse": "complete",
+    "reasons": [],
+    "accounting": {
+      "input_bytes": 1967,
+      "bytes_read": 1967,
+      "input_lines": 20,
+      "blank_lines": 0,
+      "lines_parsed": 20,
+      "tracer_message_lines": 0,
+      "lines_malformed": 0,
+      "lines_dropped": 0,
+      "events_total": 19,
+      "events_complete": 19,
+      "events_partial": 0,
+      "events_unknown_syscall": 0,
+      "events_dropped": 0,
+      "resumed_pairs": 1,
+      "warnings_total": 0,
+      "warnings_retained": 0,
+      "truncated": false,
+      "stop_reason": "eof"
+    },
+    "line_identity_holds": true,
+    "warning_codes": {},
+    "runtime_notes": [],
+    "runtime_truncated": false
+  },
+  "processes": {
+    "total": 2,
+    "rows": [
+      {
+        "id": "p1",
+        "pid": 4100,
+        "generation": 0,
+        "tasks": 1,
+        "parent": null,
+        "parent_relation": "unknown",
+        "parent_event": null,
+        "executable": "/opt/sample/bin/sampled",
+        "role": "/opt/sample/bin/sampled",
+        "exit": {
+          "kind": "exited",
+          "code": 78,
+          "signal": null,
+          "core_dumped": false,
+          "event": "e19"
+        },
+        "first_event": "e1",
+        "last_event": "e19",
+        "exec_events": 1
+      },
+      {
+        "id": "p2",
+        "pid": 4101,
+        "generation": 0,
+        "tasks": 1,
+        "parent": "p1",
+        "parent_relation": "direct",
+        "parent_event": "e11",
+        "executable": "/usr/bin/true",
+        "role": "/opt/sample/bin/sampled>/usr/bin/true",
+        "exit": {
+          "kind": "exited",
+          "code": 0,
+          "signal": null,
+          "core_dumped": false,
+          "event": "e15"
+        },
+        "first_event": "e13",
+        "last_event": "e15",
+        "exec_events": 1
+      }
+    ],
+    "not_shown": 0
+  },
+  "findings": {
+    "ruleset_version": "2",
+    "ranking_policy": "Findings are ordered by (1) category group: missing executable, configuration or dependency; then permission and resource failures; then failed child initialization; then connection failures; then abnormal termination; then evidence coverage; then behavioral observations; (2) severity, high first; (3) confidence of the statement, verified first (verified, derived, correlated, hypothesis, unknown); (4) sequence number of the anchor event, earliest first; (5) rule ID; (6) target text; (7) process instance. At most max_rendered_findings findings are rendered; the remainder is counted in suppressed. The incomplete-evidence finding (RF-D009) is always rendered when it applies: if it ranks outside the cap, it takes the last rendered slot.",
+    "total": 3,
+    "items": [
+      {
+        "rank": 1,
+        "id": "RF-D002@e10",
+        "rule_id": "RF-D002",
+        "rule_version": 2,
+        "kind": "diagnosis",
+        "title": "Missing configuration file: /etc/sample/sampled.conf",
+        "statement": "p1 (pid 4100, /opt/sample/bin/sampled): openat of /etc/sample/sampled.conf failed with ENOENT (e10). No later successful open, exec or probe of the same or a related file name (such as a .default or .local variant) was observed in this process.",
+        "target": "/etc/sample/sampled.conf",
+        "outcome": "failed",
+        "errno": "ENOENT",
+        "severity": "high",
+        "confidence": "verified",
+        "root_cause": {
+          "statement": "The missing file /etc/sample/sampled.conf is a possible cause of the abnormal termination of p1, which exited with status 78 (e19). No later successful alternative was observed. This is a hypothesis that needs an independent check: 1 other unresolved failure(s) preceded the same termination.",
+          "confidence": "hypothesis"
+        },
+        "why_it_matters": "A required file or configuration that cannot be opened usually stops the program or makes it fall back to unintended defaults.",
+        "supporting": [
+          {
+            "ref": "cap-085b1f3cbeda6e72:e10",
+            "event": "e10",
+            "resolved": true,
+            "source": [
+              {
+                "line": 10,
+                "byte_start": 989,
+                "byte_end": 1128
+              }
+            ]
+          },
+          {
+            "ref": "cap-085b1f3cbeda6e72:e17",
+            "event": "e17",
+            "resolved": true,
+            "source": [
+              {
+                "line": 18,
+                "byte_start": 1776,
+                "byte_end": 1876
+              }
+            ]
+          },
+          {
+            "ref": "cap-085b1f3cbeda6e72:e19",
+            "event": "e19",
+            "resolved": true,
+            "source": [
+              {
+                "line": 20,
+                "byte_start": 1920,
+                "byte_end": 1966
+              }
+            ]
+          }
+        ],
+        "supporting_total": 3,
+        "supporting_not_shown": 0,
+        "symptoms": [
+          {
+            "statement": "p1 wrote to standard error (fd 2) 1 time after the failure and before terminating; the message text is not recorded (payloads are redacted).",
+            "refs": [
+              {
+                "ref": "cap-085b1f3cbeda6e72:e17",
+                "event": "e17",
+                "resolved": true,
+                "source": [
+                  {
+                    "line": 18,
+                    "byte_start": 1776,
+                    "byte_end": 1876
+                  }
+                ]
+              }
+            ],
+            "refs_not_shown": 0
+          },
+          {
+            "statement": "p1 exited with status 78. By convention, status 78 is EX_CONFIG in sysexits.h (configuration error); this is a hint, not evidence.",
+            "refs": [
+              {
+                "ref": "cap-085b1f3cbeda6e72:e19",
+                "event": "e19",
+                "resolved": true,
+                "source": [
+                  {
+                    "line": 20,
+                    "byte_start": 1920,
+                    "byte_end": 1966
+                  }
+                ]
+              }
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "assumptions": [
+          "Events of one process appear in program order.",
+          "No other process changed the outcome between the failure and the termination (no signal sent to this process by another process, and no abnormal termination of one of its children, was recorded in between)."
+        ],
+        "alternatives": [
+          "Another unresolved failure preceded the same termination (RF-D005): connect of inet:127.0.0.1:6379 failed with ECONNREFUSED (e5).",
+          "The termination has a cause that leaves no system-call evidence (argument validation, internal logic, data from another source).",
+          "Programs probe optional files (local overrides, per-user configuration, caches) and continue with defaults when they are absent.",
+          "Search paths are tried in order; a failure is harmless when another location succeeds."
+        ],
+        "missing_context": [
+          "Whether the file is required is not recorded in the trace.",
+          "The program's error message is not recorded (write payloads are redacted)."
+        ],
+        "next_steps": [
+          "Check whether /etc/sample/sampled.conf should exist on this host and which package or deployment step provides it.",
+          "Compare against a known-good run (`runfoil diff` or `runfoil baseline compare`)."
+        ],
+        "coverage_limited": false,
+        "truncated": false
+      },
+      {
+        "rank": 2,
+        "id": "RF-D005@e5",
+        "rule_id": "RF-D005",
+        "rule_version": 2,
+        "kind": "observation",
+        "title": "Connection failed: inet:127.0.0.1:6379",
+        "statement": "p1 (pid 4100, /opt/sample/bin/sampled): connect of inet:127.0.0.1:6379 failed with ECONNREFUSED (e5). No later successful connect to the same endpoint, or to another address on the same port, was observed in this process.",
+        "target": "inet:127.0.0.1:6379",
+        "outcome": "failed",
+        "errno": "ECONNREFUSED",
+        "severity": "medium",
+        "confidence": "verified",
+        "root_cause": null,
+        "why_it_matters": "A connection the program needs was refused, timed out or could not be established; dependent features fail or the program exits.",
+        "supporting": [
+          {
+            "ref": "cap-085b1f3cbeda6e72:e5",
+            "event": "e5",
+            "resolved": true,
+            "source": [
+              {
+                "line": 5,
+                "byte_start": 441,
+                "byte_end": 617
+              }
+            ]
+          }
+        ],
+        "supporting_total": 1,
+        "supporting_not_shown": 0,
+        "symptoms": [],
+        "assumptions": [
+          "Events of one process appear in program order."
+        ],
+        "alternatives": [
+          "Clients try several addresses (IPv6 then IPv4, several servers) and use the first that answers.",
+          "C libraries probe local daemons (for example a name-service cache socket) that are often not running."
+        ],
+        "missing_context": [
+          "Whether the remote service was running, filtered or unreachable is not recorded in the trace.",
+          "p1 later exited with status 78 (e19); another failure (e10) was selected as the primary root-cause candidate for that termination."
+        ],
+        "next_steps": [
+          "Check that something is listening at inet:127.0.0.1:6379 (`ss -ltnp`, `ss -lxp`) and reachable from the traced host."
+        ],
+        "coverage_limited": false,
+        "truncated": false
+      },
+      {
+        "rank": 3,
+        "id": "RF-B004@e7",
+        "rule_id": "RF-B004",
+        "rule_version": 2,
+        "kind": "observation",
+        "title": "New file created: /var/lib/sample/state.db",
+        "statement": "p1 (pid 4100, /opt/sample/bin/sampled) established /var/lib/sample/state.db as a new name (exclusive create (O_CREAT|O_EXCL)): openat of /var/lib/sample/state.db succeeded (e7).",
+        "target": "/var/lib/sample/state.db",
+        "outcome": "completed",
+        "errno": null,
+        "severity": "info",
+        "confidence": "verified",
+        "root_cause": null,
+        "why_it_matters": "New files are the durable artifacts of a run and show where a program writes.",
+        "supporting": [
+          {
+            "ref": "cap-085b1f3cbeda6e72:e7",
+            "event": "e7",
+            "resolved": true,
+            "source": [
+              {
+                "line": 7,
+                "byte_start": 678,
+                "byte_end": 828
+              }
+            ]
+          }
+        ],
+        "supporting_total": 1,
+        "supporting_not_shown": 0,
+        "symptoms": [],
+        "assumptions": [
+          "Descriptor-to-path resolution follows the documented runtime rules (direct `-y` annotations, otherwise the establishing open)."
+        ],
+        "alternatives": [
+          "Programs create logs, caches, lock files and outputs as part of normal work."
+        ],
+        "missing_context": [],
+        "next_steps": [
+          "Check that the created path is an expected output of the program."
+        ],
+        "coverage_limited": false,
+        "truncated": false
+      }
+    ],
+    "not_shown": 0,
+    "suppressed_by_analysis": 0,
+    "suppressed_reason": null,
+    "max_rendered_findings": 200,
+    "max_refs_per_finding": 50
+  },
+  "graph": {
+    "capture_id": "cap-085b1f3cbeda6e72",
+    "nodes": 10,
+    "edges": 10,
+    "nodes_by_kind": {
+      "endpoint": 1,
+      "executable": 2,
+      "file": 4,
+      "process": 3
+    },
+    "edges_by_kind": {
+      "connected": 1,
+      "created": 1,
+      "executed": 2,
+      "opened": 2,
+      "spawned": 2,
+      "wrote": 2
+    },
+    "edges_by_relation": {
+      "direct": 9,
+      "unknown": 1
+    },
+    "truncated": false,
+    "notes": []
+  },
+  "baseline": {
+    "name": "known-good",
+    "content_sha256": "f11894fd394d4256dfd98cbaf9cb6f94819f039232238956e494201e07a64e94",
+    "source_count": 1,
+    "baseline_coverage_limited": false,
+    "profile": "runfoil-norm/1",
+    "options": "keep_temp_paths=false count_multiplicity=false",
+    "deviations_total": 5,
+    "coverage_limited": 0,
+    "by_category": {
+      "count_changed": 0,
+      "missing_behavior": 1,
+      "new_behavior": 1,
+      "new_dependency": 0,
+      "new_destination": 0,
+      "new_execution": 0,
+      "new_modification": 1,
+      "outcome_changed": 2
+    },
+    "deviations": [
+      {
+        "category": "new_modification",
+        "kind": "file",
+        "actor": "/opt/sample/bin/sampled",
+        "op": "write",
+        "target": "/dev/pts/<pty>",
+        "baseline": null,
+        "observed": [
+          {
+            "outcome": "completed",
+            "errno": null,
+            "count": 1,
+            "refs": [
+              "cap-085b1f3cbeda6e72:e17"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "argv": null,
+        "coverage_limited": false,
+        "explanation": null
+      },
+      {
+        "category": "new_behavior",
+        "kind": "process",
+        "actor": "/opt/sample/bin/sampled",
+        "op": "exit",
+        "target": "78",
+        "baseline": null,
+        "observed": [
+          {
+            "outcome": "completed",
+            "errno": null,
+            "count": 1,
+            "refs": [
+              "cap-085b1f3cbeda6e72:e19"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "argv": null,
+        "coverage_limited": false,
+        "explanation": null
+      },
+      {
+        "category": "outcome_changed",
+        "kind": "file",
+        "actor": "/opt/sample/bin/sampled",
+        "op": "open_read",
+        "target": "/etc/sample/sampled.conf",
+        "baseline": [
+          {
+            "outcome": "completed",
+            "errno": null,
+            "seen_in": 1,
+            "count_min": null,
+            "count_max": null
+          }
+        ],
+        "observed": [
+          {
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "count": 1,
+            "refs": [
+              "cap-085b1f3cbeda6e72:e10"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "argv": null,
+        "coverage_limited": false,
+        "explanation": null
+      },
+      {
+        "category": "outcome_changed",
+        "kind": "network",
+        "actor": "/opt/sample/bin/sampled",
+        "op": "connect",
+        "target": "inet:127.0.0.1:6379",
+        "baseline": [
+          {
+            "outcome": "completed",
+            "errno": null,
+            "seen_in": 1,
+            "count_min": null,
+            "count_max": null
+          }
+        ],
+        "observed": [
+          {
+            "outcome": "failed",
+            "errno": "ECONNREFUSED",
+            "count": 1,
+            "refs": [
+              "cap-085b1f3cbeda6e72:e5"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "argv": null,
+        "coverage_limited": false,
+        "explanation": null
+      },
+      {
+        "category": "missing_behavior",
+        "kind": "process",
+        "actor": "/opt/sample/bin/sampled",
+        "op": "exit",
+        "target": "0",
+        "baseline": [
+          {
+            "outcome": "completed",
+            "errno": null,
+            "seen_in": 1,
+            "count_min": null,
+            "count_max": null
+          }
+        ],
+        "observed": null,
+        "argv": null,
+        "coverage_limited": false,
+        "explanation": null
+      }
+    ],
+    "deviations_not_shown": 0,
+    "exits": [
+      {
+        "role": "/opt/sample/bin/sampled",
+        "baseline": [
+          "exited 0"
+        ],
+        "observed": [
+          "exited 78"
+        ],
+        "new_statuses": [
+          "exited 78"
+        ]
+      }
+    ],
+    "exits_not_shown": 0,
+    "trust": "This baseline records what the supplied evidence showed. It makes no claim that the source runs were good, benign or uncompromised: a baseline built from a compromised or misconfigured run treats that behavior as expected. Trusting it is the operator's decision about the chosen inputs and needs independent review."
+  },
+  "diff": {
+    "profile": "runfoil-norm/1",
+    "options": "keep_temp_paths=false count_multiplicity=false",
+    "this_capture": "right",
+    "left": {
+      "capture_id": "cap-c914baac30479429",
+      "event_count": 18,
+      "behavior_count": 11,
+      "partial": false,
+      "notes": []
+    },
+    "right": {
+      "capture_id": "cap-085b1f3cbeda6e72",
+      "event_count": 19,
+      "behavior_count": 12,
+      "partial": false,
+      "notes": []
+    },
+    "summary": {
+      "added": 2,
+      "removed": 1,
+      "modified": 2,
+      "unchanged": 8,
+      "coverage_limited": 0
+    },
+    "changes": [
+      {
+        "change": "added",
+        "kind": "file",
+        "actor": "/opt/sample/bin/sampled",
+        "op": "write",
+        "target": "/dev/pts/<pty>",
+        "left": null,
+        "right": [
+          {
+            "outcome": "completed",
+            "errno": null,
+            "count": 1,
+            "refs": [
+              "cap-085b1f3cbeda6e72:e17"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "argv": null,
+        "coverage_limited": false,
+        "explanation": null
+      },
+      {
+        "change": "added",
+        "kind": "process",
+        "actor": "/opt/sample/bin/sampled",
+        "op": "exit",
+        "target": "78",
+        "left": null,
+        "right": [
+          {
+            "outcome": "completed",
+            "errno": null,
+            "count": 1,
+            "refs": [
+              "cap-085b1f3cbeda6e72:e19"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "argv": null,
+        "coverage_limited": false,
+        "explanation": null
+      },
+      {
+        "change": "removed",
+        "kind": "process",
+        "actor": "/opt/sample/bin/sampled",
+        "op": "exit",
+        "target": "0",
+        "left": [
+          {
+            "outcome": "completed",
+            "errno": null,
+            "count": 1,
+            "refs": [
+              "cap-c914baac30479429:e18"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "right": null,
+        "argv": null,
+        "coverage_limited": false,
+        "explanation": null
+      },
+      {
+        "change": "modified",
+        "kind": "file",
+        "actor": "/opt/sample/bin/sampled",
+        "op": "open_read",
+        "target": "/etc/sample/sampled.conf",
+        "left": [
+          {
+            "outcome": "completed",
+            "errno": null,
+            "count": 1,
+            "refs": [
+              "cap-c914baac30479429:e10"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "right": [
+          {
+            "outcome": "failed",
+            "errno": "ENOENT",
+            "count": 1,
+            "refs": [
+              "cap-085b1f3cbeda6e72:e10"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "argv": null,
+        "coverage_limited": false,
+        "explanation": null
+      },
+      {
+        "change": "modified",
+        "kind": "network",
+        "actor": "/opt/sample/bin/sampled",
+        "op": "connect",
+        "target": "inet:127.0.0.1:6379",
+        "left": [
+          {
+            "outcome": "completed",
+            "errno": null,
+            "count": 1,
+            "refs": [
+              "cap-c914baac30479429:e5"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "right": [
+          {
+            "outcome": "failed",
+            "errno": "ECONNREFUSED",
+            "count": 1,
+            "refs": [
+              "cap-085b1f3cbeda6e72:e5"
+            ],
+            "refs_not_shown": 0
+          }
+        ],
+        "argv": null,
+        "coverage_limited": false,
+        "explanation": null
+      }
+    ],
+    "changes_total": 5,
+    "changes_not_shown": 0,
+    "exits": [
+      {
+        "role": "/opt/sample/bin/sampled",
+        "left": [
+          "exited 0"
+        ],
+        "right": [
+          "exited 78"
+        ],
+        "changed": true
+      }
+    ],
+    "exits_not_shown": 0
+  },
+  "fingerprint": {
+    "algorithm": "runfoil-fp/1",
+    "profile": "runfoil-norm/1",
+    "options": "keep_temp_paths=false count_multiplicity=false",
+    "fingerprint": "1d0b1487b0904330f3b367f31ed5b4a9e41b99e61a07755f5da28fad8a45e101",
+    "behavior_count": 12,
+    "partial": false,
+    "notes": []
+  },
+  "limitations": [
+    {
+      "code": "trace_scope",
+      "statement": "A system call trace records what the kernel interface returned to the traced processes. It does not record intent or causality, so root-cause statements are at most correlated, never verified."
+    },
+    {
+      "code": "event_order",
+      "statement": "Source order resolves display ties only; it is not a causal order across tasks."
+    },
+    {
+      "code": "provenance_not_established",
+      "statement": "Trusted origin or custody of the evidence is not established: A matching unkeyed SHA-256 digest only shows that the evidence bytes are consistent with the supplied manifest. Anyone able to replace both files can produce another consistent pair; trusted origin or custody requires independent evidence."
+    },
+    {
+      "code": "redaction_pattern_based",
+      "statement": "Redaction (runfoil-redact/1) is pattern-based: payloads replaced by their length, environment values dropped, home directory names kept; 2 value(s) were replaced. A secret in an unrecognized position or shape may remain in the evidence and in this report."
+    }
+  ],
+  "recommended_checks": {
+    "items": [
+      "Check whether /etc/sample/sampled.conf should exist on this host and which package or deployment step provides it.",
+      "Compare against a known-good run (`runfoil diff` or `runfoil baseline compare`).",
+      "Check that something is listening at inet:127.0.0.1:6379 (`ss -ltnp`, `ss -lxp`) and reachable from the traced host.",
+      "Check that the created path is an expected output of the program.",
+      "Review each baseline deviation. A deviation is a difference from the chosen baseline, not by itself evidence of a fault or of compromise.",
+      "Confirm each statement against its cited events with runfoil inspect --event <event ID>, which prints the event and its source line and byte span."
+    ],
+    "not_shown": 0
+  }
+}

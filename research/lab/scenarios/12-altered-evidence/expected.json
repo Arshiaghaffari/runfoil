@@ -1,0 +1,134 @@
+{
+  "id": "12",
+  "title": "altered-evidence",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "input.strace"
+  ],
+  "mode": "integrity",
+  "assertion": "Integrity and structural validators reject altered evidence.",
+  "expected": {
+    "import": {
+      "exit_code": 0,
+      "coverage": "complete",
+      "parse": "complete",
+      "process_count": 2
+    },
+    "control": {
+      "id": "T0",
+      "description": "import input.strace, write the bundle, run verify unchanged",
+      "expected_status": "pass",
+      "integrity": "pass",
+      "structure": "pass",
+      "errors": [],
+      "verify_exit_code": 0
+    },
+    "tamper_cases": [
+      {
+        "id": "T1",
+        "name": "one_byte_json_valid_change",
+        "procedure": "In the persisted evidence file, replace exactly one byte inside a JSON string value with a different printable ASCII byte so the file stays valid JSON and schema-valid and its length is unchanged (recommended: one digit of the first event's timestamp string, or one letter of capture.source.name). Do NOT touch the manifest.",
+        "recompute_manifest_digest": false,
+        "expected_error_class": "hash_mismatch",
+        "errors_must_include": [
+          "hash_mismatch"
+        ],
+        "errors_must_not_include": [
+          "length_mismatch"
+        ],
+        "integrity": "fail",
+        "expected_status": "fail",
+        "verify_exit_code": 3,
+        "analysis_must_refuse": true
+      },
+      {
+        "id": "T2",
+        "name": "removed_referenced_event_digest_recomputed",
+        "procedure": "Remove from events[] the event produced from input line 19 (the parent's clone that returned 4213; it is referenced by the child's process record parent.event). Optionally also decrement accounting.events_total/events_complete and the manifest event_count so the dangling reference is the only remaining structural defect. Re-serialize, then recompute manifest evidence.sha256 and evidence.bytes so integrity passes.",
+        "fallback_target": "if the clone event is not referenced, remove the child's exit event (input line 39, referenced by the child's exit.event) or its exec event (input line 21, referenced by exec_events[])",
+        "recompute_manifest_digest": true,
+        "expected_error_class": "dangling_reference",
+        "errors_must_include": [
+          "dangling_reference"
+        ],
+        "errors_may_include": [
+          "schema_violation",
+          "inconsistent_metadata"
+        ],
+        "integrity": "pass",
+        "structure": "fail",
+        "expected_status": "fail",
+        "verify_exit_code": 3,
+        "analysis_must_refuse": true
+      },
+      {
+        "id": "T3",
+        "name": "malformed_manifest",
+        "procedure": "Truncate the manifest file to its first half (invalid JSON). Evidence untouched.",
+        "expected_error_class": "malformed_manifest",
+        "errors_must_include": [
+          "malformed_manifest"
+        ],
+        "expected_status": "fail",
+        "verify_exit_code": 3,
+        "analysis_must_refuse": true
+      },
+      {
+        "id": "T4",
+        "name": "manifest_version_99",
+        "procedure": "Set the manifest's top-level format_version from 1 to 99 (valid JSON). Evidence untouched.",
+        "expected_error_class": "unsupported_manifest_version",
+        "errors_must_include": [
+          "unsupported_manifest_version"
+        ],
+        "expected_status": "fail",
+        "verify_exit_code": 3,
+        "analysis_must_refuse": true
+      },
+      {
+        "id": "T5",
+        "name": "evidence_version_2",
+        "procedure": "Set the evidence document's top-level format_version from 1 to 2 (valid JSON), then recompute manifest evidence.sha256 and evidence.bytes so the version gate is the failure under test.",
+        "recompute_manifest_digest": true,
+        "expected_error_class": "unsupported_evidence_version",
+        "errors_must_include": [
+          "unsupported_evidence_version"
+        ],
+        "errors_may_include": [
+          "inconsistent_metadata"
+        ],
+        "errors_must_not_include": [
+          "hash_mismatch",
+          "length_mismatch"
+        ],
+        "expected_status": "fail",
+        "verify_exit_code": 3,
+        "analysis_must_refuse": true
+      }
+    ],
+    "reference_lines": {
+      "clone": 19,
+      "wait4": [
+        20,
+        40
+      ],
+      "child_exec": 21,
+      "child_exited": 39,
+      "root_exited": 44
+    },
+    "must_not": [
+      {
+        "tamper_case": "any",
+        "status": "pass"
+      },
+      {
+        "tamper_case": "any",
+        "provenance": "established",
+        "note": "provenance is always not_established for an unkeyed digest"
+      },
+      {
+        "verify_output_contains_raw_input_text": true
+      }
+    ]
+  }
+}

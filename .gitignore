@@ -1,0 +1,12 @@
+target/
+/target.nosync/
+*.rs.bk
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/coverage/
+/dist/
+.DS_Store
+# Python bytecode caches (written by python3 without -B, e.g. a lab or script run)
+__pycache__/
+*.py[co]

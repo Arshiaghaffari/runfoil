@@ -1,0 +1,30 @@
+{
+  "format": "runfoil-manifest",
+  "format_version": 1,
+  "evidence": {
+    "file": "malformed-cut.json",
+    "sha256": "e3a81b5a55aee6960dc88fbd6119d80b0e6470606005e18953db5b3d68b4bcf1",
+    "bytes": 26698,
+    "format": "runfoil-evidence",
+    "format_version": 1
+  },
+  "capture_id": "cap-d8afe6369e0999ea",
+  "event_count": 19,
+  "process_count": 1,
+  "completeness": {
+    "capture": "complete",
+    "parse": "partial",
+    "reasons": [
+      "args_truncated",
+      "malformed_lines",
+      "mismatched_resume",
+      "orphan_resume",
+      "partial_events"
+    ]
+  },
+  "producer": {
+    "name": "runfoil",
+    "version": "0.1.0"
+  },
+  "digest_preimage": "exact-file-bytes"
+}

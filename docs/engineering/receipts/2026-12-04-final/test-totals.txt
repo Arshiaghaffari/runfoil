@@ -1,0 +1,1 @@
+stable: 70 test targets, 1143 passed, 0 failed, 0 ignored (recounted from the full output of the same command on tree cb0a379544c94bb072650eabf98d6863af07da61)

@@ -1,0 +1,129 @@
+{
+  "id": "03",
+  "title": "permission-denied",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "input.strace"
+  ],
+  "mode": "single",
+  "assertion": "A failed action is reported with its target and the observed permission error.",
+  "expected": {
+    "root_exit_code": 1,
+    "coverage": "complete",
+    "parse": "complete",
+    "process_count": 1,
+    "events": [
+      {
+        "line": 1,
+        "syscall": "execve",
+        "target": "/usr/bin/parcelbin",
+        "outcome": "completed"
+      },
+      {
+        "line": 16,
+        "syscall": "geteuid",
+        "outcome": "completed",
+        "note": "effective uid 1001 (context)"
+      },
+      {
+        "line": 17,
+        "syscall": "openat",
+        "target": "/etc/parcelbin/parcelbin.conf",
+        "outcome": "completed"
+      },
+      {
+        "line": 21,
+        "syscall": "openat",
+        "target": "/var/lib/parcelbin/parcelbin.log",
+        "outcome": "failed",
+        "errno": "EACCES",
+        "flags": [
+          "O_WRONLY",
+          "O_CREAT",
+          "O_APPEND",
+          "O_CLOEXEC"
+        ]
+      },
+      {
+        "line": 22,
+        "syscall": "write",
+        "target": "fd 2 (/dev/pts/0)",
+        "outcome": "completed"
+      },
+      {
+        "line": 24,
+        "kind": "exit",
+        "exit_code": 1
+      }
+    ],
+    "diagnoses": [
+      {
+        "category": "permission_denied",
+        "target": "/var/lib/parcelbin/parcelbin.log",
+        "errno": "EACCES",
+        "outcome": "failed",
+        "action": "open for write/append (O_WRONLY|O_CREAT|O_APPEND)",
+        "observation_confidence": "verified",
+        "root_cause_allowed": true,
+        "root_cause_confidence_one_of": [
+          "hypothesis",
+          "correlated"
+        ],
+        "lines": [
+          21,
+          22,
+          24
+        ]
+      }
+    ],
+    "diagnoses_may_also_include": [
+      {
+        "category": "abnormal_termination",
+        "note": "exit 1 as symptom"
+      }
+    ],
+    "must_not": [
+      {
+        "claim": "write",
+        "target": "/var/lib/parcelbin/parcelbin.log"
+      },
+      {
+        "claim": "created",
+        "target": "/var/lib/parcelbin/parcelbin.log"
+      },
+      {
+        "claim": "created_or_truncated",
+        "target": "/var/lib/parcelbin/parcelbin.log"
+      },
+      {
+        "target": "/var/lib/parcelbin/parcelbin.log",
+        "errno": "ENOENT"
+      },
+      {
+        "category": "missing_configuration"
+      },
+      {
+        "target": "/etc/ld.so.preload",
+        "kind": "diagnosis"
+      },
+      {
+        "claim": "compromise"
+      },
+      {
+        "claim": "malicious"
+      },
+      {
+        "claim": "intrusion"
+      },
+      {
+        "claim": "attack"
+      },
+      {
+        "claim": "backdoor"
+      },
+      {
+        "claim": "exploit"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runfoil.invalid/schemas/fingerprint.v1.schema.json",
+  "title": "Runfoil behavioral fingerprint (runfoil-fingerprint/1)",
+  "description": "SHA-256 (algorithm runfoil-fp/1) over the canonical behavior lines of a capture normalized with runfoil-norm/1: sorted unique lines `kind\\tactor\\top\\ttarget\\toutcome\\terrno\\n` (plus `\\tcount` before the newline when count_multiplicity is set). The capture ID is metadata and is not hashed. A partial input still has a fingerprint; `partial` and `notes` say why equality then only covers observed behavior. Files are written as hardened JSON (terminal-dangerous characters as \\u escapes; the values are unchanged). See docs/BASELINES.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "format_version", "algorithm", "profile", "options", "capture_id", "fingerprint", "behavior_count", "partial", "completeness", "notes"],
+  "properties": {
+    "format": { "const": "runfoil-fingerprint" },
+    "format_version": { "const": 1 },
+    "algorithm": { "const": "runfoil-fp/1" },
+    "profile": { "const": "runfoil-norm/1" },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keep_temp_paths", "count_multiplicity"],
+      "properties": {
+        "keep_temp_paths": { "type": "boolean" },
+        "count_multiplicity": { "type": "boolean" }
+      }
+    },
+    "capture_id": { "type": "string", "pattern": "^cap-[0-9a-f]{16}$" },
+    "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "behavior_count": {
+      "description": "Number of canonical lines hashed.",
+      "type": "integer", "minimum": 0, "maximum": 18446744073709551615
+    },
+    "partial": { "type": "boolean" },
+    "completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capture", "parse", "reasons"],
+      "properties": {
+        "capture": { "enum": ["complete", "partial", "unknown"] },
+        "parse": { "enum": ["complete", "partial"] },
+        "reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}

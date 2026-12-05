@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runfoil.invalid/schemas/graph.v1.schema.json",
+  "title": "Runfoil process and resource graph (runfoil-graph/1)",
+  "description": "Capture-scoped graph of process instances and the program images, files, libraries and endpoints they acted on. Every edge is anchored to at least one event of the capture. Node and edge IDs are deterministic for identical input. Labels contain untrusted text (paths) and must be escaped by the renderer. Referential rules (edge endpoints exist, event IDs resolve in the capture) are checked by tests, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "format_version", "capture_id", "truncated", "limits", "notes", "nodes", "edges"],
+  "properties": {
+    "format": { "const": "runfoil-graph" },
+    "format_version": { "const": 1 },
+    "capture_id": { "$ref": "#/$defs/capture_id" },
+    "truncated": {
+      "description": "True when max_graph_nodes or max_graph_edges omitted part of the graph.",
+      "type": "boolean"
+    },
+    "limits": { "$ref": "#/$defs/limits" },
+    "notes": {
+      "description": "Sorted, unique note codes.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["edge_events_truncated", "edge_limit", "node_limit", "runtime_truncated"] }
+    },
+    "nodes": {
+      "description": "Sorted by kind (process, executable, file, endpoint, library) then ID.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "description": "In ID order: by first anchoring event, then kind, endpoints, relation and outcome.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    }
+  },
+  "$defs": {
+    "uint64": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+    "uint32": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "capture_id": { "type": "string", "pattern": "^cap-[0-9a-f]{16}$" },
+    "event_id": { "type": "string", "pattern": "^e[1-9][0-9]*$" },
+    "node_id": {
+      "description": "proc:p<N>, proc:unknown-parent-of:p<N>, proc:pid:<pid>, exe:<path>, file:<path>, lib:<path> or ep:<family>:<address>.",
+      "type": "string",
+      "pattern": "^(proc|exe|file|lib|ep):.+$"
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_graph_nodes", "max_graph_edges", "max_events_per_edge"],
+      "properties": {
+        "max_graph_nodes": { "$ref": "#/$defs/uint64" },
+        "max_graph_edges": { "$ref": "#/$defs/uint64" },
+        "max_events_per_edge": { "$ref": "#/$defs/uint32" }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/node_id" },
+        "kind": { "enum": ["process", "executable", "file", "endpoint", "library"] },
+        "label": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "process" } } }, "then": { "properties": { "id": { "pattern": "^proc:" } } } },
+        { "if": { "properties": { "kind": { "const": "executable" } } }, "then": { "properties": { "id": { "pattern": "^exe:" } } } },
+        { "if": { "properties": { "kind": { "const": "file" } } }, "then": { "properties": { "id": { "pattern": "^file:" } } } },
+        { "if": { "properties": { "kind": { "const": "endpoint" } } }, "then": { "properties": { "id": { "pattern": "^ep:" } } } },
+        { "if": { "properties": { "kind": { "const": "library" } } }, "then": { "properties": { "id": { "pattern": "^lib:" } } } }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from", "to", "kind", "relation", "outcome", "events", "event_count"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^ed[1-9][0-9]*$" },
+        "from": { "$ref": "#/$defs/node_id" },
+        "to": { "$ref": "#/$defs/node_id" },
+        "kind": {
+          "enum": [
+            "spawned", "executed", "opened", "opened_writable", "created", "created_or_truncated",
+            "read", "wrote", "probed", "deleted", "renamed_from", "renamed_onto", "linked",
+            "changed_mode", "changed_owner", "truncated", "changed_directory", "connected",
+            "bound", "listened", "accepted", "sent", "received", "loaded",
+            "mapped_writable_executable", "signaled", "traced"
+          ]
+        },
+        "relation": {
+          "description": "direct: literally recorded; derived: descriptor table, cwd or PID-to-instance resolution; correlated; unknown.",
+          "enum": ["direct", "derived", "correlated", "unknown"]
+        },
+        "outcome": { "enum": ["attempted", "completed", "failed", "pending", "unknown"] },
+        "events": {
+          "description": "Anchoring event IDs in event order, at most limits.max_events_per_edge.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/event_id" }
+        },
+        "event_count": {
+          "description": "Number of anchoring events, including those not listed. At least 1.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        }
+      }
+    }
+  }
+}

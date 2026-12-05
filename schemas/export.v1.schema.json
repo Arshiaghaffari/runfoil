@@ -1,0 +1,1806 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runfoil.invalid/schemas/export.v1.schema.json",
+  "title": "Runfoil native JSONL export record (runfoil-export/1)",
+  "description": "Schema of ONE line of a runfoil-export/1 JSONL file. A file is: one header, the process records (document order), the event records (source order), the finding records (rank order), one accounting record and one trailer whose counts match the records. Every record carries schema, record and capture_id first; references are qualified with the capture ID. Ordering and count rules are checked by scripts/check-export.py and tests, not by this schema. See docs/OUTPUTS.md.",
+  "type": "object",
+  "required": [
+    "schema",
+    "record",
+    "capture_id"
+  ],
+  "properties": {
+    "schema": {
+      "const": "runfoil-export/1"
+    },
+    "record": {
+      "enum": [
+        "header",
+        "process",
+        "event",
+        "finding",
+        "accounting",
+        "trailer"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "const": "header"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/header"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "const": "process"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/process"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "const": "event"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "const": "finding"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "const": "accounting"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/accounting_record"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record": {
+            "const": "trailer"
+          }
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/trailer"
+      }
+    }
+  ],
+  "$defs": {
+    "uint64": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "uint32": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "int64": {
+      "type": "integer",
+      "minimum": -9223372036854775808,
+      "maximum": 9223372036854775807
+    },
+    "int32": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "nullable_uint64": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/uint64"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullable_int64": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/int64"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullable_int32": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/int32"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullable_string": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "capture_id": {
+      "type": "string",
+      "pattern": "^cap-[0-9a-f]{16}$"
+    },
+    "code": {
+      "description": "Machine-readable snake_case code.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^e[1-9][0-9]*$"
+    },
+    "process_id": {
+      "type": "string",
+      "pattern": "^p[1-9][0-9]*$"
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "payloads",
+        "env_values",
+        "home_paths",
+        "redacted_values"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payloads": {
+          "type": "boolean"
+        },
+        "env_values": {
+          "type": "boolean"
+        },
+        "home_paths": {
+          "type": "boolean"
+        },
+        "redacted_values": {
+          "$ref": "#/$defs/uint64"
+        }
+      }
+    },
+    "completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capture",
+        "parse",
+        "reasons"
+      ],
+      "properties": {
+        "capture": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown"
+          ]
+        },
+        "parse": {
+          "enum": [
+            "complete",
+            "partial"
+          ]
+        },
+        "reasons": {
+          "description": "Sorted, unique reason codes.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/code"
+          }
+        }
+      }
+    },
+    "child_exit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "code",
+        "signal",
+        "event"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "exited",
+            "killed",
+            "unknown"
+          ]
+        },
+        "code": {
+          "$ref": "#/$defs/nullable_int32"
+        },
+        "signal": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "event": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/event_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "event_ref": {
+      "description": "Local (e12) or qualified (cap-0123456789abcdef:e12) event reference. A qualified reference to another capture is schema-valid but rejected by verify as foreign_reference.",
+      "type": "string",
+      "pattern": "^(cap-[0-9a-f]{16}:)?e[1-9][0-9]*$"
+    },
+    "accounting": {
+      "description": "Identities checked by verify: events_total = len(events) = events_complete + events_partial + events_unknown_syscall; warnings_retained = len(warnings) <= warnings_total; input_lines = blank_lines + lines_parsed + tracer_message_lines + lines_malformed + lines_dropped.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_bytes",
+        "bytes_read",
+        "input_lines",
+        "blank_lines",
+        "lines_parsed",
+        "tracer_message_lines",
+        "lines_malformed",
+        "lines_dropped",
+        "events_total",
+        "events_complete",
+        "events_partial",
+        "events_unknown_syscall",
+        "events_dropped",
+        "resumed_pairs",
+        "warnings_total",
+        "warnings_retained",
+        "truncated",
+        "stop_reason"
+      ],
+      "properties": {
+        "input_bytes": {
+          "$ref": "#/$defs/nullable_uint64"
+        },
+        "bytes_read": {
+          "$ref": "#/$defs/uint64"
+        },
+        "input_lines": {
+          "$ref": "#/$defs/uint64"
+        },
+        "blank_lines": {
+          "$ref": "#/$defs/uint64"
+        },
+        "lines_parsed": {
+          "$ref": "#/$defs/uint64"
+        },
+        "tracer_message_lines": {
+          "$ref": "#/$defs/uint64"
+        },
+        "lines_malformed": {
+          "$ref": "#/$defs/uint64"
+        },
+        "lines_dropped": {
+          "$ref": "#/$defs/uint64"
+        },
+        "events_total": {
+          "$ref": "#/$defs/uint64"
+        },
+        "events_complete": {
+          "$ref": "#/$defs/uint64"
+        },
+        "events_partial": {
+          "$ref": "#/$defs/uint64"
+        },
+        "events_unknown_syscall": {
+          "$ref": "#/$defs/uint64"
+        },
+        "events_dropped": {
+          "$ref": "#/$defs/uint64"
+        },
+        "resumed_pairs": {
+          "$ref": "#/$defs/uint64"
+        },
+        "warnings_total": {
+          "$ref": "#/$defs/uint64"
+        },
+        "warnings_retained": {
+          "$ref": "#/$defs/uint64"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "stop_reason": {
+          "enum": [
+            "eof",
+            "limit_max_input_bytes",
+            "limit_max_events",
+            "limit_max_evidence_bytes",
+            "read_error"
+          ]
+        }
+      }
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line",
+        "byte_start",
+        "byte_end"
+      ],
+      "properties": {
+        "line": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "byte_start": {
+          "$ref": "#/$defs/uint64"
+        },
+        "byte_end": {
+          "$ref": "#/$defs/uint64"
+        }
+      }
+    },
+    "timestamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw",
+        "kind",
+        "micros"
+      ],
+      "properties": {
+        "raw": {
+          "type": "string",
+          "pattern": "^[0-9:.]+$"
+        },
+        "kind": {
+          "enum": [
+            "time_of_day",
+            "time_of_day_fraction",
+            "epoch",
+            "relative"
+          ]
+        },
+        "micros": {
+          "$ref": "#/$defs/nullable_int64"
+        }
+      }
+    },
+    "ret": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw",
+        "value",
+        "errno",
+        "errno_text",
+        "fd_path",
+        "annotation"
+      ],
+      "properties": {
+        "raw": {
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/nullable_int64"
+        },
+        "errno": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "errno_text": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "fd_path": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "annotation": {
+          "$ref": "#/$defs/nullable_string"
+        }
+      }
+    },
+    "arg": {
+      "description": "Structured argument, internally tagged by `t`.",
+      "type": "object",
+      "required": [
+        "t"
+      ],
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "v"
+          ],
+          "properties": {
+            "t": {
+              "const": "int"
+            },
+            "v": {
+              "$ref": "#/$defs/int64"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "v"
+          ],
+          "properties": {
+            "t": {
+              "const": "num"
+            },
+            "v": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "v"
+          ],
+          "properties": {
+            "t": {
+              "const": "hex"
+            },
+            "v": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "v",
+            "truncated"
+          ],
+          "properties": {
+            "t": {
+              "const": "str"
+            },
+            "v": {
+              "type": "string"
+            },
+            "truncated": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "hex",
+            "truncated"
+          ],
+          "properties": {
+            "t": {
+              "const": "bytes"
+            },
+            "hex": {
+              "type": "string",
+              "pattern": "^([0-9a-f]{2})*$"
+            },
+            "truncated": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "v"
+          ],
+          "properties": {
+            "t": {
+              "const": "flags"
+            },
+            "v": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "v"
+          ],
+          "properties": {
+            "t": {
+              "const": "sym"
+            },
+            "v": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "v",
+            "path"
+          ],
+          "properties": {
+            "t": {
+              "const": "fd"
+            },
+            "v": {
+              "$ref": "#/$defs/int64"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "v",
+            "truncated"
+          ],
+          "properties": {
+            "t": {
+              "const": "array"
+            },
+            "v": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/arg"
+              }
+            },
+            "truncated": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "v",
+            "truncated"
+          ],
+          "properties": {
+            "t": {
+              "const": "struct"
+            },
+            "v": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/field"
+              }
+            },
+            "truncated": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "name",
+            "args"
+          ],
+          "properties": {
+            "t": {
+              "const": "call"
+            },
+            "name": {
+              "type": "string"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/arg"
+              }
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "before",
+            "after"
+          ],
+          "properties": {
+            "t": {
+              "const": "in_out"
+            },
+            "before": {
+              "$ref": "#/$defs/arg"
+            },
+            "after": {
+              "$ref": "#/$defs/arg"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "note"
+          ],
+          "properties": {
+            "t": {
+              "const": "omitted"
+            },
+            "note": {
+              "$ref": "#/$defs/nullable_string"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "v"
+          ],
+          "properties": {
+            "t": {
+              "const": "expr"
+            },
+            "v": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "t",
+            "reason",
+            "len"
+          ],
+          "properties": {
+            "t": {
+              "const": "redacted"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "len": {
+              "$ref": "#/$defs/nullable_uint64"
+            }
+          }
+        }
+      ]
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "k",
+        "v"
+      ],
+      "properties": {
+        "k": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "v": {
+          "$ref": "#/$defs/arg"
+        }
+      }
+    },
+    "process_exit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "code",
+        "signal",
+        "core_dumped",
+        "event"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "exited",
+            "killed"
+          ]
+        },
+        "code": {
+          "$ref": "#/$defs/nullable_int32"
+        },
+        "signal": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "core_dumped": {
+          "type": "boolean"
+        },
+        "event": {
+          "$ref": "#/$defs/event_ref"
+        }
+      }
+    },
+    "parent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "process",
+        "relation",
+        "event"
+      ],
+      "properties": {
+        "process": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/process_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relation": {
+          "enum": [
+            "direct",
+            "derived",
+            "correlated",
+            "unknown"
+          ]
+        },
+        "event": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/event_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "process": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "process_ref": {
+      "description": "Local (p3) or qualified (cap-0123456789abcdef:p3) process reference.",
+      "type": "string",
+      "pattern": "^(cap-[0-9a-f]{16}:)?p[1-9][0-9]*$"
+    },
+    "qualified_event_ref": {
+      "type": "string",
+      "pattern": "^cap-[0-9a-f]{16}:e[1-9][0-9]*$"
+    },
+    "header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "record",
+        "capture_id",
+        "tool",
+        "evidence_sha256",
+        "evidence_bytes",
+        "input_sha256",
+        "input_bytes",
+        "source_kind",
+        "source_name",
+        "producer",
+        "created_at",
+        "timestamp_format",
+        "verification",
+        "completeness",
+        "redaction",
+        "live",
+        "event_count",
+        "process_count",
+        "limits"
+      ],
+      "properties": {
+        "schema": {
+          "const": "runfoil-export/1"
+        },
+        "record": {
+          "const": "header"
+        },
+        "capture_id": {
+          "$ref": "#/$defs/capture_id"
+        },
+        "tool": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version"
+          ],
+          "properties": {
+            "name": {
+              "const": "runfoil"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "evidence_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evidence_bytes": {
+          "$ref": "#/$defs/uint64"
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "input_bytes": {
+          "$ref": "#/$defs/uint64"
+        },
+        "source_kind": {
+          "enum": [
+            "strace_import",
+            "live_capture"
+          ]
+        },
+        "source_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "producer": {
+          "$ref": "#/$defs/producer"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timestamp_format": {
+          "enum": [
+            "none",
+            "time_of_day",
+            "time_of_day_fraction",
+            "epoch",
+            "relative",
+            "mixed"
+          ]
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "overall",
+            "integrity",
+            "structure",
+            "provenance"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "unverified"
+              ]
+            },
+            "overall": {
+              "enum": [
+                "pass",
+                "fail"
+              ]
+            },
+            "integrity": {
+              "enum": [
+                "pass",
+                "fail",
+                "not_checked"
+              ]
+            },
+            "structure": {
+              "enum": [
+                "pass",
+                "fail",
+                "not_checked"
+              ]
+            },
+            "provenance": {
+              "const": "not_established"
+            }
+          }
+        },
+        "completeness": {
+          "$ref": "#/$defs/completeness"
+        },
+        "redaction": {
+          "$ref": "#/$defs/redaction"
+        },
+        "live": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "platform",
+                "completion",
+                "child_exit",
+                "wall_time_ms"
+              ],
+              "properties": {
+                "platform": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "os",
+                    "arch"
+                  ],
+                  "properties": {
+                    "os": {
+                      "type": "string"
+                    },
+                    "arch": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "completion": {
+                  "enum": [
+                    "child_exited",
+                    "timeout",
+                    "output_limit",
+                    "interrupted",
+                    "tracer_failed"
+                  ]
+                },
+                "child_exit": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/child_exit"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "wall_time_ms": {
+                  "$ref": "#/$defs/uint64"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_count": {
+          "$ref": "#/$defs/uint64"
+        },
+        "process_count": {
+          "$ref": "#/$defs/uint64"
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max_rendered_findings",
+            "max_refs_per_finding"
+          ],
+          "properties": {
+            "max_rendered_findings": {
+              "$ref": "#/$defs/uint32"
+            },
+            "max_refs_per_finding": {
+              "$ref": "#/$defs/uint32"
+            }
+          }
+        }
+      },
+      "description": "First line: capture identity, evidence digest, verification status, completeness and redaction profile."
+    },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "record",
+        "capture_id",
+        "process_id",
+        "ref",
+        "pid",
+        "generation",
+        "tasks",
+        "parent",
+        "executable",
+        "role",
+        "first_event",
+        "last_event",
+        "exec_events",
+        "exit"
+      ],
+      "properties": {
+        "schema": {
+          "const": "runfoil-export/1"
+        },
+        "record": {
+          "const": "process"
+        },
+        "capture_id": {
+          "$ref": "#/$defs/capture_id"
+        },
+        "process_id": {
+          "$ref": "#/$defs/process_id"
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^cap-[0-9a-f]{16}:p[1-9][0-9]*$"
+        },
+        "pid": {
+          "$ref": "#/$defs/uint32"
+        },
+        "generation": {
+          "$ref": "#/$defs/uint32"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uint32"
+          }
+        },
+        "parent": {
+          "$ref": "#/$defs/parent"
+        },
+        "executable": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_event": {
+          "$ref": "#/$defs/event_id"
+        },
+        "last_event": {
+          "$ref": "#/$defs/event_id"
+        },
+        "exec_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event_id"
+          }
+        },
+        "exit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/process_exit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "description": "One capture-scoped process instance, in document order."
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "record",
+        "capture_id",
+        "event_id",
+        "ref",
+        "seq",
+        "process_id",
+        "task",
+        "source",
+        "timestamp",
+        "time",
+        "kind",
+        "family",
+        "name",
+        "outcome",
+        "errno",
+        "ret",
+        "args",
+        "duration_us",
+        "parse",
+        "confidence",
+        "redacted",
+        "notes",
+        "op"
+      ],
+      "properties": {
+        "schema": {
+          "const": "runfoil-export/1"
+        },
+        "record": {
+          "const": "event"
+        },
+        "capture_id": {
+          "$ref": "#/$defs/capture_id"
+        },
+        "event_id": {
+          "$ref": "#/$defs/event_id"
+        },
+        "ref": {
+          "$ref": "#/$defs/qualified_event_ref"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "process_id": {
+          "$ref": "#/$defs/process_id"
+        },
+        "task": {
+          "$ref": "#/$defs/uint32"
+        },
+        "source": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          },
+          "minItems": 1
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "time": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "syscall",
+            "signal",
+            "exit",
+            "killed"
+          ]
+        },
+        "family": {
+          "enum": [
+            "process",
+            "file",
+            "descriptor",
+            "network",
+            "memory",
+            "permission",
+            "signal",
+            "ipc",
+            "time",
+            "other"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "attempted",
+            "completed",
+            "failed",
+            "pending",
+            "unknown"
+          ]
+        },
+        "errno": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ret": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ret"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/arg"
+          }
+        },
+        "duration_us": {
+          "$ref": "#/$defs/nullable_uint64"
+        },
+        "parse": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown_syscall"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "verified",
+            "derived",
+            "correlated",
+            "hypothesis",
+            "unknown"
+          ]
+        },
+        "redacted": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/code"
+          }
+        },
+        "op": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "outcome",
+                "errno",
+                "path",
+                "path_relation",
+                "path2",
+                "path2_relation",
+                "endpoint",
+                "fd",
+                "bytes",
+                "child"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                "outcome": {
+                  "enum": [
+                    "attempted",
+                    "completed",
+                    "failed",
+                    "pending",
+                    "unknown"
+                  ]
+                },
+                "errno": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "path_relation": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "direct",
+                        "derived",
+                        "correlated",
+                        "unknown"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "path2": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "path2_relation": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "direct",
+                        "derived",
+                        "correlated",
+                        "unknown"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "endpoint": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "fd": {
+                  "$ref": "#/$defs/nullable_int64"
+                },
+                "bytes": {
+                  "$ref": "#/$defs/nullable_int64"
+                },
+                "child": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/process_id"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "description": "Derived runtime operation (runfoil-runtime): resolved paths with their relation, endpoint key, transferred bytes, spawned child."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "description": "One observation, in source order. args are the redacted structured arguments stored in the evidence; time is RFC 3339 UTC for epoch timestamps only."
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "record",
+        "capture_id",
+        "finding_id",
+        "rank",
+        "rule_id",
+        "rule_version",
+        "kind",
+        "severity",
+        "confidence",
+        "outcome",
+        "errno",
+        "title",
+        "statement",
+        "target",
+        "why_it_matters",
+        "root_cause",
+        "supporting_events",
+        "supporting_events_total",
+        "symptoms",
+        "assumptions",
+        "alternatives",
+        "missing_context",
+        "next_steps",
+        "coverage_limited"
+      ],
+      "properties": {
+        "schema": {
+          "const": "runfoil-export/1"
+        },
+        "record": {
+          "const": "finding"
+        },
+        "capture_id": {
+          "$ref": "#/$defs/capture_id"
+        },
+        "finding_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "rule_id": {
+          "type": "string",
+          "pattern": "^RF-[DB][0-9]{3}$"
+        },
+        "rule_version": {
+          "$ref": "#/$defs/uint32"
+        },
+        "kind": {
+          "enum": [
+            "observation",
+            "diagnosis"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "verified",
+            "derived",
+            "correlated",
+            "hypothesis",
+            "unknown"
+          ]
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "enum": [
+                "attempted",
+                "completed",
+                "failed",
+                "pending",
+                "unknown"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errno": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "why_it_matters": {
+          "type": "string"
+        },
+        "root_cause": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "statement",
+                "confidence"
+              ],
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "enum": [
+                    "verified",
+                    "derived",
+                    "correlated",
+                    "hypothesis",
+                    "unknown"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supporting_events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supporting_events_total": {
+          "$ref": "#/$defs/uint64"
+        },
+        "symptoms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "statement",
+              "events",
+              "events_total"
+            ],
+            "properties": {
+              "statement": {
+                "type": "string"
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "events_total": {
+                "$ref": "#/$defs/uint64"
+              }
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "coverage_limited": {
+          "type": "boolean"
+        }
+      },
+      "description": "One ranked finding (at most max_rendered_findings); supporting_events are qualified references (at most max_refs_per_finding)."
+    },
+    "accounting_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "record",
+        "capture_id",
+        "accounting",
+        "line_identity_holds",
+        "warning_codes",
+        "runtime_notes",
+        "runtime_truncated"
+      ],
+      "properties": {
+        "schema": {
+          "const": "runfoil-export/1"
+        },
+        "record": {
+          "const": "accounting"
+        },
+        "capture_id": {
+          "$ref": "#/$defs/capture_id"
+        },
+        "accounting": {
+          "$ref": "#/$defs/accounting"
+        },
+        "line_identity_holds": {
+          "type": "boolean"
+        },
+        "warning_codes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/uint64"
+          }
+        },
+        "runtime_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "runtime_truncated": {
+          "type": "boolean"
+        }
+      },
+      "description": "Input and parser accounting with units in field names."
+    },
+    "trailer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "record",
+        "capture_id",
+        "counts",
+        "records_total",
+        "findings_total",
+        "findings_not_exported"
+      ],
+      "properties": {
+        "schema": {
+          "const": "runfoil-export/1"
+        },
+        "record": {
+          "const": "trailer"
+        },
+        "capture_id": {
+          "$ref": "#/$defs/capture_id"
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "header",
+            "process",
+            "event",
+            "finding",
+            "accounting"
+          ],
+          "properties": {
+            "header": {
+              "const": 1
+            },
+            "process": {
+              "$ref": "#/$defs/uint64"
+            },
+            "event": {
+              "$ref": "#/$defs/uint64"
+            },
+            "finding": {
+              "$ref": "#/$defs/uint64"
+            },
+            "accounting": {
+              "const": 1
+            }
+          }
+        },
+        "records_total": {
+          "$ref": "#/$defs/uint64"
+        },
+        "findings_total": {
+          "$ref": "#/$defs/uint64"
+        },
+        "findings_not_exported": {
+          "$ref": "#/$defs/uint64"
+        }
+      },
+      "description": "Last line: record counts. records_total includes the trailer itself."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+3801  1796116800.000110 execve("/usr/bin/harborlist", ["harborlist", "--list"], 0x7ffd1f2c9a48 /* 15 vars */) = 0 <0.000480>
+3801  1796116800.000593 brk(NULL) = 0x5579a0c2d000 <0.000007>
+3801  1796116800.000723 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f48d1e6b000 <0.000009>
+3801  1796116800.000793 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000011>
+3801  1796116800.000943 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+3801  1796116800.001043 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+3801  1796116800.001163 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f48d1e63000 <0.000010>
+3801  1796116800.001243 close(3</etc/ld.so.cache>) = 0 <0.000005>
+3801  1796116800.001383 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+3801  1796116800.001443 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+3801  1796116800.001553 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+3801  1796116800.001643 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7f48d1800000 <0.000011>
+3801  1796116800.001773 mmap(0x7f48d1828000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7f48d1828000 <0.000016>
+3801  1796116800.001843 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+3801  1796116800.001993 set_tid_address(0x7f48d1e57a10) = 3801 <0.000004>
+3801  1796116800.002093 openat(AT_FDCWD, "/etc/harborlist/harborlist.conf", O_RDONLY|O_CLOEXEC) = 3</etc/harborlist/harborlist.conf> <0.000016>
+3801  1796116800.002213 read(3</etc/harborlist/harborlist.conf>, "db=/var/lib/harborlist/ports.db\nstamp=yes\n", 4096) = 42 <0.000008>
+3801  1796116800.002293 close(3</etc/harborlist/harborlist.conf>) = 0 <0.000005>
+3801  1796116800.002433 openat(AT_FDCWD, "/var/lib/harborlist/ports.db", O_RDONLY|O_CLOEXEC) = 3</var/lib/harborlist/ports.db> <0.000014>
+3801  1796116800.002493 read(3</var/lib/harborlist/ports.db>, "7070 notify\n7400 sync\n8125 metrics\n", 4096) = 35 <0.000008>
+3801  1796116800.002603 read(3</var/lib/harborlist/ports.db>, "", 4096) = 0 <0.000004>
+3801  1796116800.002693 close(3</var/lib/harborlist/ports.db>) = 0 <0.000005>
+3801  1796116800.002823 write(1</dev/pts/0>, "harborlist: 3 entries\n", 22) = 22 <0.000012>
+3801  1796116800.002893 exit_group(0) = ?
+3801  1796116800.002933 +++ exited with 0 +++

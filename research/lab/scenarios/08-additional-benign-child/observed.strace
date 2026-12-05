@@ -1,0 +1,60 @@
+3851  1796376000.000110 execve("/usr/bin/harborlist", ["harborlist", "--list"], 0x7ffc6e01b3d8 /* 15 vars */) = 0 <0.000480>
+3851  1796376000.000593 brk(NULL) = 0x55d2e81f0000 <0.000007>
+3851  1796376000.000723 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fb20c4a9000 <0.000009>
+3851  1796376000.000793 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000011>
+3851  1796376000.000943 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+3851  1796376000.001043 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+3851  1796376000.001163 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7fb20c4a1000 <0.000010>
+3851  1796376000.001243 close(3</etc/ld.so.cache>) = 0 <0.000005>
+3851  1796376000.001383 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+3851  1796376000.001443 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+3851  1796376000.001553 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+3851  1796376000.001643 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7fb20be00000 <0.000011>
+3851  1796376000.001773 mmap(0x7fb20be28000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7fb20be28000 <0.000016>
+3851  1796376000.001843 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+3851  1796376000.001993 set_tid_address(0x7fb20c495a10) = 3851 <0.000004>
+3851  1796376000.002093 openat(AT_FDCWD, "/etc/harborlist/harborlist.conf", O_RDONLY|O_CLOEXEC) = 3</etc/harborlist/harborlist.conf> <0.000016>
+3851  1796376000.002213 read(3</etc/harborlist/harborlist.conf>, "db=/var/lib/harborlist/ports.db\nstamp=yes\n", 4096) = 42 <0.000008>
+3851  1796376000.002293 close(3</etc/harborlist/harborlist.conf>) = 0 <0.000005>
+3851  1796376000.002433 openat(AT_FDCWD, "/var/lib/harborlist/ports.db", O_RDONLY|O_CLOEXEC) = 3</var/lib/harborlist/ports.db> <0.000014>
+3851  1796376000.002493 read(3</var/lib/harborlist/ports.db>, "7070 notify\n7400 sync\n8125 metrics\n", 4096) = 35 <0.000008>
+3851  1796376000.002603 read(3</var/lib/harborlist/ports.db>, "", 4096) = 0 <0.000004>
+3851  1796376000.002693 close(3</var/lib/harborlist/ports.db>) = 0 <0.000005>
+3851  1796376000.002823 pipe2([3<pipe:[501122]>, 4<pipe:[501122]>], O_CLOEXEC) = 0 <0.000009>
+3851  1796376000.002893 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7fb20c495a10) = 3852 <0.000118>
+3851  1796376000.003043 close(4<pipe:[501122]>) = 0 <0.000005>
+3851  1796376000.003143 read(3<pipe:[501122]>,  <unfinished ...>
+3852  1796376000.003263 set_robust_list(0x7fb20c495a20, 24) = 0 <0.000004>
+3852  1796376000.003343 dup2(4<pipe:[501122]>, 1) = 1<pipe:[501122]> <0.000004>
+3852  1796376000.003483 close(3<pipe:[501122]>) = 0 <0.000005>
+3852  1796376000.003543 close(4<pipe:[501122]>) = 0 <0.000005>
+3852  1796376000.003653 execve("/usr/bin/date", ["date", "+%Y-%m-%dT%H:%M:%S%z"], 0x7ffc6e01b3d8 /* 15 vars */) = 0 <0.000376>
+3852  1796376000.004032 brk(NULL) = 0x55e4b7d19000 <0.000007>
+3852  1796376000.004162 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f12a9c77000 <0.000009>
+3852  1796376000.004232 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000011>
+3852  1796376000.004382 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+3852  1796376000.004482 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+3852  1796376000.004602 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7f12a9c6f000 <0.000010>
+3852  1796376000.004682 close(3</etc/ld.so.cache>) = 0 <0.000005>
+3852  1796376000.004822 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+3852  1796376000.004882 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+3852  1796376000.004992 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+3852  1796376000.005082 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7f12a9600000 <0.000011>
+3852  1796376000.005212 mmap(0x7f12a9628000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7f12a9628000 <0.000016>
+3852  1796376000.005282 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+3852  1796376000.005432 set_tid_address(0x7f12a9c63a10) = 3852 <0.000004>
+3852  1796376000.005532 openat(AT_FDCWD, "/etc/localtime", O_RDONLY|O_CLOEXEC) = 3</usr/share/zoneinfo/Etc/UTC> <0.000013>
+3852  1796376000.005652 read(3</usr/share/zoneinfo/Etc/UTC>, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0\0\0UTC\0TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0\0\0UTC\0\nUTC0\n", 4096) = 114 <0.000008>
+3852  1796376000.005732 read(3</usr/share/zoneinfo/Etc/UTC>, "", 4096) = 0 <0.000004>
+3852  1796376000.005872 close(3</usr/share/zoneinfo/Etc/UTC>) = 0 <0.000005>
+3852  1796376000.005932 write(1<pipe:[501122]>, "2026-12-04T09:20:00+0000\n", 25) = 25 <0.000012>
+3851  1796376000.006042 <... read resumed>"2026-12-04T09:20:00+0000\n", 4096) = 25 <0.002906>
+3852  1796376000.006132 exit_group(0) = ?
+3852  1796376000.006172 +++ exited with 0 +++
+3851  1796376000.006202 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3852, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+3851  1796376000.006352 read(3<pipe:[501122]>, "", 4096) = 0 <0.000004>
+3851  1796376000.006452 close(3<pipe:[501122]>) = 0 <0.000005>
+3851  1796376000.006572 wait4(3852, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 3852 <0.000009>
+3851  1796376000.006652 write(1</dev/pts/0>, "harborlist: 3 entries (as of 2026-12-04T09:20:00+0000)\n", 55) = 55 <0.000012>
+3851  1796376000.006792 exit_group(0) = ?
+3851  1796376000.006832 +++ exited with 0 +++

@@ -1,0 +1,24 @@
+{
+  "format": "runfoil-manifest",
+  "format_version": 1,
+  "evidence": {
+    "file": "notewell-good-renumbered.json",
+    "sha256": "e9f720b6de2a78834016dbf29b4089416e233c67c4fc93539c3cf3c5c3e5b139",
+    "bytes": 38000,
+    "format": "runfoil-evidence",
+    "format_version": 1
+  },
+  "capture_id": "cap-4eb1a870571f3867",
+  "event_count": 32,
+  "process_count": 2,
+  "completeness": {
+    "capture": "complete",
+    "parse": "complete",
+    "reasons": []
+  },
+  "producer": {
+    "name": "runfoil",
+    "version": "0.1.0"
+  },
+  "digest_preimage": "exact-file-bytes"
+}

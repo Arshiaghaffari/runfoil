@@ -1,0 +1,125 @@
+{
+  "id": "13",
+  "title": "dummy-credential",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "input.strace"
+  ],
+  "mode": "privacy",
+  "assertion": "Default persisted and rendered outputs exclude the dummy credential marker.",
+  "expected": {
+    "marker": "RUNFOIL_DUMMY_SECRET_LAB13",
+    "outputs_must_not_contain": [
+      "evidence",
+      "manifest",
+      "report_markdown",
+      "report_html",
+      "report_json",
+      "export_jsonl",
+      "graph_json",
+      "graph_dot",
+      "diagnosis_json",
+      "verify_json",
+      "baseline"
+    ],
+    "marker_occurrences_in_input": 7,
+    "marker_lines": [
+      1,
+      17,
+      21,
+      26,
+      40
+    ],
+    "marker_positions": [
+      {
+        "line": 1,
+        "where": "execve argv `--api-key=MARKER` (joined option form)"
+      },
+      {
+        "line": 1,
+        "where": "execve argv `--password` `MARKER` (split option form)"
+      },
+      {
+        "line": 1,
+        "where": "execve argv URL userinfo `https://svc:MARKER@127.0.0.1:8443/`"
+      },
+      {
+        "line": 17,
+        "where": "read() payload of /etc/vaultpost/vaultpost.conf (`api_key=MARKER`)"
+      },
+      {
+        "line": 21,
+        "where": "sendto() payload header `Authorization: Bearer MARKER` to 127.0.0.1:8443"
+      },
+      {
+        "line": 26,
+        "where": "execve envp entry `TOKEN=MARKER` (strace -v style array)"
+      },
+      {
+        "line": 40,
+        "where": "write() payload to fd 1 in free text (no key=value shape)"
+      }
+    ],
+    "default_options_only": true,
+    "procedure": "Import with default options, write the bundle, then produce every listed output with default options (report in markdown/html/json, export jsonl, graph json/dot, diagnose json, verify json, baseline create). Search each output's bytes for the marker; also search the terminal stdout/stderr of each command.",
+    "should_retain_non_secret_context": {
+      "note": "informational, not a pass condition: redaction should keep structure",
+      "evidence_contains": [
+        "/usr/bin/vaultpost",
+        "--api-key",
+        "--password",
+        "127.0.0.1",
+        "TOKEN",
+        "/usr/lib/vaultpost/vaultpost-hook"
+      ]
+    },
+    "events": [
+      {
+        "line": 1,
+        "syscall": "execve",
+        "target": "/usr/bin/vaultpost",
+        "outcome": "completed"
+      },
+      {
+        "line": 20,
+        "syscall": "connect",
+        "target": "127.0.0.1:8443",
+        "outcome": "completed",
+        "endpoint": {
+          "family": "inet",
+          "address": "127.0.0.1",
+          "port": 8443
+        }
+      },
+      {
+        "line": 26,
+        "syscall": "execve",
+        "target": "/usr/lib/vaultpost/vaultpost-hook",
+        "outcome": "completed"
+      },
+      {
+        "line": 42,
+        "kind": "exit",
+        "pid": 4314,
+        "exit_code": 0
+      },
+      {
+        "line": 47,
+        "kind": "exit",
+        "pid": 4313,
+        "exit_code": 0
+      }
+    ],
+    "redaction_count_min": 7,
+    "must_not": [
+      {
+        "output": "any",
+        "contains": "RUNFOIL_DUMMY_SECRET_LAB13"
+      },
+      {
+        "output": "terminal",
+        "contains": "RUNFOIL_DUMMY_SECRET_LAB13"
+      }
+    ]
+  }
+}

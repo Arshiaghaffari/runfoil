@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runfoil.invalid/schemas/manifest.v1.schema.json",
+  "title": "Runfoil detached evidence manifest (runfoil-manifest/1)",
+  "description": "Written next to the evidence file as `<evidence file name>.manifest.json`. The digest covers the exact bytes of the evidence file as persisted (no canonicalization). The manifest is the bundle's commit point. `evidence.file` is data: verify compares it with the actual base name and never opens it. See docs/INTEGRITY.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "format_version", "evidence", "capture_id", "event_count", "process_count", "completeness", "producer", "digest_preimage"],
+  "properties": {
+    "format": { "const": "runfoil-manifest" },
+    "format_version": { "const": 1 },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "sha256", "bytes", "format", "format_version"],
+      "properties": {
+        "file": {
+          "description": "Base name of the evidence file when the bundle was written: one path component, not `.` or `..`.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^/\\u0000]+$",
+          "not": { "enum": [".", ".."] }
+        },
+        "sha256": {
+          "description": "Lowercase hex SHA-256 of the exact evidence file bytes: the hardened JSON as written (every control character other than the structural line feed, U+2028/U+2029 and every Unicode format character such as bidi overrides and zero-width characters is escaped as \\uXXXX), never a re-serialization.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+        "format": { "const": "runfoil-evidence" },
+        "format_version": { "type": "integer", "minimum": 1, "maximum": 4294967295 }
+      }
+    },
+    "capture_id": {
+      "description": "Copy of the evidence capture.capture_id (derived per runfoil-capture-id/1); verify reports inconsistent_metadata when it differs from the document.",
+      "type": "string",
+      "pattern": "^cap-[0-9a-f]{16}$"
+    },
+    "event_count": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+    "process_count": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+    "completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capture", "parse", "reasons"],
+      "properties": {
+        "capture": { "enum": ["complete", "partial", "unknown"] },
+        "parse": { "enum": ["complete", "partial"] },
+        "reasons": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" }
+        }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "digest_preimage": { "const": "exact-file-bytes" }
+  }
+}

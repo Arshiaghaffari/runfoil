@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runfoil.invalid/schemas/diagnosis.v1.schema.json",
+  "title": "Runfoil diagnosis (runfoil-diagnosis/1)",
+  "description": "Ranked findings derived from one capture. A finding states one observation with its outcome, severity and confidence; a diagnosis finding adds a root-cause statement whose confidence is correlated or hypothesis, never verified. Text fields may contain untrusted text (paths) and must be escaped by the renderer. Referential rules (event IDs resolve in the capture, IDs unique, ranks dense) are checked by tests, not by this schema. See docs/DETECTION_ENGINE.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "format_version", "capture_id", "ruleset_version", "ranking_policy", "coverage", "findings", "suppressed"],
+  "properties": {
+    "format": { "const": "runfoil-diagnosis" },
+    "format_version": { "const": 1 },
+    "capture_id": { "type": "string", "pattern": "^cap-[0-9a-f]{16}$" },
+    "ruleset_version": { "type": "string", "pattern": "^[0-9]+$" },
+    "ranking_policy": { "type": "string", "minLength": 1 },
+    "coverage": {
+      "description": "Completeness copied from the evidence document.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capture", "parse", "reasons"],
+      "properties": {
+        "capture": { "enum": ["complete", "partial", "unknown"] },
+        "parse": { "enum": ["complete", "partial"] },
+        "reasons": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" } }
+      }
+    },
+    "findings": {
+      "description": "Ranked; rank 1 first. At most max_rendered_findings; an incomplete-evidence finding (RF-D009) that applies is always among them.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "suppressed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "reason"],
+      "properties": {
+        "count": { "$ref": "#/$defs/uint64" },
+        "reason": {
+          "description": "null exactly when count is 0.",
+          "anyOf": [{ "enum": ["max_rendered_findings", "max_rendered_findings,candidate_limit"] }, { "type": "null" }]
+        }
+      },
+      "if": { "properties": { "count": { "const": 0 } } },
+      "then": { "properties": { "reason": { "type": "null" } } },
+      "else": { "properties": { "reason": { "type": "string" } } }
+    }
+  },
+  "$defs": {
+    "uint64": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+    "event_id": { "type": "string", "pattern": "^e[1-9][0-9]*$" },
+    "confidence": { "enum": ["verified", "derived", "correlated", "hypothesis", "unknown"] },
+    "text_list": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "rule_id", "rule_version", "kind", "title", "statement", "target", "outcome", "errno",
+        "why_it_matters", "severity", "confidence", "root_cause", "supporting_events",
+        "supporting_events_total", "assumptions", "alternatives", "missing_context", "next_steps",
+        "symptoms", "coverage_limited", "rank"
+      ],
+      "properties": {
+        "id": {
+          "description": "<rule_id>@<first supporting event>, <rule_id>@capture for a capture-level finding citing no event; #<n> separates rare collisions.",
+          "type": "string",
+          "pattern": "^RF-[DB][0-9]{3}@(e[1-9][0-9]*|capture)(#[1-9][0-9]*)?$"
+        },
+        "rule_id": { "type": "string", "pattern": "^RF-[DB][0-9]{3}$" },
+        "rule_version": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+        "kind": { "enum": ["observation", "diagnosis"] },
+        "title": { "type": "string", "minLength": 1 },
+        "statement": { "type": "string", "minLength": 1 },
+        "target": { "type": "string" },
+        "outcome": {
+          "description": "Outcome of the primary observation; null for capture-level findings.",
+          "anyOf": [{ "enum": ["attempted", "completed", "failed", "pending", "unknown"] }, { "type": "null" }]
+        },
+        "errno": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+        "why_it_matters": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["info", "low", "medium", "high"] },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "root_cause": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["statement", "confidence"],
+              "properties": {
+                "statement": { "type": "string", "minLength": 1 },
+                "confidence": { "enum": ["correlated", "hypothesis"] }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "supporting_events": {
+          "description": "The anchor event first, then the other cited events in event order; at most max_refs_per_finding.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/event_id" }
+        },
+        "supporting_events_total": {
+          "description": "Number of cited events, including those not listed (an upper bound when one event is cited in two roles that both exceed the cap).",
+          "$ref": "#/$defs/uint64"
+        },
+        "assumptions": { "$ref": "#/$defs/text_list" },
+        "alternatives": { "$ref": "#/$defs/text_list", "minItems": 1 },
+        "missing_context": { "$ref": "#/$defs/text_list" },
+        "next_steps": { "$ref": "#/$defs/text_list", "minItems": 1 },
+        "symptoms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["statement", "events"],
+            "properties": {
+              "statement": { "type": "string", "minLength": 1 },
+              "events": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/event_id" } }
+            }
+          }
+        },
+        "coverage_limited": { "type": "boolean" },
+        "rank": { "type": "integer", "minimum": 1, "maximum": 4294967295 }
+      },
+      "allOf": [
+        {
+          "description": "A diagnosis carries a root cause; an observation does not.",
+          "if": { "properties": { "kind": { "const": "diagnosis" } } },
+          "then": { "properties": { "root_cause": { "type": "object" } } },
+          "else": { "properties": { "root_cause": { "type": "null" } } }
+        },
+        {
+          "description": "A failed observation carries an errno.",
+          "if": { "properties": { "outcome": { "const": "failed" } }, "required": ["outcome"] },
+          "then": { "properties": { "errno": { "type": "string" } } }
+        },
+        {
+          "description": "Behavioral findings never state a root cause.",
+          "if": { "properties": { "rule_id": { "pattern": "^RF-B" } } },
+          "then": { "properties": { "kind": { "const": "observation" } } }
+        }
+      ]
+    }
+  }
+}

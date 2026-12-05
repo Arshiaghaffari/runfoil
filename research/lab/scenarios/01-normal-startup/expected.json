@@ -1,0 +1,165 @@
+{
+  "id": "01",
+  "title": "normal-startup",
+  "provenance": "synthetic: hand-written in strace 6.x -f -ttt -T -y syntax",
+  "inputs": [
+    "input.strace"
+  ],
+  "mode": "single",
+  "assertion": "Expected execution and clean exit produce no unsupported finding.",
+  "expected": {
+    "root_exit_code": 0,
+    "coverage": "complete",
+    "parse": "complete",
+    "process_count": 1,
+    "processes": [
+      {
+        "pid": 3101,
+        "role": "/usr/bin/tallyclock",
+        "parent": null,
+        "exit_code": 0,
+        "exit_line": 32
+      }
+    ],
+    "events": [
+      {
+        "line": 1,
+        "syscall": "execve",
+        "target": "/usr/bin/tallyclock",
+        "outcome": "completed"
+      },
+      {
+        "line": 4,
+        "syscall": "access",
+        "target": "/etc/ld.so.preload",
+        "outcome": "failed",
+        "errno": "ENOENT",
+        "note": "standard loader probe; benign negative control"
+      },
+      {
+        "line": 9,
+        "syscall": "openat",
+        "target": "/usr/lib/x86_64-linux-gnu/libtally.so.2",
+        "outcome": "completed"
+      },
+      {
+        "line": 13,
+        "syscall": "mmap",
+        "target": "/usr/lib/x86_64-linux-gnu/libtally.so.2",
+        "outcome": "completed",
+        "op": "map_library",
+        "note": "PROT_EXEC mapping"
+      },
+      {
+        "line": 15,
+        "syscall": "openat",
+        "target": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "outcome": "completed",
+        "requested": "/lib/x86_64-linux-gnu/libc.so.6"
+      },
+      {
+        "line": 19,
+        "syscall": "mmap",
+        "target": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "outcome": "completed",
+        "op": "map_library"
+      },
+      {
+        "line": 22,
+        "syscall": "openat",
+        "target": "/etc/tallyclock/tallyclock.conf",
+        "outcome": "completed",
+        "op": "open_read"
+      },
+      {
+        "line": 23,
+        "syscall": "read",
+        "target": "/etc/tallyclock/tallyclock.conf",
+        "outcome": "completed",
+        "bytes": 44,
+        "note": "label corrected from 45 to 44 by the lab runner author: input line 23 records `= 44` and its quoted buffer decodes to 44 bytes; see research/lab/README.md"
+      },
+      {
+        "line": 26,
+        "syscall": "newfstatat",
+        "target": "/etc/tallyclock/tallyclock.local.conf",
+        "outcome": "failed",
+        "errno": "ENOENT",
+        "note": "optional override probe; startup succeeds (negative control)"
+      },
+      {
+        "line": 27,
+        "syscall": "openat",
+        "target": "/var/lib/tallyclock/state",
+        "outcome": "completed",
+        "op": "open_read"
+      },
+      {
+        "line": 30,
+        "syscall": "write",
+        "target": "fd 1 (/dev/pts/2)",
+        "outcome": "completed",
+        "bytes": 32
+      },
+      {
+        "line": 31,
+        "syscall": "exit_group",
+        "outcome": "attempted",
+        "note": "non-returning call"
+      },
+      {
+        "line": 32,
+        "kind": "exit",
+        "exit_code": 0
+      }
+    ],
+    "diagnoses": [],
+    "max_finding_severity": "info",
+    "must_not": [
+      {
+        "severity_above": "info"
+      },
+      {
+        "category": "missing_configuration",
+        "severity_above": "info",
+        "note": "narrowed by the lab runner author from any missing_configuration finding: docs/DETECTION_ENGINE.md documents an info-severity, verified observation for a failed optional configuration probe in a run that exits 0 (severity table, RF-D002 'info for probes'), and this scenario's README and max_finding_severity allow info findings; a missing-configuration finding above info (or a diagnosis, see the tallyclock.local.conf predicate) is still forbidden; see research/lab/README.md"
+      },
+      {
+        "category": "missing_dependency"
+      },
+      {
+        "category": "abnormal_termination"
+      },
+      {
+        "target": "/etc/ld.so.preload",
+        "kind": "diagnosis"
+      },
+      {
+        "target": "/etc/tallyclock/tallyclock.local.conf",
+        "kind": "diagnosis"
+      },
+      {
+        "claim": "write",
+        "target": "/etc/tallyclock/tallyclock.conf"
+      },
+      {
+        "claim": "compromise"
+      },
+      {
+        "claim": "malicious"
+      },
+      {
+        "claim": "intrusion"
+      },
+      {
+        "claim": "attack"
+      },
+      {
+        "claim": "backdoor"
+      },
+      {
+        "claim": "exploit"
+      }
+    ]
+  }
+}

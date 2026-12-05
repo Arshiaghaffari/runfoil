@@ -1,0 +1,27 @@
+[package]
+name = "runfoil-report"
+description = "Runfoil report library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+runfoil-core = { workspace = true }
+runfoil-runtime = { workspace = true }
+runfoil-analysis = { workspace = true }
+runfoil-compare = { workspace = true }
+runfoil-evidence = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+runfoil-strace = { workspace = true }
+jsonschema = { workspace = true }
+tempfile = { workspace = true }
+proptest = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

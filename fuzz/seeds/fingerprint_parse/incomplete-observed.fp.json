@@ -1,0 +1,33 @@
+{
+  "format": "runfoil-fingerprint",
+  "format_version": 1,
+  "algorithm": "runfoil-fp/1",
+  "profile": "runfoil-norm/1",
+  "options": {
+    "keep_temp_paths": false,
+    "count_multiplicity": false
+  },
+  "capture_id": "cap-5633c23b2ba7b7d9",
+  "fingerprint": "a2772ab79b0a7b986585e9ad2314a9d9ad018b5cd547f793a640183f99f8d5ca",
+  "behavior_count": 17,
+  "partial": true,
+  "completeness": {
+    "capture": "partial",
+    "parse": "partial",
+    "reasons": [
+      "partial_events",
+      "process_without_exit",
+      "unfinished_at_eof"
+    ]
+  },
+  "notes": [
+    {
+      "code": "capture_partial",
+      "message": "capture coverage is partial; behavior absent from this capture may have occurred outside it"
+    },
+    {
+      "code": "parse_partial",
+      "message": "some input was not fully parsed; behavior in unparsed lines is not represented"
+    }
+  ]
+}

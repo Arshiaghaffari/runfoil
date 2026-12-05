@@ -1,0 +1,186 @@
+{
+  "capture_id": "cap-0123456789abcdef",
+  "edges": [
+    {
+      "event_count": 1,
+      "events": [
+        "e1"
+      ],
+      "from": "proc:unknown-parent-of:p1",
+      "id": "ed1",
+      "kind": "spawned",
+      "outcome": "unknown",
+      "relation": "unknown",
+      "to": "proc:p1"
+    },
+    {
+      "event_count": 1,
+      "events": [
+        "e1"
+      ],
+      "from": "proc:p1",
+      "id": "ed2",
+      "kind": "executed",
+      "outcome": "completed",
+      "relation": "direct",
+      "to": "exe:/opt/sample/bin/sampled"
+    },
+    {
+      "event_count": 1,
+      "events": [
+        "e2"
+      ],
+      "from": "proc:p1",
+      "id": "ed3",
+      "kind": "opened",
+      "outcome": "completed",
+      "relation": "direct",
+      "to": "file:/etc/ld.so.cache"
+    },
+    {
+      "event_count": 1,
+      "events": [
+        "e4"
+      ],
+      "from": "proc:p1",
+      "id": "ed4",
+      "kind": "created",
+      "outcome": "completed",
+      "relation": "direct",
+      "to": "file:/var/lib/sample/state.db"
+    },
+    {
+      "event_count": 1,
+      "events": [
+        "e5"
+      ],
+      "from": "proc:p1",
+      "id": "ed5",
+      "kind": "wrote",
+      "outcome": "completed",
+      "relation": "direct",
+      "to": "file:/var/lib/sample/state.db"
+    },
+    {
+      "event_count": 1,
+      "events": [
+        "e8"
+      ],
+      "from": "proc:p1",
+      "id": "ed6",
+      "kind": "connected",
+      "outcome": "failed",
+      "relation": "direct",
+      "to": "ep:inet:127.0.0.1:6379"
+    },
+    {
+      "event_count": 1,
+      "events": [
+        "e9"
+      ],
+      "from": "proc:p1",
+      "id": "ed7",
+      "kind": "spawned",
+      "outcome": "completed",
+      "relation": "direct",
+      "to": "proc:p2"
+    },
+    {
+      "event_count": 1,
+      "events": [
+        "e10"
+      ],
+      "from": "proc:p2",
+      "id": "ed8",
+      "kind": "executed",
+      "outcome": "completed",
+      "relation": "direct",
+      "to": "exe:/usr/bin/sample-helper"
+    },
+    {
+      "event_count": 1,
+      "events": [
+        "e12"
+      ],
+      "from": "proc:p1",
+      "id": "ed9",
+      "kind": "opened",
+      "outcome": "failed",
+      "relation": "direct",
+      "to": "file:/etc/sample/sampled.conf"
+    },
+    {
+      "event_count": 1,
+      "events": [
+        "e13"
+      ],
+      "from": "proc:p1",
+      "id": "ed10",
+      "kind": "wrote",
+      "outcome": "completed",
+      "relation": "direct",
+      "to": "file:/dev/pts/0"
+    }
+  ],
+  "format": "runfoil-graph",
+  "format_version": 1,
+  "limits": {
+    "max_events_per_edge": 50,
+    "max_graph_edges": 500000,
+    "max_graph_nodes": 100000
+  },
+  "nodes": [
+    {
+      "id": "proc:p1",
+      "kind": "process",
+      "label": "p1 pid 4100 /opt/sample/bin/sampled [exited 78]"
+    },
+    {
+      "id": "proc:p2",
+      "kind": "process",
+      "label": "p2 pid 4101 /usr/bin/sample-helper [exited 0]"
+    },
+    {
+      "id": "proc:unknown-parent-of:p1",
+      "kind": "process",
+      "label": "parent of p1 not observed (capture starts at its exec)"
+    },
+    {
+      "id": "exe:/opt/sample/bin/sampled",
+      "kind": "executable",
+      "label": "/opt/sample/bin/sampled"
+    },
+    {
+      "id": "exe:/usr/bin/sample-helper",
+      "kind": "executable",
+      "label": "/usr/bin/sample-helper"
+    },
+    {
+      "id": "file:/dev/pts/0",
+      "kind": "file",
+      "label": "/dev/pts/0"
+    },
+    {
+      "id": "file:/etc/ld.so.cache",
+      "kind": "file",
+      "label": "/etc/ld.so.cache"
+    },
+    {
+      "id": "file:/etc/sample/sampled.conf",
+      "kind": "file",
+      "label": "/etc/sample/sampled.conf"
+    },
+    {
+      "id": "file:/var/lib/sample/state.db",
+      "kind": "file",
+      "label": "/var/lib/sample/state.db"
+    },
+    {
+      "id": "ep:inet:127.0.0.1:6379",
+      "kind": "endpoint",
+      "label": "inet:127.0.0.1:6379"
+    }
+  ],
+  "notes": [],
+  "truncated": false
+}

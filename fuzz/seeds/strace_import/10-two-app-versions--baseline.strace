@@ -1,0 +1,41 @@
+4010  1795945200.000110 execve("/usr/bin/orbitnote", ["orbitnote", "--sync"], 0x7ffc5d10e8b8 /* 14 vars */) = 0 <0.000480>
+4010  1795945200.000593 brk(NULL) = 0x55f3a2b10000 <0.000007>
+4010  1795945200.000723 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fc1e0a3d000 <0.000009>
+4010  1795945200.000793 access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory) <0.000011>
+4010  1795945200.000943 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000014>
+4010  1795945200.001043 fstat(3</etc/ld.so.cache>, {st_mode=S_IFREG|0644, st_size=31402, ...}) = 0 <0.000006>
+4010  1795945200.001163 mmap(NULL, 31402, PROT_READ, MAP_PRIVATE, 3</etc/ld.so.cache>, 0) = 0x7fc1e0a35000 <0.000010>
+4010  1795945200.001243 close(3</etc/ld.so.cache>) = 0 <0.000005>
+4010  1795945200.001383 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libsqlite3.so.0", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6> <0.000013>
+4010  1795945200.001443 read(3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+4010  1795945200.001553 fstat(3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>, {st_mode=S_IFREG|0644, st_size=1534256, ...}) = 0 <0.000006>
+4010  1795945200.001643 mmap(NULL, 1536824, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>, 0) = 0x7fc1e0800000 <0.000011>
+4010  1795945200.001773 mmap(0x7fc1e080e000, 1060864, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>, 0xe000) = 0x7fc1e080e000 <0.000016>
+4010  1795945200.001843 close(3</usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6>) = 0 <0.000005>
+4010  1795945200.001993 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libyaml-0.so.2", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libyaml-0.so.2.0.9> <0.000013>
+4010  1795945200.002093 read(3</usr/lib/x86_64-linux-gnu/libyaml-0.so.2.0.9>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+4010  1795945200.002213 fstat(3</usr/lib/x86_64-linux-gnu/libyaml-0.so.2.0.9>, {st_mode=S_IFREG|0644, st_size=137352, ...}) = 0 <0.000006>
+4010  1795945200.002293 mmap(NULL, 139280, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libyaml-0.so.2.0.9>, 0) = 0x7fc1e0a10000 <0.000011>
+4010  1795945200.002433 mmap(0x7fc1e0a13000, 98304, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libyaml-0.so.2.0.9>, 0x3000) = 0x7fc1e0a13000 <0.000016>
+4010  1795945200.002493 close(3</usr/lib/x86_64-linux-gnu/libyaml-0.so.2.0.9>) = 0 <0.000005>
+4010  1795945200.002603 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6> <0.000013>
+4010  1795945200.002693 read(3</usr/lib/x86_64-linux-gnu/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P\237\2\0\0\0\0\0"..., 832) = 832 <0.000007>
+4010  1795945200.002823 fstat(3</usr/lib/x86_64-linux-gnu/libc.so.6>, {st_mode=S_IFREG|0644, st_size=2125328, ...}) = 0 <0.000006>
+4010  1795945200.002893 mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0) = 0x7fc1e0200000 <0.000011>
+4010  1795945200.003043 mmap(0x7fc1e0228000, 1605632, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3</usr/lib/x86_64-linux-gnu/libc.so.6>, 0x28000) = 0x7fc1e0228000 <0.000016>
+4010  1795945200.003143 close(3</usr/lib/x86_64-linux-gnu/libc.so.6>) = 0 <0.000005>
+4010  1795945200.003263 set_tid_address(0x7fc1e0a29a10) = 4010 <0.000004>
+4010  1795945200.003343 openat(AT_FDCWD, "/etc/orbitnote/orbitnote.conf", O_RDONLY|O_CLOEXEC) = 3</etc/orbitnote/orbitnote.conf> <0.000018>
+4010  1795945200.003483 read(3</etc/orbitnote/orbitnote.conf>, "store=/var/lib/orbitnote/notes.db\nsync=on\n", 4096) = 42 <0.000008>
+4010  1795945200.003543 close(3</etc/orbitnote/orbitnote.conf>) = 0 <0.000005>
+4010  1795945200.003653 openat(AT_FDCWD, "/var/lib/orbitnote/notes.db", O_RDWR|O_CLOEXEC) = 3</var/lib/orbitnote/notes.db> <0.000022>
+4010  1795945200.003743 read(3</var/lib/orbitnote/notes.db>, "n1|groceries\nn2|dentist 14:00\n", 4096) = 30 <0.000008>
+4010  1795945200.003873 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 4<TCP:[612001]> <0.000018>
+4010  1795945200.003943 connect(4<TCP:[612001]>, {sa_family=AF_INET, sin_port=htons(7400), sin_addr=inet_addr("127.0.0.1")}, 16) = 0 <0.000077>
+4010  1795945200.004093 sendto(4<TCP:[127.0.0.1:39114->127.0.0.1:7400]>, "SYNC 2\n", 7, MSG_NOSIGNAL, NULL, 0) = 7 <0.000018>
+4010  1795945200.004193 recvfrom(4<TCP:[127.0.0.1:39114->127.0.0.1:7400]>, "OK 2\n", 256, 0, NULL, NULL) = 5 <0.000014>
+4010  1795945200.004313 close(4<TCP:[127.0.0.1:39114->127.0.0.1:7400]>) = 0 <0.000005>
+4010  1795945200.004393 close(3</var/lib/orbitnote/notes.db>) = 0 <0.000005>
+4010  1795945200.004533 write(1</dev/pts/4>, "orbitnote: synced 2 notes\n", 26) = 26 <0.000012>
+4010  1795945200.004593 exit_group(0) = ?
+4010  1795945200.004633 +++ exited with 0 +++

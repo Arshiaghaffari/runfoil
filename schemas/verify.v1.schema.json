@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://runfoil.invalid/schemas/verify.v1.schema.json",
+  "title": "Runfoil verification report (runfoil-verify/1)",
+  "description": "Output of `runfoil verify --json`. Byte integrity, structural validity, completeness and provenance are reported separately; `status` is `pass` only if integrity and structure pass. Completeness never affects `status`. Provenance is always `not_established`: an unkeyed digest only shows consistency with the supplied manifest. See docs/INTEGRITY.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "format_version", "status", "evidence", "manifest", "capture_id", "integrity", "structure", "completeness", "provenance", "errors_total", "errors"],
+  "properties": {
+    "format": { "const": "runfoil-verify" },
+    "format_version": { "const": 1 },
+    "status": { "enum": ["pass", "fail"] },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "sha256", "bytes", "format_version"],
+      "properties": {
+        "file": { "description": "Base name of the verified file, terminal-sanitized.", "type": ["string", "null"] },
+        "sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "bytes": { "$ref": "#/$defs/nullable_uint64" },
+        "format_version": { "$ref": "#/$defs/nullable_uint64" }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "present", "format_version"],
+      "properties": {
+        "file": { "type": ["string", "null"] },
+        "present": { "type": "boolean" },
+        "format_version": { "$ref": "#/$defs/nullable_uint64" }
+      }
+    },
+    "capture_id": { "type": ["string", "null"], "pattern": "^cap-[0-9a-f]{16}$" },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "expected_sha256", "expected_bytes", "file_name_matches"],
+      "properties": {
+        "status": { "$ref": "#/$defs/check_status" },
+        "expected_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "expected_bytes": { "$ref": "#/$defs/nullable_uint64" },
+        "file_name_matches": { "type": ["boolean", "null"] }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "events", "processes"],
+      "properties": {
+        "status": { "$ref": "#/$defs/check_status" },
+        "events": { "$ref": "#/$defs/nullable_uint64" },
+        "processes": { "$ref": "#/$defs/nullable_uint64" }
+      }
+    },
+    "completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "capture", "parse", "reasons"],
+      "properties": {
+        "status": { "enum": ["complete", "partial", "unknown", "not_checked"] },
+        "capture": { "enum": ["complete", "partial", "unknown", null] },
+        "parse": { "enum": ["complete", "partial", null] },
+        "reasons": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "basis", "note"],
+      "properties": {
+        "status": { "const": "not_established" },
+        "basis": { "const": "unkeyed_sha256_manifest" },
+        "note": { "type": "string" }
+      }
+    },
+    "errors_total": { "$ref": "#/$defs/uint64" },
+    "errors": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": { "$ref": "#/$defs/error" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "pass" } } },
+      "then": {
+        "properties": {
+          "integrity": { "properties": { "status": { "const": "pass" } } },
+          "structure": { "properties": { "status": { "const": "pass" } } },
+          "errors_total": { "const": 0 },
+          "errors": { "maxItems": 0 }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "uint64": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+    "nullable_uint64": { "anyOf": [{ "$ref": "#/$defs/uint64" }, { "type": "null" }] },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "check_status": { "enum": ["pass", "fail", "not_checked"] },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "message", "location"],
+      "properties": {
+        "class": {
+          "enum": [
+            "unreadable_input",
+            "missing_manifest",
+            "malformed_manifest",
+            "unsupported_manifest_version",
+            "malformed_evidence",
+            "unsupported_evidence_version",
+            "hash_mismatch",
+            "length_mismatch",
+            "schema_violation",
+            "duplicate_event_id",
+            "duplicate_process_id",
+            "dangling_reference",
+            "foreign_reference",
+            "inconsistent_metadata"
+          ]
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "location": {
+          "description": "JSON pointer into the evidence (`/events/3/process`), `manifest:` plus a JSON pointer into the manifest, or null.",
+          "type": ["string", "null"],
+          "pattern": "^(manifest:)?(/.*)?$"
+        }
+      }
+    }
+  }
+}

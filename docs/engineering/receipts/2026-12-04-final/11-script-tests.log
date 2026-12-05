@@ -1,0 +1,48 @@
+# gate: 11-script-tests
+# tree: cb0a379544c94bb072650eabf98d6863af07da61
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: python3 -I -B -m unittest discover -s scripts/tests -t scripts/tests -v
+# exit: 0
+# seconds: 3
+
+test_home_at_root_does_not_flag_clean_binaries (test_supply_chain.BuildReleaseTest.test_home_at_root_does_not_flag_clean_binaries) ... ok
+test_real_host_path_is_still_flagged (test_supply_chain.BuildReleaseTest.test_real_host_path_is_still_flagged) ... ok
+test_relative_target_dir_checks_what_cargo_built (test_supply_chain.BuildReleaseTest.test_relative_target_dir_checks_what_cargo_built) ... ok
+test_bad_finding_ids_are_rejected_without_a_bulk_body (test_supply_chain.CheckExportTest.test_bad_finding_ids_are_rejected_without_a_bulk_body) ... ok
+test_bulk_streams_records_in_order (test_supply_chain.CheckExportTest.test_bulk_streams_records_in_order) ... ok
+test_existing_bulk_output_is_never_overwritten (test_supply_chain.CheckExportTest.test_existing_bulk_output_is_never_overwritten) ... ok
+test_records_are_not_kept_in_memory (test_supply_chain.CheckExportTest.test_records_are_not_kept_in_memory) ... ok
+test_valid_finding_ids_pass (test_supply_chain.CheckExportTest.test_valid_finding_ids_pass) ... ok
+test_root_prefix_is_skipped_with_a_note (test_supply_chain.ForbidPathTest.test_root_prefix_is_skipped_with_a_note) ... ok
+test_short_checkout_prefix_matches_only_whole_paths (test_supply_chain.ForbidPathTest.test_short_checkout_prefix_matches_only_whole_paths) ... ok
+test_declared_dual_license_files_are_accepted (test_supply_chain.LicenseTest.test_declared_dual_license_files_are_accepted) ... ok
+test_empty_license_is_refused (test_supply_chain.LicenseTest.test_empty_license_is_refused) ... ok
+test_license_todo_is_not_a_license (test_supply_chain.LicenseTest.test_license_todo_is_not_a_license) ... ok
+test_license_todo_is_not_a_license_even_when_declared (test_supply_chain.LicenseTest.test_license_todo_is_not_a_license_even_when_declared) ... ok
+test_license_without_declaration_is_refused (test_supply_chain.LicenseTest.test_license_without_declaration_is_refused) ... ok
+test_undeclared_license_id_is_ignored (test_supply_chain.LicenseTest.test_undeclared_license_id_is_ignored) ... ok
+test_workflow_reads_licensed_from_the_receipt (test_supply_chain.LicenseTest.test_workflow_reads_licensed_from_the_receipt) ... ok
+test_only_the_gate_sleepers_are_selected (test_supply_chain.LiveGateSleepersTest.test_only_the_gate_sleepers_are_selected) ... ok
+test_truncated_archive_and_minimal_receipt (test_supply_chain.MalformedInputTest.test_truncated_archive_and_minimal_receipt) ... ok
+test_bench_privacy_check_flags_the_cli_path (test_supply_chain.ResearchTest.test_bench_privacy_check_flags_the_cli_path) ... ok
+test_lab_creates_a_missing_work_directory (test_supply_chain.ResearchTest.test_lab_creates_a_missing_work_directory) ... ok
+test_lab_refuses_a_work_path_that_is_a_file (test_supply_chain.ResearchTest.test_lab_refuses_a_work_path_that_is_a_file) ... ok
+test_lab_sanitizer_reports_a_leftover_cli_path (test_supply_chain.ResearchTest.test_lab_sanitizer_reports_a_leftover_cli_path) ... ok
+test_copyright_notice_is_parsed (test_supply_chain.RustStdTest.test_copyright_notice_is_parsed) ... ok
+test_sbom_gets_the_toolchain_components (test_supply_chain.RustStdTest.test_sbom_gets_the_toolchain_components) ... ok
+test_third_party_text_has_the_standard_library_part (test_supply_chain.RustStdTest.test_third_party_text_has_the_standard_library_part) ... ok
+test_tracked_files_scan_clean (test_supply_chain.SourceScanTest.test_tracked_files_scan_clean) ... ok
+test_clean_tree_is_accepted (test_supply_chain.SourceTreeTest.test_clean_tree_is_accepted) ... ok
+test_unknown_tree_is_a_usage_error (test_supply_chain.SourceTreeTest.test_unknown_tree_is_a_usage_error) ... ok
+test_unstaged_edit_is_refused (test_supply_chain.SourceTreeTest.test_unstaged_edit_is_refused) ... ok
+test_untracked_glob_match_is_refused (test_supply_chain.SourceTreeTest.test_untracked_glob_match_is_refused) ... ok
+test_untracked_source_file_is_refused (test_supply_chain.SourceTreeTest.test_untracked_source_file_is_refused) ... ok
+test_cross_target_does_not_fall_back_to_the_host_build (test_supply_chain.TargetTest.test_cross_target_does_not_fall_back_to_the_host_build) ... ok
+test_dynamic_elf_is_not_a_musl_build (test_supply_chain.TargetTest.test_dynamic_elf_is_not_a_musl_build) ... ok
+test_live_gate_has_no_needs (test_supply_chain.WorkflowTest.test_live_gate_has_no_needs) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 2.427s
+
+OK
