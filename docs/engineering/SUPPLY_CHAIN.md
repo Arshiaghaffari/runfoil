@@ -61,7 +61,7 @@ in `docs/engineering/receipts/2026-12-05-licensed/`.
 
 The CI workflow ran on GitHub-hosted `ubuntu-24.04` x86_64 runners for the first time on
 2026-12-05, from the GitHub repository (private at the time). Code tree
-`df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `852e272`, `Cargo.lock` unchanged,
+`df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `3b91f4b`, `Cargo.lock` unchanged,
 `57752efc…`); gate rows 63 to 81 in
 [VERIFICATION.md](VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05);
 receipts in `docs/engineering/receipts/2026-12-05-linux-pass/`.
@@ -477,7 +477,9 @@ builds its own binary with `scripts/build-release.sh` and runs the gate on it.
   `runfoil-acceptance`) only. It falls back to `TARGET-DIR/release` only when no target is
   given or the target is the host. A `-musl` ELF must be static (no program interpreter).
 
-**Status: runs on GitHub-hosted runners since 2026-12-05** (run 47531918371 passed every
+**Status: runs on GitHub-hosted runners since 2026-12-05** (run 47557962530 of the public
+repository passed every job, fuzzing included; before it, run 47531918371 of the
+pre-publication copy passed every
 job; [Linux and reproducibility pass](#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
 Before that it was checked locally only. Ruby's Psych 3.1.0 parsed the
 YAML. A standard-library script then checked: top-level permissions, the triggers, no

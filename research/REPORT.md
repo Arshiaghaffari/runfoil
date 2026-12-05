@@ -1016,7 +1016,7 @@ External:
 After this report was written, the CI workflow (`.github/workflows/ci.yml`) ran on
 GitHub-hosted `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws, 2
 cores, strace 6.8, Yama `ptrace_scope` 1, rustc 1.99.1). The final run, 47531918371 on
-commit `852e272` (code tree `df34bc29`), passed every job. That tree is later than the tree
+commit `3b91f4b` (code tree `df34bc29`), passed every job. That tree is later than the tree
 `40ad6552` evaluated above, and the Linux binaries are not the binary of section 6.2, so
 these results add to sections 1 to 12 and do not replace their numbers. The full record is
 [VERIFICATION.md](../docs/engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05); the
@@ -1033,8 +1033,11 @@ numbers below are copied from it and from the committed result files.
 | Live tracing overhead | `shell-io-loop` (20,000 iterations): 0.085 s direct, 7.593 s under `runfoil capture` (×89.5); the tracer's wall time was 2.152 s for 160,111 events, the rest is importing the trace and writing the bundle. `shell-exec-loop` (300 iterations): 0.090 s direct, 0.799 s captured (×8.85) | [summary.md](bench/results-linux-ci/summary.md#live-tracing-overhead) |
 | Reproducibility | The Linux binaries were byte-identical across three independent runner jobs. The same target built on macOS is not byte-identical to the Linux build | VERIFICATION.md |
 | Fuzzing (run 47552079047, later the same day) | 6 targets, 300 s each, AddressSanitizer: 14,904,806 executions, 0 crashes, 0 timeouts; every committed seed and regression input replayed with exit 0. The same run repeated every other job with the results above | VERIFICATION.md, row 82 |
+| Public repository (run 47557962530) | Every job repeated on the same code, fuzzing included: 1145 tests passed, both archives 10 of 10 smoke steps, live gate 27 of 27, lab 15 of 15, 27,822,582 fuzzing executions with 0 crashes | VERIFICATION.md, row 86 |
 
-The runner is a shared 2-core virtual machine, so the timings are indicative only and not
-comparable with section 10. Still not evaluated: Linux arm64; other distributions, kernels,
+Runs 47531918371 and 47552079047 ran in the repository's pre-publication copy; their logs
+are not public, and the committed receipts hold their result lines. The runner is a shared
+2-core virtual machine, so the timings are indicative only and not comparable with
+section 10. Still not evaluated: Linux arm64; other distributions, kernels,
 containers and seccomp, AppArmor or SELinux restrictions; traces recorded from real
 applications; real incidents; cold starts.

@@ -65,7 +65,7 @@ runner.
 
 This was superseded on 2026-12-05, after the review: the CI workflow ran on GitHub-hosted
 `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws, strace 6.8, Yama
-`ptrace_scope` 1; run 47531918371 passed every job). The test suite, including the
+`ptrace_scope` 1; run 47557962530 of the public repository passed every job). The test suite, including the
 Linux-only tests, passed there (1145 tests), and `scripts/live-gate.sh` passed 27 of 27
 checks with a binary built in CI and with the binary of each Linux archive
 ([VERIFICATION.md](../engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
@@ -554,7 +554,9 @@ Details: [SUPPLY_CHAIN.md](../engineering/SUPPLY_CHAIN.md).
   tests; the public repository URL. The commit messages, author and committer identities
   (the maintainer's GitHub no-reply address, GitHub for merge commits, and `Co-Authored-By`
   trailers naming the AI agent) and the texts of the two pull requests contain no private
-  data. No credential was ever committed, so none needs to be revoked.
+  data. No credential was ever committed, so none needs to be revoked. The public repository was then created
+  from this history, rewritten in commit metadata only: every tree is unchanged
+  ([VERIFICATION.md](../engineering/VERIFICATION.md#public-repository-2026-12-05)).
 * **Extracted archive.** The scan of the extracted release archive is recorded by the
   archive smoke test (`scripts/smoke-archive.sh`).
 
@@ -616,8 +618,9 @@ signalled. Later agents were instructed never to signal a PID they did not spawn
 3. Done on 2026-12-05: `scripts/live-gate.sh` and the archive smoke test ran on
    GitHub-hosted `ubuntu-24.04` x86_64 runners, with both licensed Linux archives
    ([VERIFICATION.md](../engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
-4. Done on 2026-12-05: CI ran on GitHub-hosted runners for the first time (run 47531918371
-   passed every job); both action pins match their upstream tags
+4. Done on 2026-12-05: CI ran on GitHub-hosted runners for the first time (run 47531918371,
+   in the repository's pre-publication copy, passed every job; run 47557962530 of the public
+   repository repeated every job, fuzzing included); both action pins match their upstream tags
    ([SUPPLY_CHAIN.md](../engineering/SUPPLY_CHAIN.md)).
 5. Published as they stand in 0.1.0 (2026-12-05): `runfoil-redact/1` and
    `runfoil-capture-id/1` ship in the `v0.1.0` release as the first published definitions,

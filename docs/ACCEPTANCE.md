@@ -378,7 +378,7 @@ outside the repository (not an archive built by `scripts/package.sh`), also prin
 it is not recorded here; each report prints it.
 
 On 2026-12-05 the runner also ran on Linux, in the CI workflow on GitHub-hosted
-`ubuntu-24.04` x86_64 runners (run 47531918371): the archive smoke test ran the command under
+`ubuntu-24.04` x86_64 runners (run 47557962530): the archive smoke test ran the command under
 "From an extracted archive" with the `bin/runfoil` extracted from the licensed
 `x86_64-unknown-linux-gnu` and `x86_64-unknown-linux-musl` archives, and each run reported
 61 passed, 0 failed

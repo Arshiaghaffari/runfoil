@@ -137,7 +137,7 @@ and cites event IDs. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
 
 | Platform | Status in 0.1.0 |
 | --- | --- |
-| Linux x86_64 | **Primary target.** Built and tested by the CI workflow (`.github/workflows/ci.yml`) on GitHub-hosted `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws): `x86_64-unknown-linux-gnu` and static `x86_64-unknown-linux-musl` builds, 1145 tests passed, and both licensed archives passed the archive smoke test, including offline acceptance and this README's quickstart with the extracted binary (run 47531918371, 2026-12-05; [record](docs/engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)). Other distributions and kernels are not tested. |
+| Linux x86_64 | **Primary target.** Built and tested by the CI workflow (`.github/workflows/ci.yml`) on GitHub-hosted `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws): `x86_64-unknown-linux-gnu` and static `x86_64-unknown-linux-musl` builds, 1145 tests passed, and both licensed archives passed the archive smoke test, including offline acceptance and this README's quickstart with the extracted binary (run 47557962530, 2026-12-05; [record](docs/engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)). Other distributions and kernels are not tested. |
 | Linux live capture (`runfoil capture`) | Implemented. The live gate `scripts/live-gate.sh` passed 27 of 27 checks against strace 6.8 on the same runners (Yama `ptrace_scope` 1), with a binary built in CI and with the `bin/runfoil` of each Linux archive. Containers and seccomp, AppArmor or SELinux restrictions are not tested. The test suite also exercises capture with fake tracers (small POSIX `sh` scripts). |
 | macOS arm64 | Built and executed locally: test suite, offline import, verification and analysis. `runfoil doctor` reports live capture as `UNAVAILABLE`, and `runfoil capture` exits 5 with `error[tracer_not_found]`. |
 | Anything else (Linux aarch64, other Unix systems, Windows) | Not built and not tested. |
@@ -545,14 +545,14 @@ gate that was not run.
 
 | Gate | Result | Where |
 | --- | --- | --- |
-| Tests (Rust 1.99.1 and MSRV 1.88.0) | 1145 passed, 0 failed, 0 ignored, each | Linux x86_64, CI [run 47531918371](https://github.com/Arshiaghaffari/runfoil/actions/runs/47531918371) |
-| Line coverage | 95.51 % (regions 95.12 %, functions 93.77 %) | same run |
+| Tests (Rust 1.99.1 and MSRV 1.88.0) | 1145 passed, 0 failed, 0 ignored, each | Linux x86_64, CI [run 47557962530](https://github.com/Arshiaghaffari/runfoil/actions/runs/47557962530) |
+| Line coverage | 95.54 % (regions 95.16 %, functions 93.82 %) | same run |
 | Release archives (`gnu`, static `musl`) | archive smoke test 10 of 10 steps each, including 61 of 61 acceptance checks and this README's quickstart | same run |
 | Live capture gate | 27 of 27 checks with each archive's `bin/runfoil` (strace 6.8, `ptrace_scope` 1) | same run |
 | Lab | 15 of 15 synthetic scenarios pass | same run, and macOS arm64 |
 | `cargo audit`, `cargo deny`, SBOM | no warning; advisories, bans, licenses, sources ok; CycloneDX valid | same run |
 | Secret scan | 0 findings in tracked files and in every commit of the history | CI `source-scan`, [SECURITY_REVIEW.md](docs/security/SECURITY_REVIEW.md#6-secret-and-history-scan) |
-| Fuzzing (AddressSanitizer) | 6 targets: 14,904,806 executions at 300 s each on Linux CI, 8,495,389 at 120 s each on macOS; 0 crashes, 0 timeouts | CI [run 47552079047](https://github.com/Arshiaghaffari/runfoil/actions/runs/47552079047), [VERIFICATION.md](docs/engineering/VERIFICATION.md) rows 25 and 82 |
+| Fuzzing (AddressSanitizer) | 6 targets: 27,822,582 executions at 300 s each on Linux CI, 8,495,389 at 120 s each on macOS; 0 crashes, 0 timeouts | same run, [VERIFICATION.md](docs/engineering/VERIFICATION.md) rows 25 and 86 |
 | Security review | 155 findings; no critical, high or medium finding open | [SECURITY_REVIEW.md](docs/security/SECURITY_REVIEW.md#2-summary) |
 | macOS arm64 | 1143 tests, acceptance 61 of 61, binaries byte-identical across build directories | local, [VERIFICATION.md](docs/engineering/VERIFICATION.md) rows 63 to 67 |
 

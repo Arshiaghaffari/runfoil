@@ -14,7 +14,7 @@ completions and the extra requirements of live capture.
 
 | Platform | Status in 0.1.0 |
 | --- | --- |
-| Linux x86_64 | Primary target. Built (`x86_64-unknown-linux-gnu` and static `x86_64-unknown-linux-musl`) and tested by the CI workflow (`.github/workflows/ci.yml`) on GitHub-hosted `ubuntu-24.04` x86_64 runners: 1145 tests passed, and both licensed archives passed the archive smoke test (run 47531918371, 2026-12-05; [record](engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)). Other distributions and kernels are not tested. |
+| Linux x86_64 | Primary target. Built (`x86_64-unknown-linux-gnu` and static `x86_64-unknown-linux-musl`) and tested by the CI workflow (`.github/workflows/ci.yml`) on GitHub-hosted `ubuntu-24.04` x86_64 runners: 1145 tests passed, and both licensed archives passed the archive smoke test (run 47557962530, 2026-12-05; [record](engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)). Other distributions and kernels are not tested. |
 | Linux live capture | Implemented. `scripts/live-gate.sh` passed 27 of 27 checks against strace 6.8 on those runners (Yama `ptrace_scope` 1), with the binary of each Linux archive. Containers and seccomp, AppArmor or SELinux restrictions are not tested. |
 | macOS arm64 | Built and executed for offline import, verification and analysis. Live capture is unavailable (`runfoil doctor` says so; `runfoil capture` exits 5). |
 | Other platforms | Not built and not tested. |

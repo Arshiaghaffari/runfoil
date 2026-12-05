@@ -10,7 +10,7 @@ tracer is available, the harness also measures the overhead of live tracing.
 | `run-bench.sh` | Entry point: a bash wrapper that runs `run_bench.py` with `python3 -I`. |
 | `run_bench.py` | The harness. It needs Python 3.8 or newer and uses only the standard library. |
 | `results/` | The release-candidate run (tree `40ad6552…`, binary sha256 `22466cbb…`) on the development host with no other builds, tests or fuzzing running. These are the numbers to quote for this host. |
-| `results-linux-ci/` | A `--quick` run with live tracing overhead on a GitHub-hosted `ubuntu-24.04` x86_64 runner, made by CI run 47531918371 (code tree `df34bc29…`, static `x86_64-unknown-linux-musl` binary, sha256 `85e4e162…`). Shared 2-core runner: indicative numbers only. |
+| `results-linux-ci/` | A `--quick` run with live tracing overhead on a GitHub-hosted `ubuntu-24.04` x86_64 runner, made by CI run 47531918371 (a run of the repository's pre-publication copy, whose logs are not public; see `docs/engineering/VERIFICATION.md`, Public repository; code tree `df34bc29…`, static `x86_64-unknown-linux-musl` binary, sha256 `85e4e162…`). Shared 2-core runner: indicative numbers only. |
 | `results-provisional/` | One full run on the development host. It is labelled **PROVISIONAL** because the host was shared with other work, so these are not reference numbers. |
 
 ## Running it
@@ -290,7 +290,7 @@ research/bench/run-bench.sh --cli "$HOME/.cache/runfoil/target-final/release/run
 ## Linux CI results (GitHub-hosted runner, quick)
 
 `results-linux-ci/` holds a `--quick` run (10 000-line datasets, 1 warm-up and 3 measured
-runs) made on 2026-12-05 by CI run 47531918371 (commit `852e272`, code tree `df34bc29…`) on a
+runs) made on 2026-12-05 by CI run 47531918371 (commit `3b91f4b`, code tree `df34bc29…`) on a
 GitHub-hosted `ubuntu-24.04` x86_64 runner (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws, 2
 cores, strace 6.8), with the static `x86_64-unknown-linux-musl` `runfoil` built in that run
 (sha256 `85e4e162…`). The runner is a shared virtual machine, so the timings are indicative

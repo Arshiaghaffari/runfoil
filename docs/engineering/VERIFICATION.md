@@ -3,7 +3,7 @@
 ## Checkpoint (top)
 
 - **State:** release 0.1.0 prepared on branch `release/0.1.0` and merged into `main`. Code
-  tree `df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `852e272`): every
+  tree `df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `3b91f4b`): every
   local gate passes on macOS arm64, and the CI workflow passes every job on GitHub-hosted
   Linux x86_64 runners (run 47531918371), including the live capture gate with the binaries
   from both licensed Linux archives
@@ -18,13 +18,15 @@
   GitHub's private vulnerability reporting (`SECURITY.md`); feedback through GitHub issues
   and Discussions. Still open: a contact for conduct reports in `CODE_OF_CONDUCT.md`.
 - **Publication pass:** history audit, CI fuzzing on Linux and a full CI repeat (rows 82 to
-  85): all pass.
+  85): all pass. The repository was then recreated for publication with unchanged trees, and
+  run 47557962530 of the public repository repeated every gate (row 86,
+  [Public repository](#public-repository-2026-12-05)).
 - **Next exact step:** the release procedure in `docs/engineering/RELEASING.md` (in the
   source repository; not packed into the archives).
 
 Tested-source identity is recorded as the Git tree hash of the working tree
 (`git add -A && git write-tree`); for commits it equals `git rev-parse COMMIT^{tree}`. The
-first commit (`15eefbb`, tree `44c0e159`) was made on 2026-12-05; rows 1 to 62 predate it. `<repo>` is the session working directory; `$HOME`-relative build directories
+first commit (`35c3d70`, tree `44c0e159`) was made on 2026-12-05; rows 1 to 62 predate it. `<repo>` is the session working directory; `$HOME`-relative build directories
 keep build output out of the synced folder. Receipts are sanitized: `<repo>` replaces the
 checkout path, `~` the home directory.
 
@@ -32,7 +34,7 @@ checkout path, `~` the home directory.
 
 | Item | Value |
 | --- | --- |
-| Code tree of the Linux pass (2026-12-05, rows 63 to 81) | `df34bc29b7edcdaf17435e2810ec2108c8ae4611`, commit `852e272` on `release/0.1.0`. Differs from the packaged tree `9debddc2` in code paths by the inode-reuse fixes in the tests of `crates/runfoil-core/src/io.rs` and `crates/runfoil-evidence/src/bundle.rs` (documentation comments and test code only), `scripts/live-gate.sh` (default signal actions for the background captures), `scripts/build-release.sh` (`-oso_prefix` for Apple targets) and `.github/workflows/ci.yml`. |
+| Code tree of the Linux pass (2026-12-05, rows 63 to 81) | `df34bc29b7edcdaf17435e2810ec2108c8ae4611`, commit `3b91f4b` on `release/0.1.0`. Differs from the packaged tree `9debddc2` in code paths by the inode-reuse fixes in the tests of `crates/runfoil-core/src/io.rs` and `crates/runfoil-evidence/src/bundle.rs` (documentation comments and test code only), `scripts/live-gate.sh` (default signal actions for the background captures), `scripts/build-release.sh` (`-oso_prefix` for Apple targets) and `.github/workflows/ci.yml`. |
 | Licensed code tree (2026-12-05, rows 41 to 54) | `afbb92bcaa53398361a114bab13968e8eafa9a68`. Differs from `40ad6552` in code paths only by the license declaration (one line in each of the 11 Rust manifests), `deny.toml` (workspace crates license-checked), the CI packaging step, the supplied texts in `packaging/third-party-licenses/`, the notice-file header in `packaging/runfoil_archive.py` (names supplied components; one new script test), and a comment and an output label in `scripts/sbom.sh` and `packaging/sbom_check.py`. |
 | Code tree of the release candidate (2026-12-04, rows 7 to 29) | `40ad6552a68b6aefc44de41b0d2fffccd8f9360f` |
 | What changed after `40ad6552` (2026-12-04 packaging) | records only: this file, `docs/security/SECURITY_REVIEW.md`, `docs/engineering/{MEASUREMENTS,SUPPLY_CHAIN}.md`, `research/` results, reports and READMEs, `research/lab/run_lab.py` (a `--quiet-host` flag that changes only the timing note text). `git diff --stat 40ad6552 <packaged tree> -- crates schemas fixtures Cargo.toml Cargo.lock rust-toolchain.toml fuzz scripts packaging` is empty. |
@@ -151,7 +153,7 @@ static `x86_64-unknown-linux-musl` archive and runs the Linux gates of this reco
 binaries extracted from both archives; and `scripts/build-release.sh` passes `-oso_prefix`
 to the Apple linker, which makes the macOS binaries independent of the build directory.
 
-The code tree of this pass is `df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `852e272`,
+The code tree of this pass is `df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `3b91f4b`,
 `Cargo.lock` unchanged, SHA-256 `57752efc…`). Local receipts (same format as rows 7 to 20)
 are in `docs/engineering/receipts/2026-12-05-linux-pass/local/`; the CI receipts there
 (`ci-<run id>/`) hold the result lines of each job log, without timestamps.
@@ -195,7 +197,7 @@ public GitHub release, from the tree recorded with the release.
 Before the repository was made public, the maintainer asked for a final publication pass:
 an audit of the whole history, the CI fuzz job on Linux (which runs only on the weekly
 schedule or on manual dispatch, and had not run on GitHub before), and the documentation for
-the public release. Run 47552079047 was dispatched manually on commit `671217d` of
+the public release. Run 47552079047 was dispatched manually on commit `81be770` of
 `release/0.1.0` (tree `9b8b3e44`) with `fuzz_seconds=300`, so it also repeated every other
 job. Against the Linux pass tree `df34bc29`, that commit changes in code paths only comments
 in `.github/workflows/ci.yml` and the text of `packaging/RELEASE_NOTES.md.in` (the archive's
@@ -206,7 +208,7 @@ are in `docs/engineering/receipts/2026-12-05-publication/ci-47552079047/`.
 | # | Gate | Where | Expected | Actual | Status | Receipt |
 | --- | --- | --- | --- | --- | --- | --- |
 | 82 | CI fuzzing on Linux | run 47552079047, job `fuzz`: `nightly-2026-12-03` (rustc 1.102.0-nightly `064405c5f`), cargo-fuzz 0.13.2, AddressSanitizer build, 300 s per target (`-rss_limit_mb=2048`) | no crash, every replay exits 0 | fuzz library tests 10 passed; every committed seed and regression input replayed (83 runs over 7 corpora), all exit 0; executions per target: `baseline_parse` 4,894,389, `evidence_parse` 181,571, `fingerprint_parse` 9,737,160, `manifest_parse` 75,067, `pipeline` 8,653, `strace_import` 7,966; **14,904,806 in total, 0 crashes, 0 timeouts, 0 out-of-memory** | PASS | `ci-47552079047/fuzz.log` |
-| 83 | CI: every other job on commit `671217d` | run 47552079047 | all pass | tests 1145 passed, 0 failed with 1.99.1 and with the MSRV 1.88.0; coverage lines 95.52 %, regions 95.12 %, functions 93.80 %; `gnu` binaries `a1f246ab…`/`12ad2445…` and `musl` binaries `85e4e162…`/`9796b3c3…`, byte-identical to row 80; both archives 10 of 10 smoke steps with acceptance 61 passed, 0 failed; live gate 27 of 27 with the job-built binary and with each archive's binary; lab 15 pass, 0 fail, 0 blocked; audit (1617 advisories, 142 crates) and deny ok; secret scan 0 findings; 36 script tests OK; 762 links, 0 broken | PASS | `ci-47552079047/*.log` |
+| 83 | CI: every other job on commit `81be770` | run 47552079047 | all pass | tests 1145 passed, 0 failed with 1.99.1 and with the MSRV 1.88.0; coverage lines 95.52 %, regions 95.12 %, functions 93.80 %; `gnu` binaries `a1f246ab…`/`12ad2445…` and `musl` binaries `85e4e162…`/`9796b3c3…`, byte-identical to row 80; both archives 10 of 10 smoke steps with acceptance 61 passed, 0 failed; live gate 27 of 27 with the job-built binary and with each archive's binary; lab 15 pass, 0 fail, 0 blocked; audit (1617 advisories, 142 crates) and deny ok; secret scan 0 findings; 36 script tests OK; 762 links, 0 broken | PASS | `ci-47552079047/*.log` |
 | 84 | History audit before publication | this host, every commit of every branch (8 commits; `main`, `release/0.1.0`; no tags) | 0 findings | each commit tree: `scripts/secret-scan.py` with the allowlist and the maintainer's private e-mail address and the host names as forbidden literals, 0 findings; a pattern pass over all 542 distinct files found only synthetic or public values; commit messages, identities and pull request texts clean; nothing to revoke | PASS | [SECURITY_REVIEW.md](../security/SECURITY_REVIEW.md#6-secret-and-history-scan) |
 | 85 | Install commands of README and INSTALLATION | this host, the `aarch64-apple-darwin` archive of tree `9b8b3e44` | as documented | checksum file verifies; the archive unpacks to `runfoil-0.1.0-<target>/`; `bin/runfoil version` prints 0.1.0; `bin/runfoil-acceptance` 61 passed, 0 failed | PASS | none (the commands are in [INSTALLATION.md](../INSTALLATION.md#download-a-release-archive)) |
 
@@ -218,6 +220,36 @@ in the earlier run's receipt.
 The verdict of the Linux pass stands for the publication commit: **LOCAL CANDIDATE
 VERIFIED**. The CI runs of the release commit itself, and the digests of the published
 archives, are recorded with the release, outside this file.
+
+### Public repository (2026-12-05)
+
+Before publication the repository was recreated. Its history was rewritten in commit
+metadata only, the earlier copy was kept private, and the rewritten history was pushed to a
+new public repository at the same address. Every tree, and with it every source identity
+in this file, is unchanged; the commit IDs changed:
+
+| Earlier commit | Public commit | Tree |
+| --- | --- | --- |
+| `15eefbb` | `35c3d70` | `44c0e159` |
+| `b0cc0db` | `8f83a20` | `21e762b4` |
+| `8024f4b` | `a46f9c0` | `d821340f` |
+| `10295d3` | `4edb5f0` | `acd9cd7e` |
+| `852e272` | `3b91f4b` | `df34bc29` |
+| `619eb67` | `4234074` | `6036fab5` |
+| `f8f6a50` | `b5bd6d4` | `6036fab5` |
+| `671217d` | `81be770` | `9b8b3e44` |
+| `2c675e4` | `4c71df5` | `91144429` |
+
+The documents use the public commit IDs; the CI receipts keep the IDs that their runs
+reported. The CI runs named in rows 68 to 83 (47528652751 to 47552079047) ran in the
+earlier copy: their logs are not public, and the receipts under `docs/engineering/receipts/`
+hold their result lines. Run 47557962530 of the public repository repeated every gate,
+fuzzing included, on commit `4c71df5` (tree `91144429`; the code paths are those of row 82).
+Receipts: `docs/engineering/receipts/2026-12-05-publication/ci-47557962530/`.
+
+| # | Gate | Where | Expected | Actual | Status | Receipt |
+| --- | --- | --- | --- | --- | --- | --- |
+| 86 | Public repository: every CI job, fuzzing included | run 47557962530 (manual dispatch, `fuzz_seconds=300`) | all pass | tests 1145 passed, 0 failed with 1.99.1 and with the MSRV 1.88.0; coverage lines 95.54 %, regions 95.16 %, functions 93.82 %; `gnu` binaries `a1f246ab…`/`12ad2445…` and `musl` binaries `85e4e162…`/`9796b3c3…`, byte-identical to rows 80 and 83; both archives 10 of 10 smoke steps with acceptance 61 passed, 0 failed; live gate 27 of 27 with the job-built binary and with each archive's binary; lab 15 pass, 0 fail, 0 blocked; audit (1617 advisories, 142 crates) and deny ok; SBOM `runfoil` 66 components; secret scan 549 files, 0 findings; 36 script tests OK; 824 links, 0 broken; fuzzing 6 targets × 300 s: `baseline_parse` 8,906,801, `evidence_parse` 399,080, `fingerprint_parse` 18,335,677, `manifest_parse` 148,796, `pipeline` 16,467, `strace_import` 15,761 executions, **27,822,582 in total, 0 crashes, 0 timeouts, 0 out-of-memory**, every committed seed and regression input replayed (83 runs) with exit 0 | PASS | `ci-47557962530/*.log` |
 
 ## Release gates
 

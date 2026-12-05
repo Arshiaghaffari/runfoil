@@ -129,28 +129,28 @@ byte for byte on the same kind of build host ([RELEASING.md](docs/engineering/RE
 ### 5.1 Tests and CI (Linux x86_64, primary target)
 
 GitHub-hosted `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, strace 6.8, Yama
-`ptrace_scope` 1). Run [47531918371](https://github.com/Arshiaghaffari/runfoil/actions/runs/47531918371)
-on code tree `df34bc29`, rows 68 to 80 of
-[VERIFICATION.md](docs/engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05):
+`ptrace_scope` 1). Run [47557962530](https://github.com/Arshiaghaffari/runfoil/actions/runs/47557962530) of the public repository, on commit
+`4c71df5` (tree `91144429`, the same code as tree `df34bc29`), row 86 of
+[VERIFICATION.md](docs/engineering/VERIFICATION.md#public-repository-2026-12-05); rows 68 to 83 record the same gates
+in earlier runs:
 
 | Gate | Result |
 | --- | --- |
 | Tests, Rust 1.99.1 | 70 test targets, 1145 passed, 0 failed, 0 ignored |
 | Tests, MSRV 1.88.0 | 1145 passed, 0 failed |
-| Coverage (`cargo llvm-cov`) | lines 95.51 %, regions 95.12 %, functions 93.77 % |
+| Coverage (`cargo llvm-cov`) | lines 95.54 %, regions 95.16 %, functions 93.82 % |
 | `cargo audit`, `cargo deny` | 1617 advisories checked, 142 crates, no warning; advisories, bans, licenses and sources ok |
 | SBOM (CycloneDX) | valid; `runfoil` 66 components, `runfoil-acceptance` 95; every component licensed |
 | Secret scan of tracked files | 0 findings |
 | Archives (`x86_64-unknown-linux-gnu`, static `x86_64-unknown-linux-musl`) | archive smoke test 10 of 10 steps each, including offline acceptance (61 passed, 0 failed) and the README quickstart with the extracted binary |
 | Live capture gate | 27 of 27 checks, with a binary built in CI and with the `bin/runfoil` of each archive |
 | Lab (static binary) | 15 pass, 0 fail, 0 blocked |
-| Reproducibility | Linux binaries byte-identical across three independent runner jobs |
+| Fuzzing (AddressSanitizer, 6 targets, 300 s each) | 27,822,582 executions, 0 crashes, 0 timeouts; every committed seed and regression input replayed with exit 0 |
+| Reproducibility | Linux binaries byte-identical across independent runner jobs and runs |
 
-Fuzzing: CI run [47552079047](https://github.com/Arshiaghaffari/runfoil/actions/runs/47552079047) (manual dispatch on the release branch, which also repeated every
-other job with the same results) fuzzed all 6 targets for 300 s each with AddressSanitizer:
-14,904,806 executions, 0 crashes, 0 timeouts, and every committed seed and regression input
-replayed with exit 0 (row 82). Earlier, on macOS, 120 s per target gave 8,495,389
-executions and 0 crashes (row 25).
+Fuzzing: before the public run, a run of the same code gave 14,904,806 executions with no
+crash (row 82), and on macOS 120 s per target gave 8,495,389 executions with no crash
+(row 25).
 
 The release commit is tested again by the CI run of the `main` branch that built the
 published Linux archives; the release notes name that run.
