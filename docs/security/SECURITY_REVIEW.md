@@ -58,9 +58,19 @@ Status as of 2026-12-04, for the release-candidate tree recorded in
 
 ### Environment
 
-macOS 27.2 on arm64. There was no Linux host, no real strace and no root access. Linux-only
-code was compiled and clippy-checked for `x86_64-unknown-linux-musl` but never executed.
-The CI workflow has never run on a hosted runner.
+macOS 27.2 on arm64. During the review (up to 2026-12-04) there was no Linux host, no real
+strace and no root access. Linux-only code was compiled and clippy-checked for
+`x86_64-unknown-linux-musl` but not executed, and the CI workflow had not run on a hosted
+runner.
+
+This was superseded on 2026-12-05, after the review: the CI workflow ran on GitHub-hosted
+`ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws, strace 6.8, Yama
+`ptrace_scope` 1; run 47531918371 passed every job). The test suite, including the
+Linux-only tests, passed there (1145 tests), and `scripts/live-gate.sh` passed 27 of 27
+checks with a binary built in CI and with the binary of each Linux archive
+([VERIFICATION.md](../engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
+The findings below were assessed in the review environment; entries whose Linux status
+changed with these runs say so.
 
 ### Attribution
 
@@ -135,7 +145,7 @@ Residuals that became their own ID point to it.
 | ID | Severity | Affected paths | Status | Fix and regression evidence | Residual |
 | --- | --- | --- | --- | --- | --- |
 | FS-1 A FIFO at an input path hangs verify and every analysis command | medium (was high): indefinite hang, but only at a path the user names | `crates/runfoil-core/src/io.rs` | Fixed | Every reader uses `open_regular` and `read_bounded`. `special_files_are_refused_without_blocking`, `nonblocking_open_of_a_fifo_returns` | `import strace` reads pipes on purpose and blocks on a FIFO without a writer (documented) |
-| FS-2 Runfoil dying from an unhandled signal orphans the tracer and leaves a growing raw spool | medium: unsupervised tracing and raw trace on disk | `crates/runfoil-capture/src/group.rs`, `spool.rs` | Documented residual | `SIGQUIT` handled; Linux parent-death signal for the tracer; stale spools of dead Runfoil processes removed. `quit_signal_writes_partial_evidence_and_cleans_up`, `killed_runfoil_leaves_a_spool_that_the_next_capture_removes`, `stale_spools_of_dead_runfoil_processes_are_removed`, `tracer_dies_with_runfoil_on_linux` (Linux only, never run) | `SIGKILL` on non-Linux systems still orphans the tracer; Linux behaviour unverified; other fatal signals: V3-55 |
+| FS-2 Runfoil dying from an unhandled signal orphans the tracer and leaves a growing raw spool | medium: unsupervised tracing and raw trace on disk | `crates/runfoil-capture/src/group.rs`, `spool.rs` | Documented residual | `SIGQUIT` handled; Linux parent-death signal for the tracer; stale spools of dead Runfoil processes removed. `quit_signal_writes_partial_evidence_and_cleans_up`, `killed_runfoil_leaves_a_spool_that_the_next_capture_removes`, `stale_spools_of_dead_runfoil_processes_are_removed`, `tracer_dies_with_runfoil_on_linux` (Linux only; passed in CI on Linux on 2026-12-05) | `SIGKILL` on non-Linux systems still orphans the tracer; on Linux the live gate's `SIGKILL` case passed on GitHub-hosted runners (2026-12-05: the tracer died with Runfoil, no process was left, the next capture removed the stale spool); other fatal signals: V3-55 |
 | FS-3 Racing `--force` writers: the committing writer exits 0 with a stale manifest | low: verification fails closed | `crates/runfoil-evidence/src/bundle.rs` | Documented residual | Commit re-checks its own manifest and the evidence digest. `commit_detects_evidence_replaced_by_a_racing_writer`, `commit_succeeds_when_a_racing_writer_wrote_identical_bytes`, `concurrent_replace_writers_never_yield_a_mixed_passing_bundle` | No lock (the 1.88 MSRV has no `File::lock`, and unsafe `flock` is not allowed); a narrow window remains |
 | FS-4 Exclusive publication depends on hard links | low: every default write failed on exFAT and FAT | `crates/runfoil-core/src/io.rs` | Fixed | Exclusive-create copy fallback. `refuse_falls_back_when_hard_links_are_unsupported`, `fallback_concurrent_writers_single_winner`, `fallback_refuses_symlinks_at_the_destination`, `fallback_write_failure_removes_the_partial_destination` | The fallback is not atomic: an interruption can leave a prefix under the final name (documented) |
 | FS-5 Destination lookup errors treated as absent; long temporary names | low: evidence lost after the program ran | `crates/runfoil-core/src/io.rs`, `crates/runfoil-cli/src/output.rs` | Fixed | Lookup errors reported before work; temporary names fit 255 bytes. `long_destination_names_are_written`, `overlong_destination_name_reports_name_too_long`, `output_lookup_errors_are_reported_early` | None |
@@ -206,7 +216,7 @@ report that this page was missing is merged into FS-8.
 | V3-05 Limit-stop warning overstated the covered bytes | info (votes info and not a defect): wording | `crates/runfoil-cli/src/commands/import.rs` | Fixed (not re-checked by ID) | Wording corrected; unit test updated | Committed lab results still show the old wording |
 | V3-06 Spool swapped for a FIFO hangs capture | medium (votes medium and low): signals and `--timeout` ignored | `crates/runfoil-capture/src/spool.rs`, `run.rs` | Fixed | Non-blocking regular-file open; import reads the original spool. `spool_swapped_for_a_fifo_does_not_hang`, `import_reads_the_original_spool_whatever_replaces_its_path` | Signals after supervision ends are deferred (documented) |
 | V3-07 Destination precheck accepted trailing `/`, `/.` and non-UTF-8 names (also retest:fs 0, hunt-cli 0) | low | `crates/runfoil-cli/src/output.rs`, `crates/runfoil-evidence/src/bundle.rs` | Fixed | `destinations_must_end_in_a_utf8_file_name`, `import_refuses_paths_that_do_not_end_in_a_file_name`, `capture_refuses_paths_without_a_file_name_before_the_tracer_starts`; the bundle writer refuses them too | None |
-| V3-08 Signal handling overrode inherited `SIG_IGN` and the orphaned-group rule (also retest:fs 1) | low | `crates/runfoil-capture/src/group.rs`, `run.rs` | Fixed | `signals_ignored_at_startup_stay_ignored`, `suspend_is_discarded_in_an_orphaned_process_group` | Not run on Linux |
+| V3-08 Signal handling overrode inherited `SIG_IGN` and the orphaned-group rule (also retest:fs 1) | low | `crates/runfoil-capture/src/group.rs`, `run.rs` | Fixed | `signals_ignored_at_startup_stay_ignored`, `suspend_is_discarded_in_an_orphaned_process_group` | None; the tests also passed on Linux in CI (2026-12-05) |
 | V3-09 `--force` output could replace an input of the same command | info (votes low and info): needs `--force` on the user's own file | `crates/runfoil-cli/src/output.rs` | Fixed | Device and inode compared with every input. `an_output_may_not_replace_an_input`, `force_never_replaces_an_input` | Message wording: V4-21 |
 | V3-10 Literal path note reveals a home user name | medium: regression; user name despite `--redact-home` | `crates/runfoil-runtime/src/engine.rs`, `crates/runfoil-analysis/src/diagnosis/text.rs` | Partially fixed | A literal is kept only when it reveals no user name. `redact_home_drops_literal_of_relative_argument_with_unknown_base` | Alias paths: V4-01 |
 | V3-11 `--redact-home` treated `.`, `..` and empty components as the user name (also retest:privacy-a 3, privacy-b 0) | medium: name kept and path falsified | `crates/runfoil-core/src/redact.rs` | Fixed | `home_paths_follow_lexical_components` | An upper-case variant of the home prefix is not matched (documented) |
@@ -299,7 +309,7 @@ side note in the verifier's reproduction of V4-12. The wave 4 items are listed i
 | V4-16 Fallback wording contradicts itself ("succeeded" and "failed with EISCONN"; "this host" for a remote host) | info: wording | `crates/runfoil-analysis/src/diagnosis/failures.rs` | Open | None | The whole item |
 | V4-18 Two documentation lines tripped the secret scanner, failing the CI source scan and every `package.sh` run | high (verified): blocked CI and packaging | `docs/OUTPUTS.md`, `docs/PRIVACY.md`, `packaging/secret-scan-allowlist.txt` | Fixed | Reasoned allowlist entries; the tracked-file scan now reports 409 files, 0 findings, 282 allowlisted; `SourceScanTest` (Python) | None |
 | V4-20 Process task-list invariants not enforced by verify | info | `crates/runfoil-evidence/src/structure.rs`, `gate.rs` | Open | None | The whole item |
-| V4-22 `live-gate.sh` killed spool-path tracers without an ownership check | info | `scripts/live-gate.sh` | Fixed | `spool_tracers` requires `[ -O /proc/PID ]`; the header documents the second kill path | Not run on Linux |
+| V4-22 `live-gate.sh` killed spool-path tracers without an ownership check | info | `scripts/live-gate.sh` | Fixed | `spool_tracers` requires `[ -O /proc/PID ]`; the header documents the second kill path | None; `live-gate.sh` ran on Linux in CI (2026-12-05, 27 of 27 checks) |
 | V4-24 Set-ID or file-capability programs: capture neither detects nor documents that tracing suppresses elevation, and the diagnosis presents the resulting `EACCES` as the root cause | low | `crates/runfoil-capture/src/run.rs`, `tracer.rs`; RF-D003 text; `docs/CAPTURE.md` | Open | None | The whole item |
 | V4-25 JSONL export emits integers beyond the documented `long` range and beyond 2^53 (`duration_us` up to the u64 maximum) | low: silent corruption in consumers | `crates/runfoil-strace/src/line.rs`, `crates/runfoil-report/src/export.rs`, `docs/INTEGRATIONS.md` | Open | None | The whole item |
 | V4-26 One export record can exceed `check-export.py`'s 16 MiB line limit and the documented 1 MiB Splunk truncation when `--max-line-bytes` is raised (about 13x amplification) | low | `crates/runfoil-report/src/export.rs`, `crates/runfoil-cli/src/cli.rs`, `scripts/check-export.py` | Open | None | The whole item |
@@ -441,9 +451,10 @@ are not repeated here.
 * Escapes from cleanup and the process-group race: [THREAT_MODEL.md](THREAT_MODEL.md),
   section 6, "Escapes from capture cleanup"; [LIMITATIONS.md](../LIMITATIONS.md),
   section 9, "Escapes from cleanup" and "Process-group race".
-* Live capture has never run on Linux: [THREAT_MODEL.md](THREAT_MODEL.md), section 6,
-  "Unvalidated environments"; [LIMITATIONS.md](../LIMITATIONS.md), section 9, "Supported
-  only on Linux".
+* Live capture has run only on GitHub-hosted `ubuntu-24.04` x86_64 runners with strace 6.8
+  (the live gate, 2026-12-05): [THREAT_MODEL.md](THREAT_MODEL.md), section 6,
+  "Unvalidated environments"; [LIMITATIONS.md](../LIMITATIONS.md), section 1 and section 9,
+  "Supported only on Linux".
 
 ### Packaging
 
@@ -525,9 +536,10 @@ Details: [SUPPLY_CHAIN.md](../engineering/SUPPLY_CHAIN.md).
   forge tokens, JWTs, password assignments, URL user information, the dummy-marker rule,
   home paths, private host paths, raw strace lines and build caches. Every allowlist entry
   carries a reason.
-* **History.** The repository has no commits; source identity is recorded as Git tree
-  hashes. There is no history in which an earlier disclosure could sit, so none was
-  scanned.
+* **History.** At the time of this scan the repository had no commits; source identity
+  was recorded as Git tree hashes, and there was no history in which an earlier disclosure
+  could sit. The first commit (2026-12-05) was made from the scanned tree after the scan,
+  and CI repeats the scan of tracked files on every push (`source-scan`).
 * **Extracted archive.** The scan of the extracted release archive is recorded by the
   archive smoke test (`scripts/smoke-archive.sh`).
 
@@ -554,11 +566,18 @@ signalled. Later agents were instructed never to signal a PID they did not spawn
 
 ## 8. Blind spots
 
-* No Linux execution of Linux-only paths: `PR_SET_PDEATHSIG`, the `/proc` checks and the
-  live gate (`scripts/live-gate.sh` was assessed by code reading and a fake `/proc` tree).
+* No Linux execution of Linux-only paths during the review: `PR_SET_PDEATHSIG`, the
+  `/proc` checks and the live gate (`scripts/live-gate.sh` was assessed by code reading and
+  a fake `/proc` tree). Since 2026-12-05 the Linux-only tests and the live gate pass on
+  GitHub-hosted `ubuntu-24.04` runners
+  ([VERIFICATION.md](../engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05));
+  other distributions, kernels and confinement setups remain untested.
 * No real strace output, in particular for thread-exec "superseded" lines, `-yy`
-  annotations and `SIGSTOP` behaviour. Live capture ran only with fake tracer scripts.
-* No root or set-ID testing; no hosted CI run.
+  annotations and `SIGSTOP` behaviour. During the review, live capture ran only with fake
+  tracer scripts; since 2026-12-05 the live gate captures small programs (`true`, `sh`,
+  `sleep`) with strace 6.8, which does not cover these forms.
+* No root or set-ID testing. No hosted CI run during the review; CI first ran on
+  GitHub-hosted runners on 2026-12-05.
 * The Graphviz, HTML and Markdown renderers were not exercised; conclusions rest on the
   generated bytes. Whether a DOT value ending in a backslash terminates correctly was not
   confirmed by rendering.
@@ -571,14 +590,17 @@ signalled. Later agents were instructed never to signal a PID they did not spawn
 
 ## 9. Maintainer actions
 
-1. Choose and add a LICENSE, declare it in `Cargo.toml`, and supply the missing
-   third-party notice texts (section 5), including confirmation for the two jsonschema
-   crates.
+1. Done on 2026-12-05: MIT OR Apache-2.0, declared in `Cargo.toml`, with the missing
+   third-party notice texts supplied (section 5). The two jsonschema crates' text comes
+   from their parent crate's release; no confirmation from their authors was sought.
 2. Add a private vulnerability reporting channel to [SECURITY.md](../../SECURITY.md); none
    exists yet.
-3. Run `scripts/live-gate.sh` and the archive smoke test on an authorized Linux x86_64
-   host.
-4. Run CI on a hosted runner for the first time and verify the action pins.
+3. Done on 2026-12-05: `scripts/live-gate.sh` and the archive smoke test ran on
+   GitHub-hosted `ubuntu-24.04` x86_64 runners, with both licensed Linux archives
+   ([VERIFICATION.md](../engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
+4. Done on 2026-12-05: CI ran on GitHub-hosted runners for the first time (run 47531918371
+   passed every job); both action pins match their upstream tags
+   ([SUPPLY_CHAIN.md](../engineering/SUPPLY_CHAIN.md)).
 5. Decide whether `runfoil-redact/1` and `runfoil-capture-id/1` are kept as the first
    published definitions, given that their rules changed during this review. Rule versions
    of RF-D005, RF-D006, RF-D007 and RF-B002 were not incremented although their matching

@@ -4,10 +4,11 @@ All notable changes to Runfoil are recorded here. Every change to a persisted or
 machine-readable format must add a migration note to the entry that introduces it
 ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
-## [Unreleased] — 0.1.0 candidate
+## [0.1.0] — 2026-12-05
 
-First release candidate. Not released. Licensed under MIT OR Apache-2.0 (`LICENSE-MIT`,
-`LICENSE-APACHE`).
+First release. Licensed under MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).
+Verified on Linux x86_64 (GitHub-hosted `ubuntu-24.04` runners, live capture included) and
+macOS arm64 ([docs/engineering/VERIFICATION.md](docs/engineering/VERIFICATION.md)).
 
 ### Added
 
@@ -15,7 +16,7 @@ First release candidate. Not released. Licensed under MIT OR Apache-2.0 (`LICENS
 
 | Command | Purpose |
 | --- | --- |
-| `capture` | Run a program under `strace` (Linux) and write redacted evidence plus its manifest. Not yet executed against a real tracer. |
+| `capture` | Run a program under `strace` (Linux) and write redacted evidence plus its manifest. Executed against strace 6.8 by the live gate (`scripts/live-gate.sh`) on Linux x86_64. |
 | `import strace` | Import existing `strace` text output as evidence plus manifest |
 | `inspect` | Capture summary, accounting and processes, or one event with its raw source lines (`--source`) |
 | `verify` | Verify evidence against its detached manifest: integrity, structure, completeness, provenance |
@@ -91,8 +92,10 @@ manifest digest SHA-256 over the exact file bytes, rule set version 2 with 15 ru
 * `research/run-lab.sh` (lab scenarios) and `research/bench/run-bench.sh` (benchmarks),
   both `bash` and the Python 3 standard library only.
 * CI workflow (`.github/workflows/ci.yml`): formatting, lints, tests, documentation, MSRV,
-  dependency audit, coverage, release build with acceptance and archive smoke test, live gate.
-  No run of it is recorded yet.
+  dependency audit and license policy, coverage, SBOM, content scan, release builds and
+  archives for `x86_64-unknown-linux-gnu` and `x86_64-unknown-linux-musl` with acceptance,
+  smoke test, live gate, lab and benchmark, and a live gate job. The runs for this release
+  are recorded in `docs/engineering/VERIFICATION.md`.
 
 **Documentation:** README with a quickstart that is run verbatim, installation, quickstart,
 CLI reference, capture, evidence model, integrity, detection engine, baselines, outputs,
@@ -390,11 +393,14 @@ identifier ([docs/PRIVACY.md](docs/PRIVACY.md) section 2).
 
 ### Known limitations
 
-* Live capture has not been executed against a real `strace` on any host; run
-  `scripts/live-gate.sh` on an authorized Linux host.
-* The candidate was built and executed only on macOS arm64. Linux x86_64, the primary target,
-  has not been built or executed.
-* The parser has been validated only on synthetic, hand-written traces.
+* Live capture was executed only on GitHub-hosted `ubuntu-24.04` x86_64 runners (strace
+  6.8, Yama `ptrace_scope` 1). Other distributions, kernels, Linux arm64 and confined
+  environments (containers, seccomp, LSM policies) are untested.
+* The parser has been validated on synthetic, hand-written traces and on the live gate's
+  captures of small programs; no recorded trace of a real application was imported in
+  testing.
+* Byte-for-byte reproducibility holds per build-host type: the same target built on
+  another kind of host gives other bytes.
 * Provenance is not established (unkeyed digests); redaction is pattern-based.
 
 The complete list is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).

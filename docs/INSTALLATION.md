@@ -6,15 +6,15 @@ supported platforms, prerequisites, building from source, the candidate archive,
 completions and the extra requirements of live capture.
 
 > **License:** MIT OR Apache-2.0, at your option ([LICENSE-MIT](../LICENSE-MIT),
-> [LICENSE-APACHE](../LICENSE-APACHE)). Runfoil is a release candidate and has not been
-> published; build it from source or use a candidate archive.
+> [LICENSE-APACHE](../LICENSE-APACHE)). Runfoil 0.1.0 is released only as a GitHub
+> release of a private repository; build it from source or use a release archive.
 
 ## Supported platforms
 
-| Platform | Status in this candidate |
+| Platform | Status in 0.1.0 |
 | --- | --- |
-| Linux x86_64 | Primary target. Not yet built or executed on Linux; the CI workflow for `ubuntu-24.04` (`.github/workflows/ci.yml`) has no recorded run. |
-| Linux live capture | Implemented, tested only against fake tracers; not yet executed against a real `strace` (`scripts/live-gate.sh` is the gate). |
+| Linux x86_64 | Primary target. Built (`x86_64-unknown-linux-gnu` and static `x86_64-unknown-linux-musl`) and tested by the CI workflow (`.github/workflows/ci.yml`) on GitHub-hosted `ubuntu-24.04` x86_64 runners: 1145 tests passed, and both licensed archives passed the archive smoke test (run 47531918371, 2026-12-05; [record](engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)). Other distributions and kernels are not tested. |
+| Linux live capture | Implemented. `scripts/live-gate.sh` passed 27 of 27 checks against strace 6.8 on those runners (Yama `ptrace_scope` 1), with the binary of each Linux archive. Containers and seccomp, AppArmor or SELinux restrictions are not tested. |
 | macOS arm64 | Built and executed for offline import, verification and analysis. Live capture is unavailable (`runfoil doctor` says so; `runfoil capture` exits 5). |
 | Other platforms | Not built and not tested. |
 
@@ -38,8 +38,9 @@ The minimum supported Rust version is **1.88** (`rust-version` in `Cargo.toml`, 
 2024). The candidate itself was built with 1.99.1. Rust 1.88.0 built the whole workspace
 from an empty target directory and passed its tests in a local run on macOS arm64, on an
 earlier state of this tree (section C of `docs/engineering/MEASUREMENTS.md` in the source
-repository; that record is not packed in the release archive). The CI `msrv` job, which repeats that check on Linux,
-has not run on a hosted runner yet.
+repository; that record is not packed in the release archive). The CI `msrv` job repeats
+that check on Linux: on 2026-12-05 it passed the test suite with Rust 1.88.0 on a
+GitHub-hosted `ubuntu-24.04` runner (1145 tests passed, 0 failed).
 
 Optional tools used by scripts and recipes (none is needed by `runfoil` itself):
 
@@ -104,7 +105,14 @@ scripts/smoke-archive.sh dist
   which it uses for the build-host path check
   (`scripts/secret-scan.py --only forbidden-literal`). A relative `--target-dir` is
   resolved against the current directory before building. A cross build (`--target`)
-  supports a compile claim only.
+  supports a compile claim only; the Linux archives are built and tested natively on Linux
+  by CI. Release binaries are byte-identical per build-host type: the Linux binaries were
+  identical across three independent CI runner jobs, and the macOS binaries are identical
+  across build directories (the script passes `-oso_prefix` to the linker). Builds of the
+  same target on different host types (for example the musl binary built on macOS and on
+  Linux) are not byte-identical: Cargo mixes the host triple into the metadata of build
+  scripts, proc macros and their dependents, and each host's `rust-lld` records its own
+  version string.
 * `scripts/package.sh --target-dir DIR --out DIR [--local-unlicensed]` packs
   `DIR/release/runfoil` and `DIR/release/runfoil-acceptance` (with `--target TRIPLE` other
   than the host, only `DIR/TRIPLE/release/…`), together with the allowlisted
@@ -176,8 +184,12 @@ The scripts are generated from the same definitions as `--help`
 ## Live capture requirements
 
 `runfoil capture` runs a program under the system `strace` (`strace -f -ttt -T -y -s 256`).
-It is Linux-only and **has not yet been executed on a real host** for this candidate.
-Before relying on it, run the live gate on an authorized Linux host:
+It is Linux-only. On 2026-12-05 the live gate passed 27 of 27 checks against strace 6.8 on
+GitHub-hosted `ubuntu-24.04` x86_64 runners (Yama `ptrace_scope` 1), with a binary built in
+CI and with the `bin/runfoil` of each Linux archive
+([record](engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
+No other distribution, kernel or confinement setup has been tested. Before relying on it on
+your own host, run the live gate there:
 
 ```sh
 scripts/live-gate.sh "$(command -v runfoil)"
@@ -212,7 +224,7 @@ never changes host policy. Change these settings only on hosts you administer, a
 only programs you are authorized to trace. The full behavior, including error classes and
 cleanup scope, is in [CAPTURE.md](CAPTURE.md).
 
-On macOS (the only host this candidate ran on), `runfoil doctor` reports:
+On macOS, where live capture is not supported, `runfoil doctor` reports:
 
 ```text
 live capture      UNAVAILABLE

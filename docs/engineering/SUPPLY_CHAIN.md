@@ -57,6 +57,25 @@ in `docs/engineering/receipts/2026-12-05-licensed/`.
 | Candidate archives | licensed, packaged tree `9debddc2…`, built with `--source-id --strict`: `aarch64-apple-darwin` (SHA-256 `1a90e9f5…`) and `x86_64-unknown-linux-musl` (SHA-256 `3a4fc087…`), `redistribution.status` `licensed`, 0 components without a license text. Clean rebuild: musl binaries, archive, checksum and receipt byte-identical; macOS binaries differ only in `LC_UUID` and the code signature. Smoke: host 10 of 10; musl 8 of 10 (acceptance and quickstart need Linux x86_64) (rows 55 to 62 of the [post-packaging addendum](VERIFICATION.md#post-packaging-addendum)) |
 | Network | read-only downloads of public files: `addr2line-0.27.1.crate` and `object-0.39.1.crate` from crates.io (SHA-256 matches the Rust 1.99.1 `library/Cargo.lock`), the `LICENSE` of the uuid-simd/vsimd repository at commit `d74c030d…` from GitHub, musl `COPYRIGHT` at `v1.2.5` from the musl Git repository, and the RustSec advisory database. Nothing was uploaded |
 
+## Linux and reproducibility pass (code tree `df34bc29`, 2026-12-05)
+
+The CI workflow ran on GitHub-hosted `ubuntu-24.04` x86_64 runners for the first time on
+2026-12-05, from a private GitHub repository. Code tree
+`df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `852e272`, `Cargo.lock` unchanged,
+`57752efc…`); gate rows 63 to 81 in
+[VERIFICATION.md](VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05);
+receipts in `docs/engineering/receipts/2026-12-05-linux-pass/`.
+
+| Check | Result |
+| --- | --- |
+| CI workflow | run 47531918371: all twelve push jobs passed (`fuzz` runs only on schedule and dispatch). Runs 47529840596 and 47531065694 passed every job except the coverage merge, fixed in the workflow ([CI workflow](#ci-workflow)) |
+| Action pins | `actions/checkout@3d3c42e5…` is tag `v7.0.1` and `actions/upload-artifact@cf430e03…` is tag `v7.0.2` of their upstream repositories (resolved with the GitHub API on 2026-12-05, read-only) |
+| `cargo audit --deny warnings` | pass, locally and in CI: 1617 advisories, 142 crates, no warning (rows 66, 72) |
+| `cargo deny --locked check` | pass, locally and in CI: `advisories ok, bans ok, licenses ok, sources ok`; the same 5 duplicate-version warnings (rows 66, 72) |
+| CycloneDX SBOM, `x86_64-unknown-linux-gnu` | valid; `runfoil` 66 components (38 crates.io, 8 workspace, 20 Rust toolchain), `runfoil-acceptance` 95; no workspace component without a license (row 72) |
+| Linux archives | licensed `x86_64-unknown-linux-gnu` and `x86_64-unknown-linux-musl` archives built, packaged with `--source-id` and smoke-tested by CI, 10 of 10 steps each (rows 74, 75) |
+| Reproducibility | Linux binaries byte-identical across three runner jobs (row 80). macOS binaries byte-identical across build directories since `scripts/build-release.sh` passes `-oso_prefix` to the linker (row 67). Builds of one target on two host types differ, for reasons in Cargo and in the toolchain's `rust-lld` (row 81) |
+
 ## Summary
 
 | Check | Result |
@@ -70,8 +89,8 @@ in `docs/engineering/receipts/2026-12-05-licensed/`.
 | Archive smoke test (`scripts/smoke-archive.sh`) | fix round: 9 of 10 steps passed (acceptance runner: 61 passed, 0 failed); the new `links` step fails only on links to `docs/security/SECURITY_REVIEW.md`, which does not exist yet |
 | Archive reproducibility | packaging pass: three runs, fix round: two runs; each gave byte-identical archives, receipts and checksum files |
 | MSRV 1.88.0 (`cargo +1.88.0 test --workspace --all-targets --locked`) | packaging pass: 738 passed, 0 failed, 0 ignored (not rerun in the fix round) |
-| Coverage (`cargo llvm-cov ... --summary-only`) | packaging pass: no figure, both runs stopped at a failing property test (see [Findings](#findings-for-other-owners)); not rerun |
-| CI workflow (`.github/workflows/ci.yml`) | checked locally only (YAML parse, a policy check, and the fuzz job's steps on a scratch copy); **not run on a hosted runner** |
+| Coverage (`cargo llvm-cov ... --summary-only`) | packaging pass: no figure, both runs stopped at a failing property test (see [Findings](#findings-for-other-owners)); not rerun. Linux CI, 2026-12-05: lines 95.51 %, regions 95.12 %, functions 93.77 % |
+| CI workflow (`.github/workflows/ci.yml`) | until 2026-12-04 checked locally only; since 2026-12-05 run on GitHub-hosted runners, every job passing ([Linux and reproducibility pass](#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)) |
 
 ## Release blockers
 
@@ -107,9 +126,9 @@ Both license blockers of the earlier passes are closed (2026-12-05, see
    A licensed `scripts/package.sh` build refuses while any linked component lacks a text.
    Both targets now package with 0 components without a text.
 
-Release blockers that remain are outside this record: no Linux x86_64 host has executed the
-primary target, and the macOS binaries are not byte-reproducible across build directories
-([VERIFICATION.md](VERIFICATION.md)).
+The two blockers that remained outside this record at the time, the unexecuted Linux
+x86_64 target and the macOS binaries that differed across build directories, were closed on
+2026-12-05 ([Linux and reproducibility pass](#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
 
 ## Tools
 
@@ -400,9 +419,13 @@ CARGO_TARGET_DIR="$HOME/.cache/runfoil/target-packaging" scripts/smoke-archive.s
 `.github/workflows/ci.yml` has these thirteen jobs: `fmt`, `clippy`, `test`, `docs`, `msrv`
 (1.88.0), `audit`, `deny`, `coverage`, `source-scan`, `sbom`, `release-candidate`,
 `live-gate` and `fuzz`.
-`release-candidate` runs four steps in one job: the Linux x86_64 release build, the
-acceptance runner, packaging and the archive smoke test. That way every step uses the same
-bytes without `actions/download-artifact`, which is not among the pinned actions.
+`release-candidate` runs in one job: the `x86_64-unknown-linux-gnu` release build, the
+acceptance runner, packaging and the archive smoke test; the same for the static
+`x86_64-unknown-linux-musl` build; then, with `strace` installed, the live gate with the
+`bin/runfoil` extracted from each archive, and the lab and a quick benchmark (live tracing
+overhead included) with the static binary, whose results it uploads. That way every step
+uses the same bytes without `actions/download-artifact`, which is not among the pinned
+actions.
 `live-gate` is a separate job that installs `strace` with apt and runs
 `scripts/live-gate.sh` as the runner user. It does not depend on `release-candidate`: it
 builds its own binary with `scripts/build-release.sh` and runs the gate on it.
@@ -435,23 +458,28 @@ builds its own binary with `scripts/build-release.sh` and runs the gate on it.
 * Only two actions are used, both pinned by full commit SHA:
   `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1` and
   `actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2`. These pins
-  were supplied to this pass and kept as given. They were not re-resolved against the
-  upstream tags here, because no GitHub access was used.
+  were supplied to this pass and kept as given; on 2026-12-05 both were resolved against
+  the upstream tags with the GitHub API and match.
 * Toolchains come from rustup on the runner. cargo tools are installed with
   `cargo install --locked` at the versions listed in [Tools](#tools). Every cargo command
   that resolves dependencies passes `--locked`. `cargo fmt` and `cargo audit` have no such
   flag; cargo-audit reads `Cargo.lock` directly.
-* `release-candidate` packages without `--local-unlicensed` first, retries with it only
-  on exit 3 (`BLOCKED: no license`), and reads whether the archive is licensed from
-  `redistribution.permitted` in `receipt.json`. While no license is accepted it uploads
-  only `receipt.json` and the checksum file: a workflow artifact can be downloaded by
-  others, and the archive may not be redistributed. Once a license is accepted, the same
-  step also uploads the archive.
+* `release-candidate` packages without `--local-unlicensed`; exit 3 (`BLOCKED: no
+  license`) fails the job. It reads whether the archive is licensed from
+  `redistribution.permitted` in `receipt.json` and uploads the archive only then; the
+  receipt and checksum file are always uploaded. The source tree is licensed, so both
+  archives are uploaded.
+* `coverage` runs the tests with instrumentation (`--no-report`), restores owner read and
+  write on raw profiles that tests wrote under a restrictive umask (`llvm-profdata` crashed
+  on unreadable ones), then prints the summary. If the summary fails anyway, a diagnostic
+  step merges every raw profile on its own and uploads the unreadable ones.
 * With `--target`, `scripts/package.sh` packs `TARGET-DIR/<target>/release/runfoil` (and
   `runfoil-acceptance`) only. It falls back to `TARGET-DIR/release` only when no target is
   given or the target is the host. A `-musl` ELF must be static (no program interpreter).
 
-**Status: checked locally only, not run on a hosted runner.** Ruby's Psych 3.1.0 parsed the
+**Status: runs on GitHub-hosted runners since 2026-12-05** (run 47531918371 passed every
+job; [Linux and reproducibility pass](#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
+Before that it was checked locally only. Ruby's Psych 3.1.0 parsed the
 YAML. A standard-library script then checked: top-level permissions, the triggers, no
 `secrets.` references, a 40-hex SHA on every `uses:`, `persist-credentials: false` on every
 checkout, `--locked` on the dependency-resolving cargo commands, and that all jobs are
@@ -485,14 +513,16 @@ packaging and smoke steps were run on macOS as described above. The Ubuntu-speci
 
 ## Blind spots
 
-* **No Git history.** The repository has no commits, so no source identity was recorded
-  for this pass, and nothing ties these results to a commit. With `--source-id`,
+* **No Git history (2026-12-04).** The repository had no commits then, so no source
+  identity was recorded for that pass. Since 2026-12-05 the repository has commits, and
+  later passes record their tree and commit. With `--source-id`,
   `scripts/package.sh` verifies that every packed file is byte-identical to the recorded
   git tree (git blob IDs), that no tracked file differs and that no untracked, non-ignored
   file exists; any difference is listed and packaging stops with exit 1. Package from a
   clean checkout; the result is recorded as `source.identity_check` in `receipt.json`.
-* **Advisory snapshot.** Advisories are as of advisory-db commit `7a3b44c6…`
-  (2026-12-03). Re-run `cargo audit` and `cargo deny check advisories` before any release.
+* **Advisory snapshot.** Advisories are as of the database fetched on 2026-12-05 (1617
+  advisories, locally and in CI). The weekly scheduled CI run repeats `cargo audit` and
+  `cargo deny`; re-run them before any later release.
 * **What the tools cannot see.** cargo-audit and cargo-deny match `Cargo.lock` against
   published advisories and declared metadata. They do not find unknown vulnerabilities or
   malicious code. No dependency source was reviewed. Crate integrity rests on the
@@ -502,15 +532,16 @@ packaging and smoke steps were run on macOS as described above. The Ubuntu-speci
 * **SBOM scope.** The SBOM is derived from `cargo metadata`, not from analysis of the built
   binaries. It covers normal and build dependencies only. Development dependencies are in
   `Cargo.lock` and are covered by audit and deny.
-* **Linux not run.** The Linux x86_64 release build, its package and smoke test, and the
-  live capture gate were not run (no Linux host). The archive recorded here is for
-  `aarch64-apple-darwin`.
+* **Linux (closed 2026-12-05).** The Linux x86_64 builds, archives, smoke tests and the live
+  gate ran on GitHub-hosted `ubuntu-24.04` runners only; other distributions, kernels and
+  confinement settings were not tested.
 * **Tool provenance.** The provenance of the pre-installed toolchains and cargo tools was
   not verified.
 * **Scanner limits.** The content scanner is heuristic. It finds only the credential and
   path shapes it knows, and it reads binaries as raw bytes for the same patterns.
-* **CI not executed.** The workflow has not run on GitHub-hosted runners, and the action
-  pins were not re-verified upstream in either pass.
+* **CI (closed 2026-12-05).** The workflow runs on GitHub-hosted runners and the action
+  pins match their upstream tags. The runner images and the apt `strace` package are
+  whatever GitHub and Ubuntu served on that day; they are not pinned.
 
 ## Fix round (2026-12-04)
 

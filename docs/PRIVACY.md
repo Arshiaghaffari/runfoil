@@ -20,13 +20,13 @@ duration, and the path or socket behind each descriptor (`-y`). Signals and proc
 are recorded too. Without `strace -v`, environment arrays are abbreviated by the tracer to
 `/* N vars */`; with `-v` they include names and values.
 
-**Live captures** (`runfoil capture`, supported only on Linux, not yet executed on a real
-host) run `strace -f -ttt -T -y -s 256`: the same information, with string arguments cut by
-the tracer after 256 bytes. Runfoil also records, in `capture.live`: the program and its
-arguments (after redaction), the completion reason, the traced program's exit status, the
-wall time, the limits, the tracer version and options (the spool path is recorded as the
-literal `<spool>`), and the platform as operating system and architecture only
-([CAPTURE.md](CAPTURE.md)).
+**Live captures** (`runfoil capture`, supported only on Linux; tested with strace 6.8 on
+GitHub-hosted Ubuntu 24.04 runners) run `strace -f -ttt -T -y -s 256`: the same
+information, with string arguments cut by the tracer after 256 bytes. Runfoil also records,
+in `capture.live`: the program and its arguments (after redaction), the completion reason,
+the traced program's exit status, the wall time, the limits, the tracer version and options
+(the spool path is recorded as the literal `<spool>`), and the platform as operating system
+and architecture only ([CAPTURE.md](CAPTURE.md)).
 
 Runfoil's own metadata never includes host names, user names, environment values of its own
 process, or the working directory. It reads three environment variables: `PATH` (to find

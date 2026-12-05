@@ -10,6 +10,7 @@ tracer is available, the harness also measures the overhead of live tracing.
 | `run-bench.sh` | Entry point: a bash wrapper that runs `run_bench.py` with `python3 -I`. |
 | `run_bench.py` | The harness. It needs Python 3.8 or newer and uses only the standard library. |
 | `results/` | The release-candidate run (tree `40ad6552…`, binary sha256 `22466cbb…`) on the development host with no other builds, tests or fuzzing running. These are the numbers to quote for this host. |
+| `results-linux-ci/` | A `--quick` run with live tracing overhead on a GitHub-hosted `ubuntu-24.04` x86_64 runner, made by CI run 47531918371 (code tree `df34bc29…`, static `x86_64-unknown-linux-musl` binary, sha256 `85e4e162…`). Shared 2-core runner: indicative numbers only. |
 | `results-provisional/` | One full run on the development host. It is labelled **PROVISIONAL** because the host was shared with other work, so these are not reference numbers. |
 
 ## Running it
@@ -198,8 +199,9 @@ or ptrace was denied.
 **On this development host (macOS arm64) the measurement is unavailable.** `runfoil doctor`
 reports capture `unavailable` ("live capture with strace requires Linux; no tracer was
 found"), and a probe `runfoil capture -o probe.json -- /bin/sh -c 'exit 0'` exits with code
-5 and `error[tracer_not_found]`. The Linux branch of the harness has been exercised only
-against a stand-in CLI script, never against a real tracer.
+5 and `error[tracer_not_found]`. The Linux branch of the harness ran against a real tracer
+(strace 6.8) on a GitHub-hosted `ubuntu-24.04` runner on 2026-12-05; the results are in
+`results-linux-ci/` ([Linux CI results](#linux-ci-results-github-hosted-runner-quick)).
 
 To measure it on Linux, with strace installed and ptrace permitted (check with
 `runfoil doctor`), either run the harness there or run these commands by hand:
@@ -282,7 +284,28 @@ research/bench/run-bench.sh --cli "$HOME/.cache/runfoil/target-final/release/run
   from 1890 MiB in the provisional run. This confirms in the harness the streaming bundle
   writer measured below. The analysis commands used 1.8 to 2.6 bytes per evidence byte.
 * Process start floor (`runfoil --version`): 4 ms, 2.6 MiB.
-* Live tracing overhead: unavailable on this host (no Linux, no strace).
+* Live tracing overhead: unavailable on this host (no Linux, no strace); see the
+  [Linux CI results](#linux-ci-results-github-hosted-runner-quick).
+
+## Linux CI results (GitHub-hosted runner, quick)
+
+`results-linux-ci/` holds a `--quick` run (10 000-line datasets, 1 warm-up and 3 measured
+runs) made on 2026-12-05 by CI run 47531918371 (commit `852e272`, code tree `df34bc29…`) on a
+GitHub-hosted `ubuntu-24.04` x86_64 runner (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws, 2
+cores, strace 6.8), with the static `x86_64-unknown-linux-musl` `runfoil` built in that run
+(sha256 `85e4e162…`). The runner is a shared virtual machine, so the timings are indicative
+only; do not compare them with the macOS results above. The run is recorded in
+[VERIFICATION.md](../../docs/engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05).
+
+* Every command completed with its expected exit code and produced the same output on
+  every run.
+* Medians: `import` 0.383 s (25.6k events/s), `verify` 0.071 s; the others are in
+  `summary.md`.
+* Live tracing overhead (medians): `shell-io-loop` (20 000 iterations) took 0.085 s
+  directly and 7.593 s under `runfoil capture` (×89.5). The tracer's wall time
+  (`capture.live.wall_time_ms`) was 2.152 s for 160 111 events; the rest is importing the
+  trace and writing the evidence bundle. `shell-exec-loop` (300 iterations) took 0.090 s
+  directly and 0.799 s under capture (×8.85).
 
 ## Provisional results (development host)
 

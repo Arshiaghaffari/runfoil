@@ -1,0 +1,68 @@
+# gate: 10-acceptance
+# tree: df34bc29b7edcdaf17435e2810ec2108c8ae4611
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: ~/.cache/runfoil/target/release/runfoil-acceptance --cli ~/.cache/runfoil/target/release/runfoil --fixtures fixtures/acceptance --schemas schemas
+# exit: 0
+# seconds: 1
+
+PASS M1-IMPORT-RENUMBERED import notewell-good-renumbered.strace: exit 0, evidence and manifest created with mode 0600, manifest digest matches the file
+PASS M1-LABELS-GOOD every hand-labelled observation of notewell-good.strace resolves to one event at exactly the labelled line(s) with the labelled syscall, outcome, errno and target
+PASS M1-LABELS-CHANGED every hand-labelled observation of notewell-changed.strace resolves to one event at exactly the labelled line(s) with the labelled syscall, outcome, errno and target
+PASS M1-ROOT-EXIT the root process exit record of every imported fixture matches root_exit_code in labels.json
+PASS M2-VERIFY-GOOD runfoil verify on the notewell-good.strace evidence (text and --format json): exit 0, status pass, integrity and structure pass
+PASS M2-VERIFY-CHANGED runfoil verify on the notewell-changed.strace evidence (text and --format json): exit 0, status pass, integrity and structure pass
+PASS M2-VERIFY-RENUMBERED runfoil verify on the notewell-good-renumbered.strace evidence (text and --format json): exit 0, status pass, integrity and structure pass
+PASS M2-ID-OPTIONS the capture ID binds the parse options: re-importing the good fixture with the same options gives the same capture ID, with a different --max-line-bytes a different one (same events, both verify)
+PASS M2-HARDENED-EVIDENCE an input whose paths carry bidirectional, zero-width, C1, BOM, tag, separator and control characters is persisted as evidence and manifest without any raw dangerous character; verify passes and the paths decode to the original text
+PASS M2-RESOLVE-SUPPORTING every supporting event ID reported by diagnose resolves via runfoil inspect to spans and raw lines identical to the fixture bytes
+PASS M2-RESOLVE-PAIR the unfinished/resumed wait4 calls resolve to one event whose two spans are exactly the labelled fixture line pair
+PASS M2-PID-VARIANT a variant of the changed fixture with its PIDs rewritten to the good fixture's PIDs imports as a separate capture
+PASS M2-PID-DIFF diff good vs PID variant: every qualified reference on each side points into that side's capture and resolves there
+PASS M2-PID-BASELINE baseline compare of the PID variant cites only the observed capture and reports the same deviations as the changed run
+PASS M2-PID-DIAGNOSIS diagnosis and Markdown report of the PID variant cite only events of that capture
+PASS M2-PID-HISTORIES no process record of either capture contains events of the other, although both captures use the same PIDs
+PASS M2-PID-FOREIGN-REF runfoil inspect refuses an event reference qualified with the other capture's ID
+PASS M3-BASELINE-CREATE baseline create from the good evidence only: exit 0, mode 0600, one verified source with the good capture's digest
+PASS M3-BASELINE-INSPECT baseline inspect (text and json): exit 0, content digest verified, source and behavior count match the baseline file
+PASS M3-HARDENED-BASELINE baseline create from the hostile-text evidence writes a baseline without any raw dangerous character; the planted paths decode from it unchanged
+PASS M3-COMPARE-CHANGED baseline compare of the changed run: exit 1, new execution of /usr/bin/logger and the configuration open changed from completed to failed ENOENT, cited at the labelled lines
+PASS M3-COMPARE-RENUMBERED baseline compare of the renumbered variant (other PIDs, timestamps, descriptors): exit 0, zero deviations
+PASS M3-DIFF-CHANGED diff good vs changed: exit 1, the logger execution is added and the configuration open is modified completed -> failed ENOENT
+PASS M3-DIFF-RENUMBERED diff good vs renumbered: exit 0, nothing added, removed or modified
+PASS M4-DIAGNOSE-CHANGED diagnose changed: the top finding diagnoses the missing configuration (failed ENOENT) with its confidence and an allowed root-cause confidence; every supporting ID resolves
+PASS M4-REPORT-MARKDOWN report --format markdown -o FILE: errno, outcome, confidence and root-cause confidence present; every cited reference resolves at the stated line
+PASS M4-REPORT-JSON report --format json (with and without --baseline): top finding fields and every evidence reference resolved with the evidence's spans
+PASS M4-REPORT-FORMATS report text, HTML, Markdown and JSON for both runs: exit 0, HTML has no script, standard output identical to -o
+PASS M4-NEGATIVE-CONTROL diagnose good: no diagnosis and no root cause; the failed optional probe of the local override file is only an observation
+PASS M4-RENAMED a variant of the changed fixture with every 'notewell' renamed is diagnosed at the renamed path (nothing hard-coded to the fixture name)
+PASS M4-RULES-CATALOG every finding's rule ID and version is listed by runfoil rules --format json
+PASS M5-EXPORT-RECORDS export -o FILE: every line parses; order header, process*, event*, finding*, accounting, trailer; IDs equal the evidence's; trailer counts match
+PASS M5-EXPORT-DETERMINISTIC two exports of the same evidence, and export to standard output, are byte-identical
+PASS M5-EXPORT-PRIVACY export privacy: payloads and environment values redacted, secret-line events carry no secret, no raw trace line is reproduced
+PASS M5-GRAPH-EDGE graph --format json links the root process to the /usr/bin/gzip executable (spawn and exec edges) and the cited events resolve to the labelled lines
+PASS M5-FINGERPRINT-EQUAL fingerprint good --compare renumbered: exit 0, equal (also against a saved fingerprint document)
+PASS M5-FINGERPRINT-DIFFERENT fingerprint good --compare changed: exit 1, different
+PASS M5-SECRET-SCAN no persisted or rendered artifact contains the dummy secret or another secret value from the fixtures' secret lines
+PASS M6-ONE-BYTE one byte changed (JSON still valid, same length): verify exits 3 with hash_mismatch
+PASS M6-REMOVED-EVENT a referenced event removed, manifest unchanged: verify exits 3 with an integrity failure
+PASS M6-REMOVED-EVENT-RECOMPUTED the same removal with digest, length and event_count recomputed: integrity passes, structure fails with dangling_reference, exit 3
+PASS M6-MALFORMED-MANIFEST a manifest that is not JSON: verify exits 3 with malformed_manifest
+PASS M6-UNSUPPORTED-MANIFEST a manifest with format_version 2: verify exits 3 with unsupported_manifest_version
+PASS M6-MISSING-MANIFEST evidence without its manifest: verify exits 3 with missing_manifest
+PASS M6-DANGLING-REFERENCE a process reference to a nonexistent event with digest, length and counts recomputed: integrity passes, the structural validator rejects exactly that reference (dangling_reference)
+PASS M6-CAPTURE-ID-EDITED capture_id edited in a copy (one hex digit) with digest, length, counts and capture_id recomputed in the manifest: integrity passes, the structural check finds the ID not derived from the input digest and options (inconsistent_metadata), exit 3
+PASS M6-RECOMPUTE-CONTROL control: a consistent rewrite with a recomputed manifest verifies (the recomputation reproduces the preimage; an unkeyed digest proves consistency, not origin)
+PASS M6-ANALYSIS-REFUSES diagnose and report refuse tampered bundles with exit 3 and nothing on standard output
+PASS S-EVIDENCE every one of the evidence documents produced validates against evidence.v1.schema.json
+PASS S-MANIFEST every one of the manifests produced validates against manifest.v1.schema.json
+PASS S-VERIFY every one of the verify reports (passing and failing) produced validates against verify.v1.schema.json
+PASS S-DIFF every one of the diff documents produced validates against diff.v1.schema.json
+PASS S-BASELINE every one of the baseline documents produced validates against baseline.v1.schema.json
+PASS S-DIAGNOSIS every one of the diagnosis documents produced validates against diagnosis.v1.schema.json
+PASS S-REPORT every one of the report JSON documents produced validates against report.v1.schema.json
+PASS S-RULES every one of the rule catalogs produced validates against rules.v1.schema.json
+PASS S-GRAPH every one of the graph JSON documents produced validates against graph.v1.schema.json
+PASS S-FINGERPRINT every one of the fingerprint documents (standalone and both sides of comparisons) produced validates against fingerprint.v1.schema.json
+PASS S-EXPORT every one of the export records (each JSONL line) produced validates against export.v1.schema.json
+summary: 61 passed, 0 failed

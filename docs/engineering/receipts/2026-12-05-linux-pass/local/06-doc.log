@@ -1,0 +1,10 @@
+# gate: 06-doc
+# tree: df34bc29b7edcdaf17435e2810ec2108c8ae4611
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: env RUSTDOCFLAGS=-D warnings cargo doc --workspace --no-deps --all-features --locked --offline
+# exit: 0
+# seconds: 0
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+   Generated ~/.cache/runfoil/target/doc/runfoil/index.html and 9 other files

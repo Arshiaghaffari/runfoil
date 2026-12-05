@@ -2,9 +2,10 @@
 
 ## Reporting a vulnerability
 
-**Maintainer action required (release blocker):** no private reporting channel has been
-designated for this project yet, and this file deliberately names none. Before a release,
-the maintainer has to add one here (for example a dedicated security e-mail address or
+**Maintainer action required (blocker for a public release):** no private reporting
+channel has been designated for this project yet, and this file deliberately names none.
+Version 0.1.0 is released only inside a private repository. Before a public release, the
+maintainer has to add one here (for example a dedicated security e-mail address or
 GitHub private vulnerability reporting). Until then there is no private channel. Please do
 not describe a suspected vulnerability in a public issue; at most, open an issue that asks
 for a private contact without giving details.
@@ -17,7 +18,7 @@ host traces or personal data.
 
 | Version | Supported |
 | --- | --- |
-| 0.1.x (local release candidate) | Yes |
+| 0.1.x | Yes |
 
 ## Scope
 

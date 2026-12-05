@@ -390,7 +390,8 @@ private `group` module); all are documented, with their safety conditions, in
   does not grow), and `SIGKILL` followed by a second capture that removes the stale spool.
   They also check that an unusable destination is refused before the tracer runs. The
   Linux-only test `tracer_dies_with_runfoil_on_linux` checks the parent-death signal; it
-  runs only on Linux.
+  runs only on Linux, and passed with the rest of the test suite (1145 tests) on
+  GitHub-hosted `ubuntu-24.04` runners on 2026-12-05.
 * `scripts/live-gate.sh /path/to/runfoil` is the separate Linux live gate. It runs
   `runfoil doctor` and captures five cases with a private, empty `TMPDIR`: `/bin/true`
   (exit 0, `child_exited`, child exit 0), `sh -c 'exit 7'` (exit 0, child exit 7),
@@ -406,3 +407,12 @@ private `group` module); all are documented, with their safety conditions, in
   verifies each evidence file and prints `PASS` or `FAIL` per check and a summary. It
   refuses to run on other systems (exit 2). If ptrace is denied, it prints Runfoil's exact
   diagnostic and exits 5 with `BLOCKED: ptrace denied`.
+* On 2026-12-05 the live gate passed 27 of 27 checks against strace 6.8 in the CI workflow
+  on GitHub-hosted `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel
+  7.0.0-1018-aws, Yama `ptrace_scope` 1), three times in run 47531918371: with a binary
+  built in the job and with the `bin/runfoil` extracted from each licensed Linux archive
+  (`x86_64-unknown-linux-gnu` and the static `x86_64-unknown-linux-musl`). Every evidence
+  file verified and no spool directory was left behind
+  ([record](engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
+  Other distributions, kernels, containers and seccomp, AppArmor or SELinux policies have
+  not been tested.

@@ -2,34 +2,27 @@
 
 ## Checkpoint (top)
 
-- **State:** licensed release candidate, packaged tree
-  `9debddc21b3d5e659b1d2a75ada98d9824bf4274`. On 2026-12-05 the maintainer chose MIT OR
-  Apache-2.0; the license files, the declaration and the supplied third-party license texts
-  were added, every offline gate was rerun on the code tree `afbb92bc…`
-  ([License pass](#license-pass-code-tree-afbb92bc-2026-12-05)), and licensed candidate
-  archives for `aarch64-apple-darwin` and `x86_64-unknown-linux-musl` were built, rebuilt
-  in a clean directory and smoke-tested ([Post-packaging addendum](#post-packaging-addendum)).
-- **Verdict:** **INCOMPLETE**. The license and third-party notice blockers are closed. The
-  primary target, Linux x86_64, has not been executed (offline acceptance and quickstart
-  from the archive, live capture), which is more than the isolated live-capture exception.
-  The macOS binaries are not byte-identical across build directories (rows 58, 59).
-- **Blockers and the smallest action that closes each:**
-  1. Linux x86_64: on an authorized Linux x86_64 host with strace and ptrace permitted, run
-     the commands in [Linux x86_64 gates](#linux-x86_64-gates-to-run-on-an-authorized-host)
-     with `~/.cache/runfoil/release-candidate-9debddc2/` and a checkout of the packaged tree
-     (`runfoil-src-9debddc2.tar.gz` there).
-  2. macOS reproducibility: the two Mach-O binaries differ only in `LC_UUID` and the
-     code-signature blob when built in another directory. The maintainer either accepts
-     this as a documented platform limitation or makes `LC_UUID` independent of the build
-     directory, then reruns row 58.
-  3. Hosted CI: the workflow has never run on a hosted runner; that needs a push, which
-     requires the maintainer's authorization.
-- **Next exact command (on that Linux host, from the extracted archive root):**
-  `scripts/live-gate.sh bin/runfoil`
+- **State:** release 0.1.0 prepared on branch `release/0.1.0` of the private GitHub
+  repository. Code tree `df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `852e272`): every
+  local gate passes on macOS arm64, and the CI workflow passes every job on GitHub-hosted
+  Linux x86_64 runners (run 47531918371), including the live capture gate with the binaries
+  from both licensed Linux archives
+  ([Linux and reproducibility pass](#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
+- **Verdict:** **LOCAL CANDIDATE VERIFIED** for code tree `df34bc29`. The earlier blockers
+  are closed: Linux x86_64 executed (rows 69 to 80), macOS binaries reproducible across build
+  directories (row 67), hosted CI run (rows 68 to 80). Reproducibility holds per build-host
+  type (row 81).
+- **Maintainer decisions:** made on 2026-12-05: license MIT OR Apache-2.0; release 0.1.0 as
+  a GitHub release inside the private repository, merged into `main` first. Still open, and
+  required before a public release: a private vulnerability reporting channel in
+  `SECURITY.md` and a conduct contact in `CODE_OF_CONDUCT.md`. The MIT copyright line names
+  "The Runfoil Authors".
+- **Next exact step:** the release procedure in `docs/engineering/RELEASING.md` (in the
+  source repository; not packed into the archives).
 
 Tested-source identity is recorded as the Git tree hash of the working tree
-(`git add -A && git write-tree`). The repository has no commits because no Git identity is
-configured. `<repo>` is the session working directory; `$HOME`-relative build directories
+(`git add -A && git write-tree`); for commits it equals `git rev-parse COMMIT^{tree}`. The
+first commit (`15eefbb`, tree `44c0e159`) was made on 2026-12-05; rows 1 to 62 predate it. `<repo>` is the session working directory; `$HOME`-relative build directories
 keep build output out of the synced folder. Receipts are sanitized: `<repo>` replaces the
 checkout path, `~` the home directory.
 
@@ -37,14 +30,15 @@ checkout path, `~` the home directory.
 
 | Item | Value |
 | --- | --- |
+| Code tree of the Linux pass (2026-12-05, rows 63 to 81) | `df34bc29b7edcdaf17435e2810ec2108c8ae4611`, commit `852e272` on `release/0.1.0`. Differs from the packaged tree `9debddc2` in code paths by the inode-reuse fixes in the tests of `crates/runfoil-core/src/io.rs` and `crates/runfoil-evidence/src/bundle.rs` (documentation comments and test code only), `scripts/live-gate.sh` (default signal actions for the background captures), `scripts/build-release.sh` (`-oso_prefix` for Apple targets) and `.github/workflows/ci.yml`. |
 | Licensed code tree (2026-12-05, rows 41 to 54) | `afbb92bcaa53398361a114bab13968e8eafa9a68`. Differs from `40ad6552` in code paths only by the license declaration (one line in each of the 11 Rust manifests), `deny.toml` (workspace crates license-checked), the CI packaging step, the supplied texts in `packaging/third-party-licenses/`, the notice-file header in `packaging/runfoil_archive.py` (names supplied components; one new script test), and a comment and an output label in `scripts/sbom.sh` and `packaging/sbom_check.py`. |
 | Code tree of the release candidate (2026-12-04, rows 7 to 29) | `40ad6552a68b6aefc44de41b0d2fffccd8f9360f` |
 | What changed after `40ad6552` (2026-12-04 packaging) | records only: this file, `docs/security/SECURITY_REVIEW.md`, `docs/engineering/{MEASUREMENTS,SUPPLY_CHAIN}.md`, `research/` results, reports and READMEs, `research/lab/run_lab.py` (a `--quiet-host` flag that changes only the timing note text). `git diff --stat 40ad6552 <packaged tree> -- crates schemas fixtures Cargo.toml Cargo.lock rust-toolchain.toml fuzz scripts packaging` is empty. |
 | Packaged tree | recorded outside the archive, in the package receipt (`receipt.json`, `source.identity`) and in the post-packaging addendum below |
 | `Cargo.lock` SHA-256 | `57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2` |
 | Toolchain | `rustc 1.99.1 (58cf8f9c3 2026-10-13)` pinned in `rust-toolchain.toml`; MSRV 1.88.0; fuzzing `nightly-2026-12-03` |
-| Host | macOS 27.2.1, arm64 (Apple M4, 10 cores, 16 GiB); no Linux, no strace, no container runtime, no root |
-| Candidate binaries | rebuilt from `afbb92bc` on 2026-12-05 with byte-identical results (row 52). `scripts/build-release.sh --target-dir ~/.cache/runfoil/target-final` (aarch64-apple-darwin): `runfoil` 4,520,608 B, SHA-256 `22466cbb7d25187a539b4cbb1f27b2e95c4723f5606ec09b090f76c3d7ade7b4`; `runfoil-acceptance` 5,690,880 B, SHA-256 `e2b0538177c21aea2c6a9f26ef49ed99d21cc5369a6f6989e8ca4726d747a356` |
+| Hosts | local: macOS 27.2.1, arm64 (Apple M4, 10 cores, 16 GiB); no Linux, no strace, no container runtime, no root. CI (rows 68 to 80): GitHub-hosted `ubuntu-24.04` x86_64 runners, Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws, 2 cores, strace 6.8, Yama `ptrace_scope` 1 |
+| Candidate binaries | macOS, tree `df34bc29`, `scripts/build-release.sh --target-dir ~/.cache/runfoil/target-final`: `runfoil` SHA-256 `a6f7ee292ea66f548c12e596bf09e0821138efad3078c935ed8cc55ee8d8a17f`, `runfoil-acceptance` `d135f6fbe2a3708b2a7402b9837a20791189b60d8c48e94a9fed60419e7e9a83` (row 67). Linux, built by CI: `x86_64-unknown-linux-gnu` `runfoil` `a1f246ab6d496e9e1edce0aa18adff6e60e2fb9bbb16f2d042466d33327501e1`, `runfoil-acceptance` `12ad2445b9738eb4e79480b6e059684bf53e5423520c22b64d4f624c2145c50d`; `x86_64-unknown-linux-musl` `runfoil` `85e4e1626a3d85ef9997ff426b6639dc6602a1bc3a81a9bab6f1f9f8c5cda6b8`, `runfoil-acceptance` `9796b3c31a7e5774cc2881d59426c44c4d356d7bd22c7d9a0c2746bc004205a2` (rows 73, 75, 80). Earlier: rebuilt from `afbb92bc` with byte-identical results (row 52) |
 
 ## Gate records
 
@@ -129,6 +123,71 @@ Rust 1.99.1 `library/Cargo.lock`), one repository `LICENSE` from GitHub at a fix
 and musl's `COPYRIGHT` at tag `v1.2.5`; `cargo audit` fetched the advisory database. Nothing
 was uploaded. Sources and digests: `packaging/third-party-licenses/README.md`.
 
+### Linux and reproducibility pass (code tree `df34bc29`, 2026-12-05)
+
+The repository was pushed to a private GitHub repository on 2026-12-05 with the
+maintainer's authorization, and the CI workflow (`.github/workflows/ci.yml`) ran on
+GitHub-hosted `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws, 2
+cores, strace 6.8 from the distribution, Yama `ptrace_scope` 1). The first runs found three
+Linux-only failures, fixed on branch `release/0.1.0`:
+
+* A test assumed that a file created after another was deleted gets another inode. Linux
+  file systems reuse the freed inode at once, so device and inode identify only files that
+  exist at the same time. The tests now keep the original open, and the limitation is
+  documented (`FileIdentity` in `runfoil-core`, the bundle writer, [INTEGRITY.md](../INTEGRITY.md)
+  step 4).
+* `scripts/live-gate.sh`: a non-interactive shell starts background jobs with `SIGINT` and
+  `SIGQUIT` ignored, and Runfoil keeps a signal ignored at startup ignored, so the `quit`
+  case could not interrupt its capture. The gate now starts captures with both signals at
+  their default action (`env --default-signal`, or `python3`).
+* Coverage: tests run `runfoil` under umasks that remove the owner's bits, and the profiling
+  runtime wrote 7 of 761 raw profiles unreadable to their owner; `llvm-profdata merge`
+  crashed on them (SIGILL). The job now restores owner read/write before merging.
+
+Two packaging changes followed from the results: CI also builds, packages and tests the
+static `x86_64-unknown-linux-musl` archive and runs the Linux gates of this record with the
+binaries extracted from both archives; and `scripts/build-release.sh` passes `-oso_prefix`
+to the Apple linker, which makes the macOS binaries independent of the build directory.
+
+The code tree of this pass is `df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `852e272`,
+`Cargo.lock` unchanged, SHA-256 `57752efc…`). Local receipts (same format as rows 7 to 20)
+are in `docs/engineering/receipts/2026-12-05-linux-pass/local/`; the CI receipts there
+(`ci-<run id>/`) hold the result lines of each job log, without timestamps.
+
+| # | Gate | Where | Expected | Actual | Status | Receipt |
+| --- | --- | --- | --- | --- | --- | --- |
+| 63 | format, lint (host and musl), release build, rustdoc | this host, commands of rows 7 to 12 | clean | clean, no warnings | PASS | `local/01`–`03`, `05`, `06` |
+| 64 | tests (1.99.1) and MSRV tests (1.88.0) | this host, rows 10 and 13 | all pass | 70 test targets, 1143 passed, 0 failed, 0 ignored, for each toolchain | PASS | `local/04-test.log`, `local/07-msrv-test.log`, `local/test-totals.txt` |
+| 65 | secret scan, fuzz library tests, acceptance, script tests, links | this host, rows 14 to 18 | 0 findings, pass | 496 files, 0 findings, 297 allowlisted; fuzz lib pass; 61 passed, 0 failed; 36 tests OK; 250 files, 716 links, 0 broken | PASS | `local/08`–`12` |
+| 66 | advisories, licenses, bans, sources | this host, rows 50 and 51 (advisory database fetched 2026-12-05, 1617 advisories) | no warning, ok | 142 crates, no warning; `advisories ok, bans ok, licenses ok, sources ok` | PASS | `local/13-audit.log`, `local/13-deny.log` |
+| 67 | macOS binaries independent of the build directory | this host: the same source built in two fresh target directories, and from `<repo>` into a third | byte-identical | `runfoil` `a6f7ee29…` and `runfoil-acceptance` `d135f6fb…` identical in all three; `LC_UUID` present, signature verifies, binary runs. Closes the reproducibility failure of rows 35, 58 and 59 | PASS | `local/14-macos-reproducibility.log` |
+| 68 | CI: `fmt`, `clippy`, `docs`, `source-scan` (secret scan, 36 script tests, links) | run 47531918371 | clean | clean; 496 files, 0 findings; 36 tests OK; 716 links, 0 broken | PASS | `ci-47531918371/{fmt,clippy,docs,source-scan}.log` |
+| 69 | CI: tests on Linux (1.99.1, `--no-fail-fast`, plus doc tests) | run 47531918371 | all pass | 70 test targets, 1145 passed, 0 failed, 0 ignored (2 more than on macOS: Linux-only tests); doc tests 0 | PASS | `ci-47531918371/test.log` |
+| 70 | CI: MSRV tests on Linux (1.88.0) | run 47531918371 | all pass | 70 test targets, 1145 passed, 0 failed | PASS | `ci-47531918371/msrv.log` |
+| 71 | CI: coverage on Linux (`cargo llvm-cov` 0.9.2) | run 47531918371 (the merge failed in runs 47529840596 and 47531065694, see above) | report | 1145 passed under instrumentation; lines 95.51 %, regions 95.12 %, functions 93.77 % | PASS | `ci-47531918371/coverage.log`, `ci-47531065694/coverage.log` |
+| 72 | CI: `cargo audit`, `cargo deny`, SBOM (`x86_64-unknown-linux-gnu`) | run 47531918371 | no warning, ok, valid | 1617 advisories, 142 crates, no warning; `advisories ok, bans ok, licenses ok, sources ok`; CycloneDX valid, `runfoil` 66 components, `runfoil-acceptance` 95, no workspace component without a license | PASS | `ci-47531918371/{audit,deny,sbom}.log` |
+| 73 | CI: release build and acceptance, `x86_64-unknown-linux-gnu` | run 47531918371 | 61 pass | `runfoil` `a1f246ab…` (5,375,616 B), `runfoil-acceptance` `12ad2445…`; 61 passed, 0 failed | PASS | `ci-47531918371/release-candidate.log` |
+| 74 | CI: licensed archive and smoke test, `x86_64-unknown-linux-gnu` | run 47531918371 | 10 steps pass | archive `f9cd5229…` (source `git-tree:df34bc29…`); **10 of 10 steps passed**, including acceptance (61 passed, 0 failed) and the README quickstart with the extracted binary | PASS | same |
+| 75 | CI: static build, licensed archive and smoke test, `x86_64-unknown-linux-musl` | run 47531918371 | 10 steps pass | `runfoil` `85e4e162…` (5,500,520 B), `runfoil-acceptance` `9796b3c3…`; archive `a0276aa7…`; **10 of 10 steps passed** (closes row 61) | PASS | same |
+| 76 | CI: live gate, binary built in the `live-gate` job | run 47531918371 (also runs 47529840596 and 47531065694) | 27 pass | `doctor` READY; **27 passed, 0 failed** in each run | PASS | `ci-47531918371/live-gate.log` |
+| 77 | CI: live gate with `bin/runfoil` extracted from each archive | run 47531918371 | 27 pass each | gnu: **27 passed, 0 failed**; musl: **27 passed, 0 failed**; the `quit` case started through `env --default-signal` (closes row 62) | PASS | `ci-47531918371/release-candidate.log` |
+| 78 | CI: Linux lab with the static binary | run 47531918371 | 15 pass | 15 pass, 0 fail, 0 blocked; 15 mission assertions hold (inputs are the synthetic scenarios) | PASS | `research/lab/results-linux-ci/` |
+| 79 | CI: Linux benchmark (`--quick`) with live tracing overhead, static binary | run 47531918371 | completes | every measurement completed; import of 10,000 lines 0.383 s (25.6k events/s), verify 0.071 s. Live overhead: `shell-io-loop` 0.085 s direct, 7.593 s captured (×89.5; tracer 2.152 s for 160,111 events, the rest is import and writing); `shell-exec-loop` 0.090 s and 0.799 s (×8.85). Shared 2-core runner: indicative only | PASS | `research/bench/results-linux-ci/` |
+| 80 | Linux binaries across runner jobs | runs 47529840596, 47531065694, 47531918371 (trees `d821340f`, `acd9cd7e`, `df34bc29`: no compiled source changed between them) | byte-identical | gnu `a1f246ab…`/`12ad2445…` and musl `85e4e162…`/`9796b3c3…` in all three runs; the `live-gate` job's own gnu build also `a1f246ab…` | PASS | `ci-*/release-candidate.log`, `ci-47531918371/live-gate.log` |
+| 81 | musl binaries across host types | this host and run 47529840596, tree `d821340f` | identical, if the toolchain allows | not identical (macOS-built `runfoil` `687bf21a…`). Cause outside the project: Cargo hashes the host triple into the metadata of build scripts, proc macros and every crate that depends on them, and each host's `rust-lld` writes its own version string, which names the source location it was built from, into `.comment`. Reproducibility holds per build-host type | documented | `local/14-macos-reproducibility.log` |
+
+**Release verdict for code tree `df34bc29`: LOCAL CANDIDATE VERIFIED.** Every required gate
+passes on the identified source: on Linux x86_64, the primary target, the test suite (also
+with the MSRV), offline acceptance, the archive smoke test of both licensed archives and
+the live capture gate with the shipped binaries; on macOS arm64 the full local gate set;
+advisory and license checks without a warning; and the security review with no critical,
+high or medium finding open (20 low or info findings are open as accepted risks,
+[SECURITY_REVIEW.md](../security/SECURITY_REVIEW.md) section 3.6). Lab results and live tracing
+overhead are measured on Linux. Residual risks and limits are in
+[LIMITATIONS.md](../LIMITATIONS.md) and [SECURITY_REVIEW.md](../security/SECURITY_REVIEW.md).
+Publishing is a maintainer decision: version 0.1.0 is released as a GitHub release of the
+private repository, from the tree recorded with the release.
+
 ## Release gates
 
 This record is frozen with the source: it is part of the packaged tree, so it cannot
@@ -146,20 +205,25 @@ afterwards.
 | Licensed candidate archives (`scripts/package.sh --strict`, no `--local-unlicensed`): `aarch64-apple-darwin` and `x86_64-unknown-linux-musl` | run after the freeze | Results outside the archive and in the addendum. |
 | Clean rebuild in a second directory, binary and archive hash comparison | run after the freeze | Results outside the archive and in the addendum. |
 | Archive smoke test on this host (`scripts/smoke-archive.sh`) | run after the freeze | Results outside the archive and in the addendum. |
-| Linux x86_64: archive smoke, offline acceptance, live gate, live overhead | BLOCKED | No Linux x86_64 host here. Commands in [Linux x86_64 gates](#linux-x86_64-gates-to-run-on-an-authorized-host). |
-| Hosted CI run | BLOCKED | The workflow has never run on a hosted runner; pushing is outside this session's authorization. |
+| Linux x86_64: archive smoke, offline acceptance, live gate, live overhead | done (2026-12-05, CI) | Rows 74 to 79, with the archives of the tree under test. |
+| Hosted CI run | done (2026-12-05) | Run 47531918371, every job passed (rows 68 to 80). |
+| macOS reproducibility across build directories | done (2026-12-05) | Row 67. |
+| Release archives of the tagged tree | at release | Built by CI for the tagged commit (`x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`) and locally for `aarch64-apple-darwin`, each smoke-tested (`docs/engineering/RELEASING.md`). Their digests are published with the release, beside the archives. |
 
 ## Platform scope
 
 | Platform | Built | Executed | Claim |
 | --- | --- | --- | --- |
-| Linux x86_64 (primary target), offline analysis | cross-compiled for `x86_64-unknown-linux-musl` (row 29) | no | compile claim only |
-| Linux x86_64, live capture | cross-compiled (same build) | no | none: BLOCKED |
+| Linux x86_64 (primary target), offline analysis | yes: `x86_64-unknown-linux-gnu` and static `x86_64-unknown-linux-musl`, on GitHub-hosted `ubuntu-24.04` runners | yes: tests (1.99.1 and MSRV 1.88.0), coverage, acceptance and quickstart from both archives, lab, benchmarks (rows 69 to 79) | verified on that runner type |
+| Linux x86_64, live capture | same builds | yes: live gate 27/27 with each archive's binary and with a job-built binary, strace 6.8, Yama `ptrace_scope` 1 (rows 76, 77); tracing overhead measured (row 79) | verified on that runner type; other distributions, kernels and confinement (containers, seccomp, LSM policies) not tested |
 | macOS arm64 (`aarch64-apple-darwin`), offline analysis | yes | yes: tests, acceptance, lab, benchmarks, archive smoke | verified on this host |
 | macOS arm64, live capture | yes | `doctor` and capture refuse with exit 5 (`tracer_not_found`), as documented | live capture is Linux-only by design |
 | Linux arm64, Windows | no | no | none |
 
 ## Linux x86_64 gates to run on an authorized host
+
+These gates ran on GitHub-hosted runners on 2026-12-05 (rows 74 to 79, in CI's
+`release-candidate` job). The commands below repeat them on another Linux x86_64 host.
 
 Run on an authorized Linux x86_64 host with strace installed and ptrace permitted for the
 invoking user (check with `runfoil doctor`), as a regular user. Copy over the
@@ -230,6 +294,9 @@ packaging, rebuild and smoke log is `release.log` there. The unlicensed archives
 | 60 | archive smoke test, `aarch64-apple-darwin` | `scripts/smoke-archive.sh <dist-host>` | 10 steps pass | **10 of 10 passed**: regular user, checksum, members (allowlist, modes, owners, receipt match), extraction into a fresh directory, quickstart text, content scan of the extracted tree (65 files, 0 findings, 27 allowlisted), links (32 files, 363 links, 0 broken), acceptance runner (61 passed, 0 failed), README quickstart verbatim, post-run check | 0 | PASS |
 | 61 | archive smoke test, `x86_64-unknown-linux-musl` on this host | `scripts/smoke-archive.sh <dist-musl>` | steps 1 to 7 and 10 pass | steps 1 to 7 and 10 passed (content scan 65 files, 0 findings; links 0 broken); step 8 (acceptance) and step 9 (quickstart run) cannot execute an x86-64 Linux binary on macOS (`Exec format error`, exit 127 and 126) | 1 | BLOCKED (steps 8, 9: Linux host needed) |
 | 62 | Linux x86_64 smoke, acceptance, live gate, live overhead | [Linux x86_64 gates](#linux-x86_64-gates-to-run-on-an-authorized-host) with the archive of row 57 | pass | not run: no Linux x86_64 host | n/a | BLOCKED |
+
+*Superseded on 2026-12-05 by the [Linux and reproducibility pass](#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05),
+which closed rows 58, 59, 61 and 62 and changed the verdict.*
 
 **Release verdict for this candidate: INCOMPLETE.** The candidate is now licensed (MIT OR
 Apache-2.0) and redistributable as packaged: both archives carry the license files and a

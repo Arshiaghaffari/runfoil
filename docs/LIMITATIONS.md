@@ -16,13 +16,14 @@ must be re-checked against the release binary before a release.
 
 | Item | Status |
 | --- | --- |
-| Platforms executed | macOS arm64 only: build, test suite, offline import, verification and analysis. |
-| Linux x86_64 (primary target) | Cross-compiled only: the workspace passed clippy for `x86_64-unknown-linux-musl`, and `scripts/build-release.sh --target x86_64-unknown-linux-musl` built static binaries of the release candidate. That supports a compile claim only: no Linux binary has been executed. The CI workflow (`.github/workflows/ci.yml`) has not run on a hosted runner. |
-| Live capture | Never executed against a real `strace` on any host. Tested with fake tracers (POSIX `sh` scripts) only. The gate is `scripts/live-gate.sh` on an authorized Linux host. |
-| Parser input | Validated only on synthetic, hand-written traces: the acceptance fixtures (`fixtures/acceptance/`), the 15 lab scenarios (`research/lab/scenarios/`) and test inputs. No trace recorded from a real program on a real host has been imported in testing. Real strace output can contain forms these inputs do not. |
-| Minimum Rust version | 1.88 is declared. Rust 1.88.0 built the whole workspace from an empty target directory and passed the test suite in a local run on macOS arm64, on an earlier state of this tree (`docs/engineering/MEASUREMENTS.md`, section C, in the source repository), and again on the release candidate (1143 tests passed, 0 failed; `docs/engineering/VERIFICATION.md`, row 13). The CI `msrv` job, which repeats the check on Linux, has not run on a hosted runner. The candidate was built with 1.99.1. |
+| Platforms executed | Linux x86_64, on GitHub-hosted `ubuntu-24.04` runners in CI (run 47531918371, 2026-12-05, code tree `df34bc29`; [record](engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)), and macOS arm64, locally: build, test suite, offline import, verification and analysis on both; live capture on Linux only. Linux arm64 and other systems: not built and not tested. |
+| Linux x86_64 (primary target) | Built natively by the CI workflow (`.github/workflows/ci.yml`) on GitHub-hosted `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws, 2 cores) for `x86_64-unknown-linux-gnu` and the static `x86_64-unknown-linux-musl`, with rustc 1.99.1. There 1145 tests passed, 0 failed; line coverage was 95.51 % (regions 95.12 %, functions 93.77 %); both licensed archives passed the archive smoke test (10 of 10 steps, including offline acceptance, 61 passed, 0 failed, and the README quickstart with the extracted binary); and the 15 lab scenarios passed. Only that runner type was tested: other distributions and kernels were not. |
+| Live capture | `scripts/live-gate.sh` passed 27 of 27 checks against strace 6.8 on those runners (Yama `ptrace_scope` 1), three times in the final run: with a binary built in CI and with the `bin/runfoil` of each Linux archive. It covers `runfoil doctor`, a clean exit, a non-zero exit of the traced program, a timeout, an interrupt with `SIGQUIT`, Runfoil killed with `SIGKILL` (the tracer dies with it) and removal of the stale spool by the next capture. Not tested: containers, seccomp, AppArmor or SELinux restrictions, other `ptrace_scope` values, and programs other than `true`, `sh` and `sleep`. The test suite also exercises capture with fake tracers (POSIX `sh` scripts). |
+| Parser input | Validated on synthetic, hand-written traces (the acceptance fixtures in `fixtures/acceptance/`, the 15 lab scenarios in `research/lab/scenarios/` and test inputs) and on the live gate's strace 6.8 captures of small programs (`true`, `sh`, `sleep`). No trace recorded from a real application has been imported in testing. Real strace output can contain forms these inputs do not. |
+| Minimum Rust version | 1.88 is declared. Rust 1.88.0 built the whole workspace from an empty target directory and passed the test suite in a local run on macOS arm64, on an earlier state of this tree (`docs/engineering/MEASUREMENTS.md`, section C, in the source repository), and again on the release candidate (1143 tests passed, 0 failed; `docs/engineering/VERIFICATION.md`, row 13). The CI `msrv` job repeats the check on Linux: on a GitHub-hosted `ubuntu-24.04` runner it passed with Rust 1.88.0 (1145 tests passed, 0 failed; row 70). The candidate was built with 1.99.1. |
 | Integrations | The Splunk and Elasticsearch/OpenSearch recipes were checked only as local transformations of sample records; nothing was ingested into a live instance ([INTEGRATIONS.md](INTEGRATIONS.md)). |
-| Distribution | Licensed MIT OR Apache-2.0, but not published: no public release, no signed archives, no distribution packages. |
+| Reproducible builds | Byte-identical per build-host type only. The Linux binaries were identical across three independent CI runner jobs; the macOS binaries are identical across build directories (`scripts/build-release.sh` passes `-oso_prefix` to the linker). Builds of the same target on different host types (for example the musl binary built on macOS and on Linux) differ: Cargo mixes the host triple into the metadata of build scripts, proc macros and their dependents, and each host's `rust-lld` records its own version string. |
+| Distribution | Licensed MIT OR Apache-2.0. Version 0.1.0 is distributed only as a GitHub release of a private repository: not publicly available, no signed archives, no distribution packages. |
 
 ## 2. What a system call trace cannot show
 
@@ -251,7 +252,8 @@ Specified in [BASELINES.md](BASELINES.md) and
 
 ## 9. Live capture
 
-Specified in [CAPTURE.md#limitations](CAPTURE.md#limitations). Not yet executed on a real host.
+Specified in [CAPTURE.md#limitations](CAPTURE.md#limitations). Executed only on GitHub-hosted
+`ubuntu-24.04` x86_64 runners, by the live gate with strace 6.8 (section 1).
 
 * **Supported only on Linux**, through an `strace` subprocess (`runfoil doctor` reports live
   capture as unavailable elsewhere; Runfoil does not refuse to start it, which its tests use
@@ -277,9 +279,10 @@ Specified in [CAPTURE.md#limitations](CAPTURE.md#limitations). Not yet executed 
   such as `SIGSEGV` or `SIGABRT`, and on Linux `SIGSTKFLT` or a real-time signal). No
   evidence is written. The spool directory, with the
   raw trace, stays until the next capture in the same spool parent removes it as stale. On
-  Linux the tracer is tied to Runfoil's lifetime (`PR_SET_PDEATHSIG`) and dies with it; the
-  traced program dies too only when the tracer supports `--kill-on-exit`, and otherwise
-  keeps running untraced. A set-user-ID, set-group-ID or file-capability tracer binary is
+  Linux the tracer is tied to Runfoil's lifetime (`PR_SET_PDEATHSIG`) and dies with it (the
+  live gate's `SIGKILL` case checks this and the stale-spool removal); the traced program
+  dies too only when the tracer supports `--kill-on-exit`, and otherwise keeps running
+  untraced. A set-user-ID, set-group-ID or file-capability tracer binary is
   not covered (FS-2) ([CAPTURE.md#limitations](CAPTURE.md#limitations)).
   <!-- verify-after-fix: FS-2 -->
 * **Suspend.** `Ctrl-Z` (`SIGTSTP`) pauses the tracer, so every tracee waits at its next

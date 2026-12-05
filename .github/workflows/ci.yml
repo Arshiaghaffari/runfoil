@@ -2,9 +2,9 @@
 #
 # * Token: `contents: read` for every job; no secrets; no `pull_request_target`.
 # * Third-party actions are pinned to full commit SHAs (the comment names the release tag):
-#   actions/checkout v7.0.1 and actions/upload-artifact v7.0.2 only. The pins were supplied
-#   to the packaging pass and kept as given; they were not re-resolved against the upstream
-#   tags there (see docs/engineering/SUPPLY_CHAIN.md). No other action is used: toolchains
+#   actions/checkout v7.0.1 and actions/upload-artifact v7.0.2 only. Both pins were
+#   resolved against the upstream tags on 2026-12-05 and match
+#   (docs/engineering/SUPPLY_CHAIN.md). No other action is used: toolchains
 #   come from rustup on the runner (versions from rust-toolchain.toml and Cargo.toml, and a
 #   dated nightly for the fuzz job), and cargo tools are installed with
 #   `cargo install --locked` at pinned versions.
