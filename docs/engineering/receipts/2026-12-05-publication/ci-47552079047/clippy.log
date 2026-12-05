@@ -1,0 +1,10 @@
+# job: clippy
+# workflow run: 47552079047
+# commit: 671217d
+# tree: 9b8b3e448c5d78957a1a6d07d877d8401b3f7cad
+# runner: GitHub-hosted ubuntu-24.04 (x86_64)
+# lines: result lines of the job log (timestamps removed; <checkout> is the runner checkout, ~ the runner home)
+
+##[group]Run channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+##[group]Run cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 42.63s

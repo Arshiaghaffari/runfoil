@@ -97,9 +97,19 @@ manifest digest SHA-256 over the exact file bytes, rule set version 2 with 15 ru
   smoke test, live gate, lab and benchmark, and a live gate job. The runs for this release
   are recorded in `docs/engineering/VERIFICATION.md`.
 
-**Documentation:** README with a quickstart that is run verbatim, installation, quickstart,
-CLI reference, capture, evidence model, integrity, detection engine, baselines, outputs,
-integrations, privacy, limitations, threat model, roadmap, architecture and four ADRs.
+**Documentation:** README with use cases, an architecture overview, a quickstart that is
+run verbatim, the recorded verification results, the research methodology and a statement
+on AI-assisted engineering; installation, quickstart, CLI reference, capture, evidence
+model, integrity, detection engine, baselines, outputs, integrations, privacy, limitations,
+threat model, roadmap, architecture and four ADRs. The source repository also has
+`SUPPORTING_EVIDENCE.md` (problem, contributions, method, results, security findings,
+limits and AI assistance in one place) and the technical evaluation report
+`research/REPORT.md`; neither is packed into the archives.
+
+**Release assets:** one archive per target (`x86_64-unknown-linux-gnu`, static
+`x86_64-unknown-linux-musl`, `aarch64-apple-darwin`) with its `.sha256` file and package
+receipt, `SHA256SUMS`, CycloneDX SBOMs per target, both license files and the third-party
+license texts of each archive.
 
 ### Changes since earlier development builds
 

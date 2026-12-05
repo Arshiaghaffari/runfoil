@@ -6,14 +6,15 @@ supported platforms, prerequisites, building from source, the candidate archive,
 completions and the extra requirements of live capture.
 
 > **License:** MIT OR Apache-2.0, at your option ([LICENSE-MIT](../LICENSE-MIT),
-> [LICENSE-APACHE](../LICENSE-APACHE)). Runfoil 0.1.0 is released only as a GitHub
-> release of a private repository; build it from source or use a release archive.
+> [LICENSE-APACHE](../LICENSE-APACHE)). Runfoil 0.1.0 is published as the GitHub
+> release `v0.1.0`, with archives for Linux x86_64 (`gnu` and static `musl`) and macOS
+> arm64; or build it from source.
 
 ## Supported platforms
 
 | Platform | Status in 0.1.0 |
 | --- | --- |
-| Linux x86_64 | Primary target. Built (`x86_64-unknown-linux-gnu` and static `x86_64-unknown-linux-musl`) and tested by the CI workflow (`.github/workflows/ci.yml`) on GitHub-hosted `ubuntu-24.04` x86_64 runners: 1145 tests passed, and both licensed archives passed the archive smoke test (run 47531918371, 2026-12-05; [record](engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)). Other distributions and kernels are not tested. |
+| Linux x86_64 | Primary target. Built (`x86_64-unknown-linux-gnu` and static `x86_64-unknown-linux-musl`) and tested by the CI workflow (`.github/workflows/ci.yml`) on GitHub-hosted `ubuntu-24.04` x86_64 runners: 1145 tests passed, and both licensed archives passed the archive smoke test (run 47557962530, 2026-12-05; [record](engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)). Other distributions and kernels are not tested. |
 | Linux live capture | Implemented. `scripts/live-gate.sh` passed 27 of 27 checks against strace 6.8 on those runners (Yama `ptrace_scope` 1), with the binary of each Linux archive. Containers and seccomp, AppArmor or SELinux restrictions are not tested. |
 | macOS arm64 | Built and executed for offline import, verification and analysis. Live capture is unavailable (`runfoil doctor` says so; `runfoil capture` exits 5). |
 | Other platforms | Not built and not tested. |
@@ -25,6 +26,33 @@ What works where:
 | `import strace`, `verify`, `inspect`, `diagnose`, `report`, `export`, `graph`, `diff`, `fingerprint`, `baseline`, `rules`, `version`, `completions` | Only the binary. Works offline on any platform where it builds. |
 | `capture` | Linux, `strace`, and a host policy that permits `ptrace` (see [Live capture](#live-capture-requirements)). |
 | `doctor` | Only the binary. It reports why capture is or is not available and always exits 0. |
+
+## Download a release archive
+
+The GitHub release [`v0.1.0`](https://github.com/Arshiaghaffari/runfoil/releases/tag/v0.1.0)
+has one archive per target, each with a `.sha256` file and a package receipt
+`receipt-<target>.json`, plus `SHA256SUMS` over all archives and CycloneDX SBOMs:
+
+| Archive | Platform |
+| --- | --- |
+| `runfoil-0.1.0-x86_64-unknown-linux-musl.tar.gz` | Linux x86_64, statically linked (no glibc version requirement) |
+| `runfoil-0.1.0-x86_64-unknown-linux-gnu.tar.gz` | Linux x86_64, glibc |
+| `runfoil-0.1.0-aarch64-apple-darwin.tar.gz` | macOS arm64 (offline commands; no live capture) |
+
+```sh
+T=x86_64-unknown-linux-musl
+U=https://github.com/Arshiaghaffari/runfoil/releases/download/v0.1.0
+curl -fL -O "$U/runfoil-0.1.0-$T.tar.gz" -O "$U/runfoil-0.1.0-$T.tar.gz.sha256"
+shasum -a 256 -c "runfoil-0.1.0-$T.tar.gz.sha256"   # or: sha256sum -c
+mkdir runfoil && tar -xzf "runfoil-0.1.0-$T.tar.gz" -C runfoil
+cd "runfoil/runfoil-0.1.0-$T"
+bin/runfoil-acceptance --cli bin/runfoil --fixtures fixtures/acceptance --schemas schemas
+```
+
+The archive is not signed: the checksum shows that the download matches the published
+file, not who built it. To check the binaries themselves, rebuild them from the tag on the
+same kind of host and compare (see the candidate archive section below). Install the
+binary as described in [Install the binary](#install-the-binary).
 
 ## Prerequisites for building
 

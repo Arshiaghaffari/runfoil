@@ -1,0 +1,166 @@
+# job: test
+# workflow run: 47557962530
+# commit: 4c71df5
+# tree: 911444290a472d1f1f451a7afae41a9044e79aa9
+# runner: GitHub-hosted ubuntu-24.04 (x86_64)
+# lines: result lines of the job log (timestamps removed; <checkout> is the runner checkout, ~ the runner home)
+
+##[group]Run channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+##[group]Run cargo test --workspace --all-targets --all-features --locked --no-fail-fast
+     Running unittests src/main.rs (target/debug/deps/runfoil-dadac92d1ea1ad3f)
+test result: ok. 56 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+     Running tests/analysis.rs (target/debug/deps/analysis-3bf7524b732fe357)
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+     Running tests/capture.rs (target/debug/deps/capture-02b4dd34ad4b5e95)
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.39s
+     Running tests/compare.rs (target/debug/deps/compare-a5445515868d25b0)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+     Running tests/destinations.rs (target/debug/deps/destinations-f0c478cefd8a5d22)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+     Running tests/docs.rs (target/debug/deps/docs-7b8701998c42f2e5)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/help.rs (target/debug/deps/help-3075035e8bc9c42d)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests/import_verify.rs (target/debug/deps/import_verify-22f19ef4a6a41822)
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.06s
+     Running tests/misc.rs (target/debug/deps/misc-195c3f4dabef2b66)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+     Running unittests src/main.rs (target/debug/deps/runfoil_acceptance-d281438f6f5bc28d)
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/end_to_end.rs (target/debug/deps/end_to_end-3911c7e692611f7c)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.02s
+     Running unittests src/lib.rs (target/debug/deps/runfoil_analysis-4b60b6a1eaaa52f8)
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-fc739736d6be307e)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/attribution.rs (target/debug/deps/attribution-ad8606fbba1700c7)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/behavioral_rules.rs (target/debug/deps/behavioral_rules-457c89c3b85d9665)
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/claims.rs (target/debug/deps/claims-87265c6621197319)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/diagnostic_rules.rs (target/debug/deps/diagnostic_rules-9bd3f87824d0dcbb)
+     Running tests/graph.rs (target/debug/deps/graph-021b3cedaca6da72)
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/limits_privacy.rs (target/debug/deps/limits_privacy-60b00f07c0e26aa5)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/properties.rs (target/debug/deps/properties-2cd5cbfdc3f88254)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+     Running tests/schemas.rs (target/debug/deps/schemas-a6ee15dc5bf9f4d6)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running unittests src/lib.rs (target/debug/deps/runfoil_capture-de78ef58cd730964)
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+     Running tests/capture.rs (target/debug/deps/capture-a713e209fa2e47f4)
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+     Running tests/privacy.rs (target/debug/deps/privacy-895cb50de9c0f9b3)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+     Running tests/probe_and_signals.rs (target/debug/deps/probe_and_signals-5603b9619b797198)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running unittests src/lib.rs (target/debug/deps/runfoil_compare-4520bd0732229f98)
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-2c057c5aca77dc18)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests/alloc.rs (target/debug/deps/alloc-9955b5c9a9815f4a)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.86s
+     Running tests/baseline.rs (target/debug/deps/baseline-0f5b9bbdff77c1e1)
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+     Running tests/fingerprint.rs (target/debug/deps/fingerprint-e641d3adc09d9ce7)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/hygiene.rs (target/debug/deps/hygiene-d8dd095ce8e34cb9)
+     Running tests/normalize.rs (target/debug/deps/normalize-b76c8f4f4837eb60)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+     Running tests/props.rs (target/debug/deps/props-91e6d64ed796e599)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+     Running tests/schemas.rs (target/debug/deps/schemas-1c55dfe9f7aada03)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running unittests src/lib.rs (target/debug/deps/runfoil_core-bcf97144c42782d3)
+test result: ok. 92 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+     Running unittests src/lib.rs (target/debug/deps/runfoil_evidence-757e78b0f5656518)
+test result: ok. 55 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.60s
+     Running tests/alloc.rs (target/debug/deps/alloc-494b184b0e37b35d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.47s
+     Running tests/bundle.rs (target/debug/deps/bundle-4656b840ca582e58)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running tests/hygiene.rs (target/debug/deps/hygiene-f7b098e38bbc8e05)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/load.rs (target/debug/deps/load-3c73658dafa32795)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/privacy.rs (target/debug/deps/privacy-6d3b227340c67005)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/props.rs (target/debug/deps/props-b4e0bfc504a2b39f)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.61s
+     Running tests/roundtrip.rs (target/debug/deps/roundtrip-a907da4ea3d3b0a6)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/schemas.rs (target/debug/deps/schemas-7694bcd5ae008c4e)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+     Running tests/verify.rs (target/debug/deps/verify-0f3fe301a160cbcd)
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+     Running unittests src/lib.rs (target/debug/deps/runfoil_report-f122b13d7057fd1f)
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-5e0486dbd470c321)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+     Running tests/bounds.rs (target/debug/deps/bounds-3cf1682c09dbd9ea)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+     Running tests/check_export.rs (target/debug/deps/check_export-18b55067053c7827)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+     Running tests/context.rs (target/debug/deps/context-e800485f25150b38)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/export_redact_home.rs (target/debug/deps/export_redact_home-206ae4035eb27d71)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/hostile.rs (target/debug/deps/hostile-4515a89f55b74726)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/process_labels.rs (target/debug/deps/process_labels-572954c4c850c38e)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/props.rs (target/debug/deps/props-0882c0b9c29f93d8)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+     Running tests/schemas.rs (target/debug/deps/schemas-5066e32751a13de0)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+     Running unittests src/lib.rs (target/debug/deps/runfoil_runtime-457f6e19bcdcf734)
+     Running tests/descriptors.rs (target/debug/deps/descriptors-088b3731b284d185)
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/files.rs (target/debug/deps/files-c05942c24d6b3765)
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/network.rs (target/debug/deps/network-b0e01d0340c10616)
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/process.rs (target/debug/deps/process-cb3f61ac12965024)
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.60s
+     Running tests/scenario.rs (target/debug/deps/scenario-c484d19ad196e1cf)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+     Running unittests src/lib.rs (target/debug/deps/runfoil_strace-339673cc716e14c7)
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-8b21be5e5d0f19c7)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running tests/grammar.rs (target/debug/deps/grammar-8aea8f7cb5141185)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/hygiene.rs (target/debug/deps/hygiene-0a7794b057649e85)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/limits.rs (target/debug/deps/limits-1802e180032f69ed)
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+     Running tests/persisted_limits.rs (target/debug/deps/persisted_limits-e22fbad3eb2b5d62)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.66s
+     Running tests/process.rs (target/debug/deps/process-867e2fce9d254a2f)
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.79s
+     Running tests/redaction.rs (target/debug/deps/redaction-2bc5423a3b57aee3)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/robustness.rs (target/debug/deps/robustness-01110d5f9cf31cf7)
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.06s
+##[group]Run cargo test --workspace --doc --locked
+   Doc-tests runfoil_analysis
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests runfoil_capture
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests runfoil_compare
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests runfoil_core
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests runfoil_evidence
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests runfoil_report
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests runfoil_runtime
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests runfoil_strace
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

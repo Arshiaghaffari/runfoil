@@ -1,0 +1,17 @@
+# job: source-scan
+# workflow run: 47552079047
+# commit: 671217d
+# tree: 9b8b3e448c5d78957a1a6d07d877d8401b3f7cad
+# runner: GitHub-hosted ubuntu-24.04 (x86_64)
+# lines: result lines of the job log (timestamps removed; <checkout> is the runner checkout, ~ the runner home)
+
+##[group]Run git ls-files -z | python3 -I -B scripts/secret-scan.py \
+  --allowlist packaging/secret-scan-allowlist.txt --files-from - --report-unused
+secret-scan: 535 files scanned, 0 findings, 297 allowlisted, 0 I/O errors
+##[group]Run python3 -I -B -m unittest discover -s scripts/tests -t scripts/tests -v
+test_bad_finding_ids_are_rejected_without_a_bulk_body (test_supply_chain.CheckExportTest.test_bad_finding_ids_are_rejected_without_a_bulk_body) ... ok
+test_valid_finding_ids_pass (test_supply_chain.CheckExportTest.test_valid_finding_ids_pass) ... ok
+Ran 36 tests in 7.165s
+OK
+##[group]Run python3 -I -B packaging/check_links.py --self-test
+check-links: 253 files, 762 relative links checked, 0 broken, 0 I/O errors

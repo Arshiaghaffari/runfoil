@@ -281,7 +281,7 @@ them only with runs on the same host. Throughput is measured and reported, never
 ## Linux CI run
 
 `results-linux-ci/` holds a run of the same fifteen synthetic scenarios on Linux, made on
-2026-12-05 by CI run 47531918371 (commit `852e272`, code tree `df34bc29…`) on a
+2026-12-05 by CI run 47531918371 (a run of the repository's pre-publication copy, whose logs are not public; see `docs/engineering/VERIFICATION.md`, Public repository; commit `3b91f4b`, code tree `df34bc29…`) on a
 GitHub-hosted `ubuntu-24.04` x86_64 runner (Ubuntu 24.04.5 LTS, 2 cores), with the static
 `x86_64-unknown-linux-musl` `runfoil` built in that run (sha256 `85e4e162…`): 15 pass,
 0 fail, 0 blocked; all 15 mission assertions hold; 518 of 518 mandatory checks pass. The

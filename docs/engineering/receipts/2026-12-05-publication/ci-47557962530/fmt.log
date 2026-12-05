@@ -1,0 +1,10 @@
+# job: fmt
+# workflow run: 47557962530
+# commit: 4c71df5
+# tree: 911444290a472d1f1f451a7afae41a9044e79aa9
+# runner: GitHub-hosted ubuntu-24.04 (x86_64)
+# lines: result lines of the job log (timestamps removed; <checkout> is the runner checkout, ~ the runner home)
+
+##[group]Run channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+rustup toolchain install "$channel" --profile minimal --component rustfmt --component clippy
+##[group]Run cargo fmt --all -- --check

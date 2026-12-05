@@ -152,6 +152,10 @@ scripts/live-gate.sh ./target/release/runfoil
 
 ## Reporting bugs
 
+Report bugs and feature requests as GitHub issues, and use GitHub Discussions for questions
+and feedback. Report security problems privately, as described in
+[SECURITY.md](SECURITY.md), never in an issue or discussion.
+
 Include the Runfoil version (`runfoil version`), the platform, the exact command, the exit
 code, the standard error output, and a minimal **synthetic** input that reproduces the
 problem. If the problem needs a real trace, describe its shape instead of attaching it.

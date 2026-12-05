@@ -189,7 +189,7 @@ for the terminal. The lines are not redacted, and a warning says so
 * CI uses least-privilege permissions (`contents: read`), pins third-party actions to
   commit hashes, never persists checkout credentials, uses no secrets and has no
   `pull_request_target` trigger (`.github/workflows/ci.yml`). It runs on GitHub-hosted
-  `ubuntu-24.04` runners; run 47531918371 (2026-12-05) passed every job, including the
+  `ubuntu-24.04` runners; run 47557962530 (2026-12-05) passed every job, including the
   live gate ([engineering/SUPPLY_CHAIN.md](../engineering/SUPPLY_CHAIN.md),
   [engineering/VERIFICATION.md](../engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
 * A scheduled and manually started CI job builds the fuzz targets with a pinned nightly

@@ -10,13 +10,16 @@ Made by the maintainer on 2026-12-05:
 
 * License: MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`). The MIT copyright line
   names "The Runfoil Authors".
-* Form: a GitHub release inside the private repository. The repository stays private, so
-  only people with access to it can see the release.
+* Form: a public GitHub release. The repository, private until then, is made public
+  before the tag is pushed. (A first decision the same day, a release inside the private
+  repository, was replaced by this one before anything was tagged.)
 * Branching: `release/0.1.0` is merged into `main` with a pull request, and the tag is set
   on the resulting `main` commit.
+* Security reports: GitHub private vulnerability reporting, enabled in the repository
+  settings once the repository is public (`SECURITY.md`).
+* Feedback: GitHub issues and Discussions (Discussions enabled with the switch to public).
 
-Open, and required before a public release: a private vulnerability reporting channel in
-`SECURITY.md` and a contact for conduct reports in `CODE_OF_CONDUCT.md`.
+Open: a contact for conduct reports in `CODE_OF_CONDUCT.md`.
 
 ## Procedure
 
@@ -33,6 +36,7 @@ that the archives must record as `source.identity` (`git-tree:<tree>`).
    ```sh
    gh run download RUN_ID -n runfoil-candidate-x86_64-linux -D dist/x86_64-unknown-linux-gnu
    gh run download RUN_ID -n runfoil-candidate-x86_64-linux-musl -D dist/x86_64-unknown-linux-musl
+   gh run download RUN_ID -n runfoil-sbom-x86_64-linux -D dist/sbom
    ```
 
    Check each checksum file (`shasum -a 256 -c`) and that each `receipt.json` records
@@ -53,17 +57,26 @@ that the archives must record as `source.identity` (`git-tree:<tree>`).
 
    A second build in another target directory must give byte-identical binaries
    (`scripts/build-release.sh` passes `-oso_prefix`).
-6. **Release.** Name each receipt after its target (`receipt-<target>.json`, since all three
-   are called `receipt.json`), write `SHA256SUMS` over the three archives, and create the
-   release with the notes:
+6. **Release.** Attach, besides the three archives and their `.sha256` files:
+   * each `receipt.json`, renamed `receipt-<target>.json` (all three have the same name);
+   * CycloneDX SBOMs, `sbom-<package>-<target>.cdx.json` for `runfoil` and
+     `runfoil-acceptance`: for `x86_64-unknown-linux-gnu` the files of the CI `sbom` job, for
+     the other two targets `scripts/sbom.sh --target <target>` run in the clean export of
+     step 5 (it needs the target's standard library: `rustup target add`);
+   * `LICENSE-MIT`, `LICENSE-APACHE`, and each archive's `THIRD_PARTY_LICENSES.txt` as
+     `THIRD_PARTY_LICENSES-<target>.txt` (the musl one also covers the C runtime);
+   * `SHA256SUMS` over every other attached file.
+
+   Then create the release with the notes:
 
    ```sh
    gh release create v0.1.0 --verify-tag --title "Runfoil 0.1.0" --notes-file NOTES.md \
-     <three archives> <three .sha256 files> <three receipts> SHA256SUMS
+     <three archives> <three .sha256 files> <three receipts> <SBOMs> <license files> SHA256SUMS
    ```
 
-7. **Check.** Download the release assets into an empty directory and check `SHA256SUMS`
-   and each `.sha256` file.
+7. **Check.** Without credentials, download every release asset into an empty directory,
+   check `SHA256SUMS` and each `.sha256` file, and run the archive smoke test on the
+   downloaded archive of the host's platform.
 
 ## Release notes
 
