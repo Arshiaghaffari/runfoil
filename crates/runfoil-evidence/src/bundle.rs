@@ -24,6 +24,11 @@
 //!    back (a permission or I/O error), no other writer was observed: withdraw the manifest
 //!    the same way and report [`BundleError::CommitUnchecked`].
 //!
+//!    Device and inode identify a file only among files that exist at the same time: a
+//!    file another writer creates after deleting this writer's manifest can reuse its
+//!    inode number (see [`FileIdentity`]). The byte comparison still detects such a
+//!    replacement unless its bytes are identical.
+//!
 //! Because the evidence is fully written and synced before step 1, a failure while
 //! serializing or writing it (including [`BundleError::TooLarge`]) leaves an existing
 //! bundle committed and untouched, and the window between uncommit and publication is a
@@ -949,6 +954,10 @@ mod tests {
         assert!(matches!(a.read_back_manifest(id), ReadBack::Ours));
         a.check_commit(id).unwrap();
         assert!(id.is_at(&a.manifest_path));
+        // Keep A's manifest open so its inode stays allocated and cannot be reused by the
+        // replacements below (see `FileIdentity`).
+        #[cfg(unix)]
+        let _pin = fs::File::open(&a.manifest_path).unwrap();
         // Another writer replaces the manifest with its own file (new inode, other bytes).
         fs::remove_file(&a.manifest_path).unwrap();
         fs::write(&a.manifest_path, b"{}\n").unwrap();
@@ -1356,7 +1365,9 @@ mod tests {
         .unwrap();
         plan.write_evidence().unwrap();
         let id = plan.publish_manifest().unwrap();
-        // The manifest is replaced by another, unreadable file.
+        // The manifest is replaced by another, unreadable file. The open handle keeps the
+        // published inode allocated, so the replacement cannot reuse its number.
+        let _pin = fs::File::open(&plan.manifest_path).unwrap();
         fs::remove_file(&plan.manifest_path).unwrap();
         fs::write(&plan.manifest_path, b"theirs").unwrap();
         if !lock(&plan.manifest_path) {
@@ -1382,6 +1393,7 @@ mod tests {
         .unwrap();
         plan.write_evidence().unwrap();
         let id = plan.publish_manifest().unwrap();
+        let _pin = fs::File::open(&ev).unwrap();
         fs::remove_file(&ev).unwrap();
         fs::write(&ev, b"theirs").unwrap();
         assert!(lock(&ev));
