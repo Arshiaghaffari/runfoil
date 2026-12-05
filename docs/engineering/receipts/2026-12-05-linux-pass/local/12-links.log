@@ -1,0 +1,10 @@
+# gate: 12-links
+# tree: df34bc29b7edcdaf17435e2810ec2108c8ae4611
+# Cargo.lock sha256: 57752efc55f91f2439f1dfadc8f536e5787d8d10de6bb1a724bdcd120dd169a2
+# cwd: <repo>
+# command: bash -c python3 -I -B packaging/check_links.py --self-test && git ls-files -z -- '*.md' '*.rs' | python3 -I -B packaging/check_links.py --root . --code-paths --files-from -
+# exit: 0
+# seconds: 0
+
+check-links self-test passed
+check-links: 250 files, 716 relative links checked, 0 broken, 0 I/O errors

@@ -188,8 +188,10 @@ for the terminal. The lines are not redacted, and a warning says so
   code is checked not to contain fixture names (`crates/*/tests/hygiene.rs`).
 * CI uses least-privilege permissions (`contents: read`), pins third-party actions to
   commit hashes, never persists checkout credentials, uses no secrets and has no
-  `pull_request_target` trigger (`.github/workflows/ci.yml`). It has not run on a hosted
-  runner yet ([engineering/SUPPLY_CHAIN.md](../engineering/SUPPLY_CHAIN.md)).
+  `pull_request_target` trigger (`.github/workflows/ci.yml`). It runs on GitHub-hosted
+  `ubuntu-24.04` runners; run 47531918371 (2026-12-05) passed every job, including the
+  live gate ([engineering/SUPPLY_CHAIN.md](../engineering/SUPPLY_CHAIN.md),
+  [engineering/VERIFICATION.md](../engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
 * A scheduled and manually started CI job builds the fuzz targets with a pinned nightly
   toolchain, replays every seed and regression input, and fuzzes each target for a bounded
   time (`fuzz/`).
@@ -265,9 +267,12 @@ for the terminal. The lines are not redacted, and a warning says so
 * **Baseline source records are not integrity-protected.** `content_sha256` covers the
   behavior list only; editing `sources[]` (for example removing `events_sha256`) changes or
   weakens the capture ID collision check without failing `inspect`.
-* **Unvalidated environments.** Live capture has not been executed on a real host, the
-  parser has been validated only on synthetic traces, and the CI workflow has not run on a
-  hosted runner ([LIMITATIONS.md](../LIMITATIONS.md)).
+* **Unvalidated environments.** Live capture has been executed only on GitHub-hosted
+  `ubuntu-24.04` x86_64 runners (strace 6.8, Yama `ptrace_scope` 1) by the live gate; other
+  distributions, kernels, Linux arm64, containers and seccomp, AppArmor or SELinux policies
+  are untested. The parser has been validated only on synthetic traces and the live gate's
+  captures of small programs (`true`, `sh`, `sleep`), not on traces of real applications
+  ([LIMITATIONS.md](../LIMITATIONS.md#1-validation-status-of-this-candidate)).
 
 ## 7. Out of scope
 

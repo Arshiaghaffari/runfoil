@@ -4,10 +4,11 @@ All notable changes to Runfoil are recorded here. Every change to a persisted or
 machine-readable format must add a migration note to the entry that introduces it
 ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
-## [Unreleased] — 0.1.0 candidate
+## [0.1.0] — 2026-12-05
 
-First release candidate. Not released. Licensed under MIT OR Apache-2.0 (`LICENSE-MIT`,
-`LICENSE-APACHE`).
+First release. Licensed under MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).
+Verified on Linux x86_64 (GitHub-hosted `ubuntu-24.04` runners, live capture included) and
+macOS arm64 ([docs/engineering/VERIFICATION.md](docs/engineering/VERIFICATION.md)).
 
 ### Added
 
@@ -15,7 +16,7 @@ First release candidate. Not released. Licensed under MIT OR Apache-2.0 (`LICENS
 
 | Command | Purpose |
 | --- | --- |
-| `capture` | Run a program under `strace` (Linux) and write redacted evidence plus its manifest. Not yet executed against a real tracer. |
+| `capture` | Run a program under `strace` (Linux) and write redacted evidence plus its manifest. Executed against strace 6.8 by the live gate (`scripts/live-gate.sh`) on Linux x86_64. |
 | `import strace` | Import existing `strace` text output as evidence plus manifest |
 | `inspect` | Capture summary, accounting and processes, or one event with its raw source lines (`--source`) |
 | `verify` | Verify evidence against its detached manifest: integrity, structure, completeness, provenance |
@@ -91,8 +92,10 @@ manifest digest SHA-256 over the exact file bytes, rule set version 2 with 15 ru
 * `research/run-lab.sh` (lab scenarios) and `research/bench/run-bench.sh` (benchmarks),
   both `bash` and the Python 3 standard library only.
 * CI workflow (`.github/workflows/ci.yml`): formatting, lints, tests, documentation, MSRV,
-  dependency audit, coverage, release build with acceptance and archive smoke test, live gate.
-  No run of it is recorded yet.
+  dependency audit and license policy, coverage, SBOM, content scan, release builds and
+  archives for `x86_64-unknown-linux-gnu` and `x86_64-unknown-linux-musl` with acceptance,
+  smoke test, live gate, lab and benchmark, and a live gate job. The runs for this release
+  are recorded in `docs/engineering/VERIFICATION.md`.
 
 **Documentation:** README with a quickstart that is run verbatim, installation, quickstart,
 CLI reference, capture, evidence model, integrity, detection engine, baselines, outputs,
@@ -154,7 +157,12 @@ development builds of this candidate may exist. These changes affect them.
   the stale-spool sweep could remove.
 * The bundle writer reports `concurrent_writer` only for a change it observed: another file
   (by device and inode), or none, at the manifest path, or evidence that is gone or has
-  other content. When it cannot read back its own manifest or evidence to check the commit
+  other content. Device and inode tell apart only files that exist at the same time: a
+  replacement created after the original was deleted can reuse its inode (Linux file
+  systems do so at once). The byte comparison still detects a replacement with other
+  content; one with identical bytes is not detected, and a withdrawn manifest can then take
+  that replacement with it. This needs two writers racing on the same output path
+  ([docs/INTEGRITY.md](docs/INTEGRITY.md), step 4). When it cannot read back its own manifest or evidence to check the commit
   (a permission or I/O error), it removes its manifest and fails with `write_failed`
   ("cannot read back … to check the bundle just written: …; its manifest was removed, so
   this bundle was not committed").
@@ -341,6 +349,25 @@ development builds of this candidate may exist. These changes affect them.
   message instead of a Python traceback.
 * `runfoil-acceptance` refuses fixtures, schemas, raw inputs and `--cli` that are not
   regular files or exceed the limit (64 MiB for inputs, 1 GiB for the binary), with exit 2.
+* `scripts/build-release.sh` passes `-oso_prefix <target dir>` to the linker for Apple
+  targets, so the macOS binaries no longer depend on the build directory: the linker
+  computed `LC_UUID`, and with it the ad-hoc code signature, over object-file paths in the
+  target directory. It refuses a target directory whose path contains a comma.
+  Reproducibility holds per build-host type: a `x86_64-unknown-linux-musl` build on macOS
+  and one on Linux differ, because Cargo mixes the host triple into the metadata of build
+  scripts, proc macros and every crate that depends on them, and each host's `rust-lld`
+  records its own version string.
+* `scripts/live-gate.sh` starts each background capture with `SIGINT` and `SIGQUIT` reset
+  to their default actions (`env --default-signal`, or `python3` when that option is
+  missing). A non-interactive shell starts background jobs with both ignored, and Runfoil
+  keeps a signal ignored at startup ignored, so the `quit` case could not interrupt the
+  capture; without either launcher the case is reported as not run.
+* CI: the release-candidate job also builds, packages and smoke-tests the static
+  `x86_64-unknown-linux-musl` archive, and runs the live gate with the binary from each
+  archive, the lab with the static binary and a quick benchmark that includes the live
+  tracing overhead. The test, MSRV and coverage jobs use `--no-fail-fast`. The coverage job
+  makes raw profiles that tests wrote under a restrictive umask readable before merging
+  them.
 
 **Profile identifiers.** The redaction rules and the capture-ID preimage changed during
 development, but the identifiers stay `runfoil-redact/1` and `runfoil-capture-id/1`.
@@ -366,11 +393,14 @@ identifier ([docs/PRIVACY.md](docs/PRIVACY.md) section 2).
 
 ### Known limitations
 
-* Live capture has not been executed against a real `strace` on any host; run
-  `scripts/live-gate.sh` on an authorized Linux host.
-* The candidate was built and executed only on macOS arm64. Linux x86_64, the primary target,
-  has not been built or executed.
-* The parser has been validated only on synthetic, hand-written traces.
+* Live capture was executed only on GitHub-hosted `ubuntu-24.04` x86_64 runners (strace
+  6.8, Yama `ptrace_scope` 1). Other distributions, kernels, Linux arm64 and confined
+  environments (containers, seccomp, LSM policies) are untested.
+* The parser has been validated on synthetic, hand-written traces and on the live gate's
+  captures of small programs; no recorded trace of a real application was imported in
+  testing.
+* Byte-for-byte reproducibility holds per build-host type: the same target built on
+  another kind of host gives other bytes.
 * Provenance is not established (unkeyed digests); redaction is pattern-based.
 
 The complete list is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).

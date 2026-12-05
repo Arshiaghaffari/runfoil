@@ -37,8 +37,11 @@ one macOS arm64 host.
 * **Offline cost.** `import strace` of an 800,000-line trace (717,309 events) took a median
   of 7.413 s over 5 runs (96.8k events/s, peak RSS 969.8 MiB)
   ([summary.md](bench/results/summary.md#results)).
-* **Not evaluated.** Live capture, any execution on Linux, live tracing overhead and cold
-  starts. The host has no Linux, no `strace` and no root access.
+* **Not evaluated in this report.** Live capture, any execution on Linux, live tracing
+  overhead and cold starts. The host has no Linux, no `strace` and no root access. A later
+  pass on 2026-12-05 ran the tests, the live capture gate, the lab and a quick benchmark on
+  GitHub-hosted Linux x86_64 runners, for a later code tree
+  ([Appendix B](#appendix-b-linux-pass-2026-12-05)). Cold starts remain unmeasured.
 
 The software, its tests, fixtures, lab, benchmarks, documentation and this report were
 produced by AI coding agents (section 4.9).
@@ -57,7 +60,8 @@ On the release-candidate binary and on predeclared synthetic `strace` inputs:
 6. What do the offline commands cost in wall time and peak memory on this host?
 
 Questions this report cannot answer: accuracy on real incidents, behavior on Linux, and the
-cost of live tracing.
+cost of live tracing. [Appendix B](#appendix-b-linux-pass-2026-12-05) records the later Linux pass,
+which gives first answers to the last two on one runner type.
 
 ## 3. Threat and observation model
 
@@ -95,7 +99,7 @@ reviewed by an independent party.
 | T2 altered evidence and derived documents (A1, A6) | Lab scenario 12; acceptance runner tamper checks (gate 10, section 6.3) | Keyed provenance (out of scope: digests are unkeyed) |
 | Misattribution and unsupported claims (A1) | Lab scenarios 01 to 11 | Real workloads |
 | Secrets in traces (A2) | Lab scenario 13; acceptance privacy checks | Open redaction items V4-01 to V4-11 |
-| T3, T8 the traced program during capture (A5) | Not evaluated | Live capture never ran on Linux |
+| T3, T8 the traced program during capture (A5) | Not evaluated | Live capture did not run for this report; the later Linux live gate captures only small benign programs ([Appendix B](#appendix-b-linux-pass-2026-12-05)) |
 | T5 content aimed at output consumers (A3) | Not evaluated in the lab | Renderers were not exercised ([SECURITY_REVIEW.md](../docs/security/SECURITY_REVIEW.md#8-blind-spots)) |
 
 Out of scope by design: keyed provenance, signed manifests, multi-host collection, a
@@ -277,9 +281,10 @@ authors, an error common to all of them would not be detected by this evaluation
 
 Linux-only code was compiled and clippy-checked for `x86_64-unknown-linux-musl` (gate 03),
 and the release binaries were cross-built for that target (VERIFICATION.md, row 29), but
-nothing was executed on Linux. The CI workflow has never run on a hosted runner
-([SECURITY_REVIEW.md](../docs/security/SECURITY_REVIEW.md#environment),
-[LIMITATIONS.md](../docs/LIMITATIONS.md#1-validation-status-of-this-candidate)).
+nothing was executed on Linux for this report, and the CI workflow had not yet run on a
+hosted runner ([SECURITY_REVIEW.md](../docs/security/SECURITY_REVIEW.md#environment)). Both
+happened on 2026-12-05, after this report, for a later code tree
+([Appendix B](#appendix-b-linux-pass-2026-12-05)).
 
 ## 6. Tested source identity
 
@@ -840,17 +845,20 @@ The 969.8 MiB in the table above is the value measured for the candidate binary.
   ("live capture with strace requires Linux; no tracer was found"), and a probe
   `runfoil capture -o probe.json -- /bin/sh -c 'exit 0'` exited 5 with
   `error[tracer_not_found]` ([summary.md](bench/results/summary.md#live-tracing-overhead)).
-  The harness's Linux branch has run only against a stand-in CLI script. LIMITATIONS.md notes
-  that ptrace stops the program at every system call, so system-call-heavy programs can run
-  many times slower ([LIMITATIONS.md](../docs/LIMITATIONS.md#9-live-capture)); no number
-  exists for Runfoil.
+  LIMITATIONS.md notes that ptrace stops the program at every system call, so
+  system-call-heavy programs can run many times slower
+  ([LIMITATIONS.md](../docs/LIMITATIONS.md#9-live-capture)). The harness's Linux branch
+  later ran on a GitHub-hosted runner and measured the overhead there
+  ([Appendix B](#appendix-b-linux-pass-2026-12-05)).
 * **1,000,000 lines on the candidate.** Not run by the lab (default sizes) or by the
   benchmark (largest default size 800,000, chosen because of the 1 GiB evidence read limit).
   The 1M probe in `bench/results-provisional/limit-1m/` is labelled **provisional** (shared
   host) and was made with a different binary (sha256 prefix `e856fa6b`); it is not used
   here ([bench README](bench/README.md#provisional-results-development-host)).
-* **Other hosts and Linux.** All timings come from one macOS arm64 host. macOS and Linux
-  numbers are not directly comparable (different tools and RSS accounting).
+* **Other hosts and Linux.** All timings in sections 1 to 12 come from one macOS arm64
+  host. macOS and Linux numbers are not directly comparable (different tools and RSS
+  accounting); the Linux numbers of [Appendix B](#appendix-b-linux-pass-2026-12-05) come from a
+  shared 2-core runner.
 
 ## 11. Privacy
 
@@ -901,13 +909,16 @@ raw trace and `inspect --source` output are never redacted, by design.
 * **Metric definitions.** TP needs only one matching root cause per run (scenario 05).
   Citation completeness and unlisted deviations are advisory, and 5 advisory checks did not
   pass.
-* **No Linux.** The primary target was never executed; live capture never ran against a real
-  `strace`; Linux-only code was only compiled and clippy-checked; CI never ran on a hosted
-  runner ([LIMITATIONS.md](../docs/LIMITATIONS.md#1-validation-status-of-this-candidate)).
+* **No Linux in this report.** For the evaluated tree the primary target was not executed;
+  Linux-only code was only compiled and clippy-checked. The later Linux pass
+  ([Appendix B](#appendix-b-linux-pass-2026-12-05)) ran on GitHub-hosted `ubuntu-24.04`
+  x86_64 runners only; Linux arm64, other distributions and kernels, and confinement
+  (containers, seccomp, AppArmor, SELinux) remain untested
+  ([LIMITATIONS.md](../docs/LIMITATIONS.md#1-validation-status-of-this-candidate)).
 * **One host, one session.** Timings come from one macOS arm64 machine. `--quiet-host` and
   the benchmark note are operator statements; the benchmark recorded a 1-minute load average
-  of 4.55 at its start. Cold starts and live overhead were not measured, and the 1M-line size
-  was not run on the candidate.
+  of 4.55 at its start. Cold starts and live overhead were not measured on it, and the
+  1M-line size was not run on the candidate.
 * **Short fuzzing, partial coverage data.** The candidate-tree fuzz session ran 120 s per
   target on one host with one seed; the trace targets executed fewer than 20,000 inputs each.
   The candidate coverage figures omit 7 raw profiles that `llvm-profdata` could not merge
@@ -927,19 +938,21 @@ raw trace and `inspect --source` output are never redacted, by design.
 
 ## 13. Future work
 
-1. On an authorized Linux x86_64 host: run `scripts/live-gate.sh`, the archive smoke test,
-   the lab, and the benchmark harness, which measures live tracing overhead when
-   `runfoil doctor` reports capture ready
-   ([bench README](bench/README.md#live-tracing-overhead),
-   [SECURITY_REVIEW.md](../docs/security/SECURITY_REVIEW.md#9-maintainer-actions)).
-2. Run CI, including the MSRV job, on a hosted runner for the first time.
+1. Done on 2026-12-05 on GitHub-hosted `ubuntu-24.04` x86_64 runners
+   ([Appendix B](#appendix-b-linux-pass-2026-12-05)): `scripts/live-gate.sh`, the archive smoke
+   test, the lab and the benchmark harness with live tracing overhead. Still open: the same
+   on Linux arm64, other distributions and kernels, and under container, seccomp, AppArmor
+   or SELinux restrictions; a full benchmark run on a quiet Linux host.
+2. Done on 2026-12-05: CI, including the MSRV job, ran on GitHub-hosted runners
+   (run 47531918371, every job passed).
 3. Evaluate on traces recorded from real programs, labelled by people who did not write the
    tool, with the labels frozen before any run; enlarge the positive and negative sets;
    define a population before reporting intervals.
 4. Report deviation detection against exhaustive labels, so that an FP rate is defined.
 5. Run the 1,000,000-line size on the candidate, and measure cold starts as root.
 6. Longer fuzz campaigns on a dedicated host, including on Linux; cover the remaining gaps
-   of the evidence gate and loader and the redaction modules, and measure coverage on Linux.
+   of the evidence gate and loader and the redaction modules. (Coverage on Linux was
+   measured on 2026-12-05: [Appendix B](#appendix-b-linux-pass-2026-12-05).)
 7. Commission an independent human code and security review, including a re-check of the
    wave-4 fixes; resolve or document the 20 open items.
 8. Proposals after 0.1.0 (keyed or signed manifests, other capture backends, more system
@@ -955,6 +968,11 @@ Project documents:
   [run-lab.sh](run-lab.sh)
 * Benchmarks: [README](bench/README.md), [summary.md](bench/results/summary.md),
   [results.json](bench/results/results.json), [samples.csv](bench/results/samples.csv)
+* Linux pass (Appendix B): [lab results.md](lab/results-linux-ci/results.md),
+  [lab results.json](lab/results-linux-ci/results.json),
+  [benchmark summary.md](bench/results-linux-ci/summary.md),
+  [benchmark results.json](bench/results-linux-ci/results.json),
+  [benchmark samples.csv](bench/results-linux-ci/samples.csv)
 * Engineering: [BASELINE.md](../docs/engineering/BASELINE.md),
   [MEASUREMENTS.md](../docs/engineering/MEASUREMENTS.md),
   [VERIFICATION.md](../docs/engineering/VERIFICATION.md),
@@ -992,3 +1010,30 @@ External:
 | Candidate fuzz session (section 6.4) | CI fuzz job steps, 120 s per target, in MEASUREMENTS.md A.8 | tree `40ad6552`, committed seeds and regression inputs | [MEASUREMENTS.md A.8](../docs/engineering/MEASUREMENTS.md#a8-release-candidate-session-code-tree-40ad6552) |
 | Candidate coverage (section 6.5) | `cargo llvm-cov` commands in MEASUREMENTS.md B.4 | tree `40ad6552`, workspace tests | [MEASUREMENTS.md B.4](../docs/engineering/MEASUREMENTS.md#b4-release-candidate-run-code-tree-40ad6552) |
 | Security review counts (sections 3.3, 9.5, 11) | review rounds described there | candidate and earlier trees | [SECURITY_REVIEW.md](../docs/security/SECURITY_REVIEW.md#2-summary) |
+
+## Appendix B. Linux pass (2026-12-05)
+
+After this report was written, the CI workflow (`.github/workflows/ci.yml`) ran on
+GitHub-hosted `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws, 2
+cores, strace 6.8, Yama `ptrace_scope` 1, rustc 1.99.1). The final run, 47531918371 on
+commit `852e272` (code tree `df34bc29`), passed every job. That tree is later than the tree
+`40ad6552` evaluated above, and the Linux binaries are not the binary of section 6.2, so
+these results add to sections 1 to 12 and do not replace their numbers. The full record is
+[VERIFICATION.md](../docs/engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05); the
+numbers below are copied from it and from the committed result files.
+
+| Item | Result | Source |
+| --- | --- | --- |
+| Tests | 1145 passed, 0 failed with rustc 1.99.1; 1145 passed with the MSRV 1.88.0. macOS arm64 runs 1143; the 2 extra tests are Linux-only. | VERIFICATION.md |
+| Coverage | cargo-llvm-cov 0.9.2: lines 95.51 %, regions 95.12 %, functions 93.77 % | VERIFICATION.md |
+| Release archives | `x86_64-unknown-linux-gnu` and static `x86_64-unknown-linux-musl`; both licensed archives passed the archive smoke test, 10 of 10 steps, including offline acceptance (61 passed, 0 failed) and the README quickstart with the extracted binary | VERIFICATION.md |
+| Live capture gate | `scripts/live-gate.sh` passed 27 of 27 checks three times: with a binary built in the job and with the `bin/runfoil` of each archive. Cases: `doctor` (ready), `true`, `sh -c 'exit 7'`, a timeout, a `SIGQUIT` interrupt, Runfoil killed with `SIGKILL` (the tracer died with it, no process was left) and stale-spool removal; every evidence file verified | VERIFICATION.md |
+| Lab | 15 pass, 0 fail, 0 blocked; 15 mission assertions hold. The inputs are the same synthetic scenario traces; no live capture is involved | [results.md](lab/results-linux-ci/results.md) |
+| Benchmark, `--quick` (10,000 lines) | `import` median 0.383 s (25.6k events/s), `verify` 0.071 s | [summary.md](bench/results-linux-ci/summary.md) |
+| Live tracing overhead | `shell-io-loop` (20,000 iterations): 0.085 s direct, 7.593 s under `runfoil capture` (×89.5); the tracer's wall time was 2.152 s for 160,111 events, the rest is importing the trace and writing the bundle. `shell-exec-loop` (300 iterations): 0.090 s direct, 0.799 s captured (×8.85) | [summary.md](bench/results-linux-ci/summary.md#live-tracing-overhead) |
+| Reproducibility | The Linux binaries were byte-identical across three independent runner jobs. The same target built on macOS is not byte-identical to the Linux build | VERIFICATION.md |
+
+The runner is a shared 2-core virtual machine, so the timings are indicative only and not
+comparable with section 10. Still not evaluated: Linux arm64; other distributions, kernels,
+containers and seccomp, AppArmor or SELinux restrictions; traces recorded from real
+applications; real incidents; cold starts.

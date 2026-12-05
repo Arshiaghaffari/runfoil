@@ -151,6 +151,13 @@ The manifest is the **commit point**. Steps:
    removes its manifest the same way and fails with `write_failed`, saying that the bundle
    was not committed. It reports `concurrent_writer` only for a change it observed.
 
+   Device and inode tell apart files that exist at the same time. They cannot tell this
+   writer's manifest from a file another writer creates after deleting it if that file
+   reuses the freed inode number, which Linux file systems do at once. The byte comparison
+   still detects a replacement with other content; what remains is a replacement with
+   identical bytes (harmless) and, if this writer then withdraws its manifest, the removal
+   of that replacement. This needs two writers racing on the same output path.
+
 Each file is written to a private temporary file in the destination directory (mode
 `0600`), flushed with `fsync`, then published atomically (hard link for exclusive
 creation, `rename` for replacement). A symlink at a destination is never written through:

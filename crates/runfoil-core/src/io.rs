@@ -159,6 +159,12 @@ const PRIVATE_DIR_MODE: u32 = 0o700;
 
 /// Identity of a file: its device and inode numbers on Unix. Elsewhere every regular file
 /// has the same identity, so a check degrades to "is still a regular file".
+///
+/// Two files that exist at the same time never share an identity. A file created after the
+/// identified one was deleted can reuse its inode number, though (Linux file systems do so
+/// at once), and then has the same identity: a check by identity alone cannot tell such a
+/// replacement from the original. Callers that must detect it compare content as well, or
+/// keep the original open (an open file's inode is not freed).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct FileIdentity {
     #[cfg(unix)]
@@ -1664,6 +1670,10 @@ mod tests {
             let link = dir.path().join("link.json");
             std::os::unix::fs::symlink(&q, &link).unwrap();
             assert!(!id.is_at(&link));
+            // Keep the published file open so its inode stays allocated: a file created
+            // after it was freed may reuse its number (Linux file systems do so at once),
+            // which the identity cannot tell apart (see [`FileIdentity`]).
+            let _pin = File::open(&q).unwrap();
             fs::remove_file(&q).unwrap();
             assert!(!id.is_at(&q));
             fs::write(&q, b"x").unwrap();

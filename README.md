@@ -8,13 +8,14 @@ semantic diffs, behavioral fingerprints, explicit baselines, reports and a JSONL
 Every statement it makes cites the events, and through them the raw input lines, that
 support it.
 
-* **Status:** 0.1.0 release candidate. Not released.
+* **Status:** 0.1.0, released on 2026-12-05 as a GitHub release of a private repository;
+  not publicly available.
 * **License:** MIT OR Apache-2.0, at your option. See [License](#license).
 
 Contents: [What it does](#what-runfoil-does-and-does-not-do) ·
 [Platforms and versions](#platforms-and-versions) · [Install](#install) ·
 [Five-minute offline investigation](#five-minute-offline-investigation) ·
-[Live capture on Linux](#live-capture-on-linux-not-yet-executed) ·
+[Live capture on Linux](#live-capture-on-linux) ·
 [Exit codes](#exit-codes) · [Formats and migration](#formats-and-migration) ·
 [Reproduction](#reproduction) · [Limitations](#limitations) ·
 [Documentation](#documentation) · [Contributing](#contributing) ·
@@ -51,20 +52,20 @@ Runfoil does not:
 
 ## Platforms and versions
 
-| Platform | Status in this candidate |
+| Platform | Status in 0.1.0 |
 | --- | --- |
-| Linux x86_64 | **Primary target.** Not yet built or executed on Linux. A CI workflow for `ubuntu-24.04` exists (`.github/workflows/ci.yml`); no run of it is recorded. A cross-build would support only a compile claim. |
-| Linux live capture (`runfoil capture`) | Implemented. Exercised only against fake tracers (small POSIX `sh` scripts) in the test suite. **Not yet executed against a real `strace` on any host.** The gate is `scripts/live-gate.sh`. |
-| macOS arm64 | The only platform on which this candidate was built and executed: offline import, verification and analysis. `runfoil doctor` reports live capture as `UNAVAILABLE`, and `runfoil capture` exits 5 with `error[tracer_not_found]`. |
+| Linux x86_64 | **Primary target.** Built and tested by the CI workflow (`.github/workflows/ci.yml`) on GitHub-hosted `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws): `x86_64-unknown-linux-gnu` and static `x86_64-unknown-linux-musl` builds, 1145 tests passed, and both licensed archives passed the archive smoke test, including offline acceptance and this README's quickstart with the extracted binary (run 47531918371, 2026-12-05; [record](docs/engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)). Other distributions and kernels are not tested. |
+| Linux live capture (`runfoil capture`) | Implemented. The live gate `scripts/live-gate.sh` passed 27 of 27 checks against strace 6.8 on the same runners (Yama `ptrace_scope` 1), with a binary built in CI and with the `bin/runfoil` of each Linux archive. Containers and seccomp, AppArmor or SELinux restrictions are not tested. The test suite also exercises capture with fake tracers (small POSIX `sh` scripts). |
+| macOS arm64 | Built and executed locally: test suite, offline import, verification and analysis. `runfoil doctor` reports live capture as `UNAVAILABLE`, and `runfoil capture` exits 5 with `error[tracer_not_found]`. |
 | Anything else (Linux aarch64, other Unix systems, Windows) | Not built and not tested. |
 
 | Component | Version |
 | --- | --- |
-| Runfoil | 0.1.0 (candidate) |
-| Rust toolchain used for the candidate | 1.99.1, pinned in `rust-toolchain.toml` |
-| Minimum supported Rust version | 1.88, declared in `Cargo.toml`; checked by the CI `msrv` job, which has not run yet |
+| Runfoil | 0.1.0 |
+| Rust toolchain used for the release builds | 1.99.1, pinned in `rust-toolchain.toml` |
+| Minimum supported Rust version | 1.88, declared in `Cargo.toml`; the CI `msrv` job passed the test suite with Rust 1.88.0 on a GitHub-hosted `ubuntu-24.04` runner (1145 tests) |
 | Rust edition | 2024 |
-| Trace syntax | `strace` text output with `-f -ttt -T -y` (other timestamp options and unprefixed traces are accepted). The packaged fixtures are written in strace 6.x output syntax. No specific `strace` release has been tested live. |
+| Trace syntax | `strace` text output with `-f -ttt -T -y` (other timestamp options and unprefixed traces are accepted). The packaged fixtures are written in strace 6.x output syntax. Live capture has been tested only with strace 6.8 (Ubuntu 24.04). |
 | Formats | Listed by `runfoil version` and in [CHANGELOG.md](CHANGELOG.md) |
 
 ## Install
@@ -313,12 +314,16 @@ baseline `known-good.json`, the report `report.md`, and the altered copy in `tam
 steps: [docs/QUICKSTART.md](docs/QUICKSTART.md) shows the JSON outputs, the HTML report, the
 graph and the JSONL export for the same files.
 
-## Live capture on Linux (not yet executed)
+## Live capture on Linux
 
-> **Not yet executed; run `scripts/live-gate.sh` on an authorized Linux host.** Live capture
-> has not been run on any host for this candidate. The commands below use the documented
-> interface (`runfoil capture --help`, [docs/CAPTURE.md](docs/CAPTURE.md)). The comments give
-> the documented behavior; no output is shown because none has been observed.
+> **Executed on Linux in CI; run `scripts/live-gate.sh` on your own host before relying on
+> it there.** On 2026-12-05 the live gate passed 27 of 27 checks against strace 6.8 on
+> GitHub-hosted `ubuntu-24.04` x86_64 runners, with a binary built in CI and with the
+> `bin/runfoil` of each Linux archive ([record](docs/engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
+> Other distributions, kernels and confinement (containers, seccomp, AppArmor, SELinux) were
+> not tested. The commands below use the documented interface (`runfoil capture --help`,
+> [docs/CAPTURE.md](docs/CAPTURE.md)). The comments give the documented behavior, which the
+> live gate checks for the same cases; no output is reproduced here.
 
 Requirements: Linux, `strace` in an absolute `PATH` entry (or `--strace PATH`), and a host
 policy that lets an unprivileged user trace a program the tracer starts itself (for example
@@ -435,8 +440,9 @@ retained evidence files.
 ## Limitations
 
 The most important ones: root causes are correlations, never proof; evidence provenance is
-not established; redaction is pattern-based; live capture is Linux-only and has not been
-executed yet; the parser has been validated only on synthetic, hand-written traces; paths are
+not established; redaction is pattern-based; live capture is Linux-only and has been tested
+only on GitHub-hosted Ubuntu 24.04 x86_64 runners; the parser has been validated only on
+synthetic, hand-written traces and the live gate's captures of small programs; paths are
 resolved lexically, without the filesystem. The full list, with the reasons and the affected
 outputs, is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
@@ -467,8 +473,8 @@ outputs, is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the development checks, the rules for changes,
 and how to keep the documentation and this quickstart accurate. Use only benign, synthetic
-inputs in issues, tests and fixtures. Contributions cannot be accepted under a stated license
-until the maintainer adds one.
+inputs in issues, tests and fixtures. Contributions are licensed as described in
+[CONTRIBUTING.md](CONTRIBUTING.md#licensing).
 
 ## Security and privacy
 

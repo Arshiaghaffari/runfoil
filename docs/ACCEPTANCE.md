@@ -374,8 +374,15 @@ repository", in both `--format text` and `--format json`. The text run printed
 reported `"summary": {"passed": 61, "failed": 0}`, and both exited 0. The command under
 "From an extracted archive", run in a copy of `bin/`, `fixtures/acceptance/` and `schemas/`
 outside the repository (not an archive built by `scripts/package.sh`), also printed
-`summary: 61 passed, 0 failed` and exited 0. The runner has not been run on Linux. The binary's
-SHA-256 differs between builds, so it is not recorded here; each report prints it.
+`summary: 61 passed, 0 failed` and exited 0. The binary's SHA-256 differs between builds, so
+it is not recorded here; each report prints it.
+
+On 2026-12-05 the runner also ran on Linux, in the CI workflow on GitHub-hosted
+`ubuntu-24.04` x86_64 runners (run 47531918371): the archive smoke test ran the command under
+"From an extracted archive" with the `bin/runfoil` extracted from the licensed
+`x86_64-unknown-linux-gnu` and `x86_64-unknown-linux-musl` archives, and each run reported
+61 passed, 0 failed
+([record](engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).
 
 The same runner was also pointed at a `runfoil` built before the capture-ID and
 JSON-hardening changes. `M2-ID-OPTIONS`, `M2-HARDENED-EVIDENCE`, `M3-HARDENED-BASELINE`,

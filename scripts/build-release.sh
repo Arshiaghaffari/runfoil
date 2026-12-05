@@ -19,6 +19,18 @@
 # paths containing spaces intact). Any RUSTFLAGS or CARGO_ENCODED_RUSTFLAGS already set in
 # the environment are refused, so the build inputs stay explicit.
 #
+# Apple targets: the linker computes LC_UUID (and with it the ad-hoc code signature) over
+# the debug map, whose OSO entries name the object files in the target directory by
+# absolute path. The entries are stripped afterwards, but the UUID stays, so the same
+# source built in two target directories gave different binaries. -oso_prefix removes the
+# target directory from those paths before the UUID is computed. A target directory whose
+# path contains a comma is refused, because -Wl, splits its argument at commas.
+#
+# Reproducibility holds per build host: Cargo mixes the host triple into the metadata hash
+# of everything built for the host (build scripts, proc macros) and of every crate that
+# depends on them, and each host's rust-lld records its own version string. The same
+# target built on another host type therefore gives other bytes.
+#
 # Host-path check: scripts/secret-scan.py (python3) looks for the cargo home, the checkout,
 # the sysroot and HOME in each binary as whole path prefixes, so the remapped /cargo/...,
 # /rust/... and crate src/ paths do not match a short checkout such as /src. A prefix that
@@ -63,6 +75,14 @@ sysroot="$(cd "$sysroot" && pwd -P)"
 
 sep=$'\x1f'
 CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${cargo_home}=/cargo${sep}--remap-path-prefix=${repo_root}=/runfoil${sep}--remap-path-prefix=${sysroot}=/rust"
+case "${triple:-$(cd "$repo_root" && rustc -vV | sed -n 's/^host: //p')}" in
+    *-apple-darwin)
+        case "$target_dir" in
+            *,*) echo "build-release: the target directory path contains a comma, which -oso_prefix cannot take" >&2; exit 2 ;;
+        esac
+        CARGO_ENCODED_RUSTFLAGS="${CARGO_ENCODED_RUSTFLAGS}${sep}-Clink-arg=-Wl,-oso_prefix,${target_dir}/"
+        ;;
+esac
 export CARGO_ENCODED_RUSTFLAGS
 export CARGO_TARGET_DIR="$target_dir"
 

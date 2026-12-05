@@ -1,0 +1,43 @@
+# gate: 14-macos-reproducibility
+# tree: d821340faf3322660bb6e7dc37665a299e827259 (scratch copy, plus the -oso_prefix change of
+#       scripts/build-release.sh) and df34bc29b7edcdaf17435e2810ec2108c8ae4611 (<repo>)
+# host: aarch64-apple-darwin, rustc 1.99.1 (58cf8f9c3 2026-10-13), ld-27106.1
+# cwd: as stated per step
+
+# Before: the same source built in two target directories differed only in LC_UUID and the
+# ad-hoc code signature (rows 35 and 58). Cause: the linker computes LC_UUID over the debug
+# map, whose OSO entries name the object files in the target directory by absolute path;
+# the entries are stripped afterwards but the UUID stays.
+
+# 1. Scratch copy of tree d821340f (git archive | tar -x, git write-tree equal), with
+#    -Clink-arg=-Wl,-oso_prefix,<target dir>/ added for Apple targets, built twice into
+#    two fresh target directories (cwd ~/.cache/runfoil/clean-d821340f/src):
+scripts/build-release.sh --target-dir ~/.cache/runfoil/clean-d821340f/tA     # exit 0
+scripts/build-release.sh --target-dir ~/.cache/runfoil/clean-d821340f/tB     # exit 0
+runfoil identical a6f7ee292ea66f548c12e596bf09e0821138efad3078c935ed8cc55ee8d8a17f
+runfoil-acceptance identical d135f6fbe2a3708b2a7402b9837a20791189b60d8c48e94a9fed60419e7e9a83
+
+# 2. The change applied to <repo>/scripts/build-release.sh, built from <repo> (another
+#    source directory) into ~/.cache/runfoil/target-final (another target directory):
+scripts/build-release.sh --target-dir ~/.cache/runfoil/target-final         # exit 0
+build-release: runfoil sha256 a6f7ee292ea66f548c12e596bf09e0821138efad3078c935ed8cc55ee8d8a17f
+build-release: runfoil-acceptance sha256 d135f6fbe2a3708b2a7402b9837a20791189b60d8c48e94a9fed60419e7e9a83
+runfoil identical (cmp with tA)
+runfoil-acceptance identical (cmp with tA)
+
+# 3. The binary still carries LC_UUID, its signature verifies, and it runs:
+codesign -v --strict tA/release/runfoil      # ok
+dwarfdump --uuid tA/release/runfoil          # UUID: 5FF8BA22-3CCB-3DB0-B94F-84D98C211D3C (arm64)
+otool -l tA/release/runfoil | grep -c LC_UUID   # 1
+tA/release/runfoil version                   # runfoil 0.1.0, formats listed
+
+# Cross-host check (same tree d821340f, x86_64-unknown-linux-musl):
+#   built on this host:   runfoil 687bf21a..., runfoil-acceptance e891eca2...
+#   built on CI (Linux):  runfoil 85e4e162..., runfoil-acceptance 9796b3c3... (run 47529840596)
+# Not identical. Crates with build scripts or proc-macro dependencies (runfoil_*, serde,
+# serde_json, libc, signal_hook*, clap_complete, zmij) have other crate disambiguators,
+# because Cargo hashes the host triple into the metadata of units built for the host and
+# every dependent inherits it; crates without such dependencies (memchr, sha2,
+# clap_builder, std) are identical. .comment also differs: each host's rust-lld records its
+# own build path ("LLD 23.1.1 (https://github.com/rust-lang/llvm-project.git ...)" here,
+# "(/checkout/src/llvm-project/llvm ...)" on Linux).

@@ -13,7 +13,9 @@
 #   (c) sh -c 'sleep T & sleep T'     -> with --timeout 2: runfoil exit 4, completion
 #                                        timeout, no leftover sleep process afterwards
 #   (d) sleep T, SIGQUIT to Runfoil   -> runfoil exit 4, completion interrupted (Ctrl-\ is
-#                                        handled like Ctrl-C), no leftover sleep process
+#                                        handled like Ctrl-C), no leftover sleep process;
+#                                        the background capture starts with SIGINT and
+#                                        SIGQUIT at their default action (see LAUNCHER)
 #   (e) sleep T, SIGKILL to Runfoil   -> the tracer dies with Runfoil (PR_SET_PDEATHSIG:
 #                                        no process whose command line names the private
 #                                        spool parent is left) and, when the tracer supports
@@ -87,6 +89,32 @@ trap cleanup EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
+
+# A non-interactive shell starts a background command with SIGINT and SIGQUIT ignored
+# (POSIX, while job control is off), and Runfoil leaves a signal that was ignored when it
+# started ignored, as nohup expects. Background captures therefore start through a launcher
+# that restores the default action of both signals and then executes Runfoil in the same
+# process: GNU env --default-signal (coreutils 8.31 or later), otherwise python3. Without
+# either, case (d) cannot send a SIGQUIT that Runfoil receives and fails as not run.
+if env --default-signal=INT,QUIT true >/dev/null 2>&1; then
+    LAUNCHER=env
+elif command -v python3 >/dev/null 2>&1; then
+    LAUNCHER=python3
+else
+    LAUNCHER=
+fi
+with_default_signals() {
+    case $LAUNCHER in
+        env) exec env --default-signal=INT,QUIT "$@" ;;
+        python3)
+            exec python3 -I -c 'import os, signal, sys
+for s in (signal.SIGINT, signal.SIGQUIT):
+    signal.signal(s, signal.SIG_DFL)
+os.execvp(sys.argv[1], sys.argv[1:])' "$@"
+            ;;
+    esac
+    exec "$@"
+}
 
 PASSED=0
 FAILED=0
@@ -243,8 +271,12 @@ start_background() {
     name=$1
     shift
     bg_before=$(sleepers)
-    TMPDIR=$SPOOL "$RUNFOIL" capture -o "$WORK/$name.json" -- "$@" </dev/null \
-        >"$WORK/$name.stdout" 2>"$WORK/$name.stderr" &
+    # The subshell executes the launcher, which executes Runfoil: $! is Runfoil's PID.
+    (
+        TMPDIR=$SPOOL
+        export TMPDIR
+        with_default_signals "$RUNFOIL" capture -o "$WORK/$name.json" -- "$@"
+    ) </dev/null >"$WORK/$name.stdout" 2>"$WORK/$name.stderr" &
     BG_PID=$!
     tries=0
     while [ -z "$(new_sleepers "$bg_before")" ] && [ "$tries" -lt 20 ] \
@@ -410,21 +442,26 @@ spool_clean timeout
 
 # --- (d) SIGQUIT (Ctrl-\) is handled like SIGINT ---------------------------------------
 before=$(sleepers)
-start_background quit sleep "$SLEEP_ARG"
-kill -QUIT "$BG_PID" 2>/dev/null || true
-rc=0
-wait "$BG_PID" || rc=$?
-blocked "$rc" "$WORK/quit.stderr"
-check_eq "quit: runfoil exit" "$rc" 4
-if [ -f "$WORK/quit.json" ]; then
-    check_eq "quit: completion" "$(field "$WORK/quit.json" completion)" interrupted
-    verify quit
+if [ -z "$LAUNCHER" ]; then
+    fail "quit: not run: needs GNU env --default-signal or python3 to start a background capture whose SIGQUIT is not ignored"
 else
-    fail "quit: no partial evidence written"
-    indent "$WORK/quit.stderr"
+    printf 'quit: background capture started through %s with SIGINT and SIGQUIT at their default action\n' "$LAUNCHER"
+    start_background quit sleep "$SLEEP_ARG"
+    kill -QUIT "$BG_PID" 2>/dev/null || true
+    rc=0
+    wait "$BG_PID" || rc=$?
+    blocked "$rc" "$WORK/quit.stderr"
+    check_eq "quit: runfoil exit" "$rc" 4
+    if [ -f "$WORK/quit.json" ]; then
+        check_eq "quit: completion" "$(field "$WORK/quit.json" completion)" interrupted
+        verify quit
+    else
+        fail "quit: no partial evidence written"
+        indent "$WORK/quit.stderr"
+    fi
+    no_new_sleepers quit "$before"
+    spool_clean quit
 fi
-no_new_sleepers quit "$before"
-spool_clean quit
 
 # --- (e) SIGKILL: the tracer dies with Runfoil; the next capture removes the spool -------
 before=$(sleepers)

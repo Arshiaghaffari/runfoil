@@ -12,7 +12,7 @@ arm64); lines that are not needed are elided with `…`.
 Nothing here runs a tracer. The inputs are text files, so the same steps work on any
 platform where Runfoil builds. Live capture on Linux is a separate topic, see
 [CAPTURE.md](CAPTURE.md) and the README section
-[Live capture on Linux](../README.md#live-capture-on-linux-not-yet-executed).
+[Live capture on Linux](../README.md#live-capture-on-linux).
 
 ## Contents
 

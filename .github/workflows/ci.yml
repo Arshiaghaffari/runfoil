@@ -2,9 +2,9 @@
 #
 # * Token: `contents: read` for every job; no secrets; no `pull_request_target`.
 # * Third-party actions are pinned to full commit SHAs (the comment names the release tag):
-#   actions/checkout v7.0.1 and actions/upload-artifact v7.0.2 only. The pins were supplied
-#   to the packaging pass and kept as given; they were not re-resolved against the upstream
-#   tags there (see docs/engineering/SUPPLY_CHAIN.md). No other action is used: toolchains
+#   actions/checkout v7.0.1 and actions/upload-artifact v7.0.2 only. Both pins were
+#   resolved against the upstream tags on 2026-12-05 and match
+#   (docs/engineering/SUPPLY_CHAIN.md). No other action is used: toolchains
 #   come from rustup on the runner (versions from rust-toolchain.toml and Cargo.toml, and a
 #   dated nightly for the fuzz job), and cargo tools are installed with
 #   `cargo install --locked` at pinned versions.
@@ -20,8 +20,9 @@
 #   the archive is uploaded is read from the packer's receipt (redistribution.permitted),
 #   never from a file-name glob.
 #
-# Status: checked locally only (YAML parse and review); not yet run on a hosted runner.
-# See docs/engineering/SUPPLY_CHAIN.md.
+# Status: runs on GitHub-hosted ubuntu-24.04 runners; the runs that count as release
+# evidence are recorded in docs/engineering/VERIFICATION.md. See also
+# docs/engineering/SUPPLY_CHAIN.md.
 name: ci
 
 on:
@@ -102,7 +103,7 @@ jobs:
         run: |
           channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
           rustup toolchain install "$channel" --profile minimal
-      - run: cargo test --workspace --all-targets --all-features --locked
+      - run: cargo test --workspace --all-targets --all-features --locked --no-fail-fast
       - run: cargo test --workspace --doc --locked
 
   docs:
@@ -129,7 +130,7 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install "$MSRV" --profile minimal
       - name: Build and test with the minimum supported Rust version
-        run: cargo "+$MSRV" test --workspace --all-targets --locked
+        run: cargo "+$MSRV" test --workspace --all-targets --locked --no-fail-fast
 
   audit:
     runs-on: ubuntu-24.04
@@ -175,7 +176,48 @@ jobs:
           channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
           rustup toolchain install "$channel" --profile minimal --component llvm-tools
       - run: cargo install --locked "cargo-llvm-cov@$CARGO_LLVM_COV_VERSION"
-      - run: cargo llvm-cov --workspace --all-features --locked --summary-only
+      - name: Tests with coverage instrumentation
+        run: cargo llvm-cov --workspace --all-features --locked --no-fail-fast --no-report
+      # Some tests run runfoil under umasks that remove the owner's bits (0400, 0700, 0777)
+      # to check the modes of the files it writes. The profiling runtime creates its raw
+      # profile under the same umask, and llvm-profdata crashes (SIGILL) instead of failing
+      # on a profile it cannot read (run of 2026-12-05: 7 of 761 profiles, modes 0, 066, 266).
+      - name: Make the raw profiles readable again
+        run: find target/llvm-cov-target -name '*.profraw' -type f ! -perm -u=r -print -exec chmod u+rw {} +
+      - name: Coverage summary
+        id: summary
+        run: cargo llvm-cov report --summary-only
+      # Diagnostic, only when the summary failed after the tests passed: merge every raw
+      # profile on its own to tell one unreadable profile from a tool that fails on any input.
+      - name: Merge each raw profile separately (only after a failed summary)
+        if: failure() && steps.summary.outcome == 'failure'
+        run: |
+          set +e
+          profdata=$(find "$(rustc --print sysroot)/lib/rustlib" -name llvm-profdata -type f | head -n 1)
+          "$profdata" --version | head -n 3
+          mkdir -p unreadable-profiles
+          n=0; bad=0
+          while IFS= read -r f; do
+            n=$((n + 1))
+            "$profdata" merge -sparse -o /dev/null "$f" >merge.err 2>&1
+            rc=$?
+            if [ "$rc" -ne 0 ]; then
+              bad=$((bad + 1))
+              echo "::warning::unreadable profile (exit $rc): $(basename "$f"), $(stat -c '%s bytes, mode %a' "$f")"
+              head -c 400 merge.err; echo
+              [ "$bad" -le 20 ] && cp "$f" unreadable-profiles/
+            fi
+          done < <(find target/llvm-cov-target -name '*.profraw' -type f | sort)
+          echo "$n raw profiles, $bad unreadable"
+          exit 1
+      - name: Upload the unreadable profiles (only after a failed summary)
+        if: failure() && steps.summary.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unreadable-profiles
+          path: unreadable-profiles/
+          retention-days: 7
+          if-no-files-found: ignore
 
   source-scan:
     runs-on: ubuntu-24.04
@@ -268,6 +310,74 @@ jobs:
           name: runfoil-candidate-x86_64-linux
           path: dist/
           if-no-files-found: error
+      # The static x86_64-unknown-linux-musl archive, built with the bundled rust-lld as on
+      # any other host (scripts/build-release.sh), packaged and smoke-tested here, where its
+      # binaries run. The printed digests can be compared with a build on another x86_64
+      # Linux host; builds on another host type differ (see scripts/build-release.sh).
+      - name: Static Linux x86_64 (musl) release build
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup target add --toolchain "$channel" x86_64-unknown-linux-musl
+          scripts/build-release.sh --target-dir target --target x86_64-unknown-linux-musl
+      - name: Package and smoke-test the musl archive
+        run: |
+          tree=$(git rev-parse 'HEAD^{tree}')
+          scripts/package.sh --target-dir target --target x86_64-unknown-linux-musl \
+            --out dist-musl --source-id "$tree"
+          scripts/smoke-archive.sh dist-musl
+      - name: Upload the musl receipt and checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runfoil-candidate-receipt-x86_64-linux-musl
+          path: |
+            dist-musl/receipt.json
+            dist-musl/*.tar.gz.sha256
+          if-no-files-found: error
+      - name: Upload the musl archive (only when a LICENSE grants redistribution)
+        if: steps.package.outputs.licensed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runfoil-candidate-x86_64-linux-musl
+          path: dist-musl/
+          if-no-files-found: error
+      # The Linux gates of docs/engineering/VERIFICATION.md with the binaries as shipped:
+      # each archive is unpacked into a fresh directory and its own bin/runfoil runs the live
+      # gate; the static binary also runs the lab and a quick benchmark that includes the
+      # live tracing overhead. Runner timings are indicative only (shared hardware).
+      - name: Install strace
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends strace
+          strace -V | head -n 1
+      - name: Live gate with the binary from each archive
+        run: |
+          for d in dist dist-musl; do
+            x=$(mktemp -d)
+            tar -xzf "$d"/runfoil-*.tar.gz -C "$x"
+            r=$(echo "$x"/runfoil-*)
+            echo "== $(basename "$r")"
+            "$r/bin/runfoil" doctor
+            "$r/scripts/live-gate.sh" "$r/bin/runfoil"
+          done
+      - name: Linux lab run and quick benchmark with the static binary
+        run: |
+          x=$(mktemp -d)
+          tar -xzf dist-musl/runfoil-*.tar.gz -C "$x"
+          r=$(echo "$x"/runfoil-*)
+          status=0
+          research/run-lab.sh --cli "$r/bin/runfoil" --out lab-linux || status=1
+          research/bench/run-bench.sh --cli "$r/bin/runfoil" --quick --out bench-linux || status=1
+          exit "$status"
+      - name: Upload the lab and benchmark results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runfoil-linux-lab-bench
+          path: |
+            lab-linux/
+            bench-linux/
+          retention-days: 30
+          if-no-files-found: warn
 
   # Independent of release-candidate: the gate rebuilds the binary with the same script and
   # flags, so a docs or packaging failure there never hides the only live strace/ptrace run.
