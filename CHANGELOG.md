@@ -154,7 +154,12 @@ development builds of this candidate may exist. These changes affect them.
   the stale-spool sweep could remove.
 * The bundle writer reports `concurrent_writer` only for a change it observed: another file
   (by device and inode), or none, at the manifest path, or evidence that is gone or has
-  other content. When it cannot read back its own manifest or evidence to check the commit
+  other content. Device and inode tell apart only files that exist at the same time: a
+  replacement created after the original was deleted can reuse its inode (Linux file
+  systems do so at once). The byte comparison still detects a replacement with other
+  content; one with identical bytes is not detected, and a withdrawn manifest can then take
+  that replacement with it. This needs two writers racing on the same output path
+  ([docs/INTEGRITY.md](docs/INTEGRITY.md), step 4). When it cannot read back its own manifest or evidence to check the commit
   (a permission or I/O error), it removes its manifest and fails with `write_failed`
   ("cannot read back … to check the bundle just written: …; its manifest was removed, so
   this bundle was not committed").
@@ -341,6 +346,25 @@ development builds of this candidate may exist. These changes affect them.
   message instead of a Python traceback.
 * `runfoil-acceptance` refuses fixtures, schemas, raw inputs and `--cli` that are not
   regular files or exceed the limit (64 MiB for inputs, 1 GiB for the binary), with exit 2.
+* `scripts/build-release.sh` passes `-oso_prefix <target dir>` to the linker for Apple
+  targets, so the macOS binaries no longer depend on the build directory: the linker
+  computed `LC_UUID`, and with it the ad-hoc code signature, over object-file paths in the
+  target directory. It refuses a target directory whose path contains a comma.
+  Reproducibility holds per build-host type: a `x86_64-unknown-linux-musl` build on macOS
+  and one on Linux differ, because Cargo mixes the host triple into the metadata of build
+  scripts, proc macros and every crate that depends on them, and each host's `rust-lld`
+  records its own version string.
+* `scripts/live-gate.sh` starts each background capture with `SIGINT` and `SIGQUIT` reset
+  to their default actions (`env --default-signal`, or `python3` when that option is
+  missing). A non-interactive shell starts background jobs with both ignored, and Runfoil
+  keeps a signal ignored at startup ignored, so the `quit` case could not interrupt the
+  capture; without either launcher the case is reported as not run.
+* CI: the release-candidate job also builds, packages and smoke-tests the static
+  `x86_64-unknown-linux-musl` archive, and runs the live gate with the binary from each
+  archive, the lab with the static binary and a quick benchmark that includes the live
+  tracing overhead. The test, MSRV and coverage jobs use `--no-fail-fast`. The coverage job
+  makes raw profiles that tests wrote under a restrictive umask readable before merging
+  them.
 
 **Profile identifiers.** The redaction rules and the capture-ID preimage changed during
 development, but the identifiers stay `runfoil-redact/1` and `runfoil-capture-id/1`.
