@@ -20,8 +20,9 @@
 #   the archive is uploaded is read from the packer's receipt (redistribution.permitted),
 #   never from a file-name glob.
 #
-# Status: checked locally only (YAML parse and review); not yet run on a hosted runner.
-# See docs/engineering/SUPPLY_CHAIN.md.
+# Status: runs on GitHub-hosted ubuntu-24.04 runners; the runs that count as release
+# evidence are recorded in docs/engineering/VERIFICATION.md. See also
+# docs/engineering/SUPPLY_CHAIN.md.
 name: ci
 
 on:
@@ -175,7 +176,42 @@ jobs:
           channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
           rustup toolchain install "$channel" --profile minimal --component llvm-tools
       - run: cargo install --locked "cargo-llvm-cov@$CARGO_LLVM_COV_VERSION"
-      - run: cargo llvm-cov --workspace --all-features --locked --no-fail-fast --summary-only
+      - name: Tests with coverage instrumentation
+        run: cargo llvm-cov --workspace --all-features --locked --no-fail-fast --no-report
+      - name: Coverage summary
+        id: summary
+        run: cargo llvm-cov report --summary-only
+      # Diagnostic, only when the summary failed after the tests passed: merge every raw
+      # profile on its own to tell one unreadable profile from a tool that fails on any input.
+      - name: Merge each raw profile separately (only after a failed summary)
+        if: failure() && steps.summary.outcome == 'failure'
+        run: |
+          set +e
+          profdata=$(find "$(rustc --print sysroot)/lib/rustlib" -name llvm-profdata -type f | head -n 1)
+          "$profdata" --version | head -n 3
+          mkdir -p unreadable-profiles
+          n=0; bad=0
+          while IFS= read -r f; do
+            n=$((n + 1))
+            "$profdata" merge -sparse -o /dev/null "$f" >merge.err 2>&1
+            rc=$?
+            if [ "$rc" -ne 0 ]; then
+              bad=$((bad + 1))
+              echo "::warning::unreadable profile (exit $rc): $(basename "$f"), $(stat -c '%s bytes, mode %a' "$f")"
+              head -c 400 merge.err; echo
+              [ "$bad" -le 20 ] && cp "$f" unreadable-profiles/
+            fi
+          done < <(find target/llvm-cov-target -name '*.profraw' -type f | sort)
+          echo "$n raw profiles, $bad unreadable"
+          exit 1
+      - name: Upload the unreadable profiles (only after a failed summary)
+        if: failure() && steps.summary.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unreadable-profiles
+          path: unreadable-profiles/
+          retention-days: 7
+          if-no-files-found: ignore
 
   source-scan:
     runs-on: ubuntu-24.04
