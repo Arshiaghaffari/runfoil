@@ -1,5 +1,7 @@
 # Runfoil
 
+[![CI](https://github.com/Arshiaghaffari/runfoil/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Arshiaghaffari/runfoil/actions/workflows/ci.yml?query=branch%3Amain)
+
 Runfoil is an evidence-first Linux runtime diagnostics and defensive investigation
 command-line tool. It turns `strace` output, either an existing trace file or a live capture
 on Linux, into versioned, redacted evidence with a detached SHA-256 manifest. It verifies that
@@ -8,16 +10,24 @@ semantic diffs, behavioral fingerprints, explicit baselines, reports and a JSONL
 Every statement it makes cites the events, and through them the raw input lines, that
 support it.
 
-* **Status:** 0.1.0, released on 2026-12-05 (GitHub release `v0.1.0`, with archives for
-  Linux x86_64 and macOS arm64).
+* **Status:** 0.1.0, released on 2026-12-05 ([GitHub release `v0.1.0`](https://github.com/Arshiaghaffari/runfoil/releases/tag/v0.1.0),
+  with archives for Linux x86_64 and macOS arm64).
+* **For:** Linux administrators, incident responders, detection engineers and security
+  researchers who work from `strace` output and need conclusions they can check.
 * **License:** MIT OR Apache-2.0, at your option. See [License](#license).
+* **Evidence for this README's claims:** [verification results](#verification-results),
+  [research methodology](#research-methodology) and the
+  [supporting evidence](https://github.com/Arshiaghaffari/runfoil/blob/main/SUPPORTING_EVIDENCE.md).
 
-Contents: [What it does](#what-runfoil-does-and-does-not-do) ·
+Contents: [What it does](#what-runfoil-does-and-does-not-do) · [Use cases](#use-cases) ·
+[Architecture](#architecture) ·
 [Platforms and versions](#platforms-and-versions) · [Install](#install) ·
 [Five-minute offline investigation](#five-minute-offline-investigation) ·
 [Live capture on Linux](#live-capture-on-linux) ·
 [Exit codes](#exit-codes) · [Formats and migration](#formats-and-migration) ·
-[Reproduction](#reproduction) · [Limitations](#limitations) ·
+[Reproduction](#reproduction) · [Verification results](#verification-results) ·
+[Research methodology](#research-methodology) ·
+[AI-assisted engineering](#ai-assisted-engineering) · [Limitations](#limitations) ·
 [Documentation](#documentation) · [Contributing](#contributing) ·
 [Security and privacy](#security-and-privacy) · [License](#license)
 
@@ -50,6 +60,49 @@ Runfoil does not:
   detector, and a baseline deviation is not by itself evidence of compromise;
 * run a daemon, open network connections or send telemetry. Every command works offline.
 
+## Use cases
+
+Use Runfoil only on hosts you are authorized to use and on programs you are allowed to
+trace.
+
+| Who | Task | Commands |
+| --- | --- | --- |
+| Linux administrator | Find out why a service fails to start: a missing configuration file, a permission denial, a missing shared library, a refused connection, resource exhaustion or a child that never started, each with the trace line behind it. | `capture` or `import strace`, then `diagnose`, `inspect --source` |
+| Incident responder | Turn a trace collected during an investigation into redacted evidence with a manifest, refuse it if it was altered later, and write a report whose every statement cites events. | `import strace`, `verify`, `report`, `export` |
+| Detection engineer | Record the behavior of a known-good run and review what a new version or a suspicious run does differently: new executions, new network destinations, changed outcomes, missing behavior. Feed the JSONL export into a SIEM ([docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)). | `baseline create`, `baseline compare`, `diff`, `fingerprint`, `export` |
+| Security researcher | Inspect a program in a lab for security-relevant behavior: execution from temporary directories, access to credential files, configuration changes, credential changes, writable and executable memory, each with rule ID, severity and confidence. | `diagnose`, `graph`, `rules` |
+
+Runfoil explains a trace; it does not decide whether a host is compromised.
+
+## Architecture
+
+```text
+capture ─┐
+         ├─► strace parser ─► redaction ─► evidence.json ─► manifest (commit point)
+import ──┘                                     │
+                                               ▼
+                       load_for_analysis (read once, verify the same bytes, parse)
+                                               │
+                                               ▼
+                                    runtime reconstruction (Ops)
+                     ┌──────────────┬──────────┴───────┬───────────────────┐
+                     ▼              ▼                  ▼                   ▼
+                   graph     rules/diagnosis   normalization ─► diff / fingerprint / baseline
+                     └──────────────┴──────────┬───────┴───────────────────┘
+                                               ▼
+                         reports (text, Markdown, HTML, JSON) and JSONL export
+```
+
+Runfoil is one binary built from library crates: `runfoil-strace` (parsing, accounting,
+redaction), `runfoil-evidence` (manifest, commit protocol, verification), `runfoil-runtime`
+(descriptor, directory and process state), `runfoil-analysis` (graph, 15 rules,
+diagnosis), `runfoil-compare` (normalization, diff, fingerprints, baselines),
+`runfoil-report` (reports and export) and `runfoil-capture` (live capture through an
+`strace` subprocess). Observations are stored once; everything else is derived on demand
+and cites event IDs. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
+[docs/DETECTION_ENGINE.md](docs/DETECTION_ENGINE.md) and the design decisions in
+[docs/adr/](docs/adr/).
+
 ## Platforms and versions
 
 | Platform | Status in 0.1.0 |
@@ -70,7 +123,24 @@ Runfoil does not:
 
 ## Install
 
-Runfoil is built from source with the pinned Rust toolchain:
+**From the release.** Pick the archive for your platform: `x86_64-unknown-linux-musl`
+(static, any x86_64 Linux), `x86_64-unknown-linux-gnu` or `aarch64-apple-darwin`.
+
+```sh
+T=x86_64-unknown-linux-musl
+U=https://github.com/Arshiaghaffari/runfoil/releases/download/v0.1.0
+curl -fL -O "$U/runfoil-0.1.0-$T.tar.gz" -O "$U/runfoil-0.1.0-$T.tar.gz.sha256"
+shasum -a 256 -c "runfoil-0.1.0-$T.tar.gz.sha256"   # or: sha256sum -c
+tar -xzf "runfoil-0.1.0-$T.tar.gz"
+"runfoil-0.1.0-$T/bin/runfoil" version
+```
+
+Each archive holds `bin/runfoil`, `bin/runfoil-acceptance`, the documentation, schemas,
+fixtures, both license files and `THIRD_PARTY_LICENSES.txt`. The release also has a
+`receipt-<target>.json` per archive (every member with its SHA-256 and mode),
+`SHA256SUMS` and CycloneDX SBOMs.
+
+**From source,** with the pinned Rust toolchain:
 
 ```sh
 cargo build --release --locked -p runfoil
@@ -78,7 +148,7 @@ cargo build --release --locked -p runfoil
 ```
 
 The result is a single binary with no runtime files, configuration or state. Prerequisites,
-the candidate archive, shell completions and the requirements for live capture are in
+the archive layout, shell completions and the requirements for live capture are in
 [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 ## Five-minute offline investigation
@@ -437,6 +507,57 @@ retained evidence files.
   library).
 * **Live capture:** `scripts/live-gate.sh /path/to/runfoil` on an authorized Linux host.
 
+## Verification results
+
+Recorded results, not estimates. Each row cites its record; the commands are in
+[docs/engineering/VERIFICATION.md](docs/engineering/VERIFICATION.md), which also lists every
+gate that was not run.
+
+| Gate | Result | Where |
+| --- | --- | --- |
+| Tests (Rust 1.99.1 and MSRV 1.88.0) | 1145 passed, 0 failed, 0 ignored, each | Linux x86_64, CI [run 47531918371](https://github.com/Arshiaghaffari/runfoil/actions/runs/47531918371) |
+| Line coverage | 95.51 % (regions 95.12 %, functions 93.77 %) | same run |
+| Release archives (`gnu`, static `musl`) | archive smoke test 10 of 10 steps each, including 61 of 61 acceptance checks and this README's quickstart | same run |
+| Live capture gate | 27 of 27 checks with each archive's `bin/runfoil` (strace 6.8, `ptrace_scope` 1) | same run |
+| Lab | 15 of 15 synthetic scenarios pass | same run, and macOS arm64 |
+| `cargo audit`, `cargo deny`, SBOM | no warning; advisories, bans, licenses, sources ok; CycloneDX valid | same run |
+| Secret scan | 0 findings in tracked files and in every commit of the history | CI `source-scan`, [SECURITY_REVIEW.md](docs/security/SECURITY_REVIEW.md#6-secret-and-history-scan) |
+| Fuzzing (AddressSanitizer) | 6 targets: 14,904,806 executions at 300 s each on Linux CI, 8,495,389 at 120 s each on macOS; 0 crashes, 0 timeouts | CI [run 47552079047](https://github.com/Arshiaghaffari/runfoil/actions/runs/47552079047), [VERIFICATION.md](docs/engineering/VERIFICATION.md) rows 25 and 82 |
+| Security review | 155 findings; no critical, high or medium finding open | [SECURITY_REVIEW.md](docs/security/SECURITY_REVIEW.md#2-summary) |
+| macOS arm64 | 1143 tests, acceptance 61 of 61, binaries byte-identical across build directories | local, [VERIFICATION.md](docs/engineering/VERIFICATION.md) rows 63 to 67 |
+
+Release verdict: **LOCAL CANDIDATE VERIFIED**, the project's own verdict as defined in
+VERIFICATION.md, not an independent audit. The release notes of `v0.1.0` name
+the CI run that built and tested the published Linux archives.
+
+## Research methodology
+
+The [technical evaluation report](https://github.com/Arshiaghaffari/runfoil/blob/main/research/REPORT.md) states the research
+questions, the method and every result with its provenance. The lab runs 15 synthetic
+scenarios with predeclared labels (missing configuration, permission denied, missing
+dependency, failed connection, unexpected child, configuration change, altered evidence, a
+planted dummy credential, a large trace, malformed input and others) against a given
+binary in a minimal, network-free environment, and judges mandatory and advisory checks.
+Diagnosis results are counted against the labels (true and false positives and negatives,
+abstentions); integrity, privacy and robustness are pass/fail; performance is measured by a
+separate benchmark harness. All results are sanitized and scanned before they are
+committed.
+
+What it does not show: accuracy on real incidents or on traces of real applications. The
+labels were written by the same authors as the tool (next section), so the lab measures
+agreement with project-authored labels. The
+[supporting evidence](https://github.com/Arshiaghaffari/runfoil/blob/main/SUPPORTING_EVIDENCE.md) summarizes the problem,
+the contributions, the experiments, the security findings and these limits in one place.
+
+## AI-assisted engineering
+
+Runfoil's code, tests, fixtures, lab, benchmarks and documentation were produced by AI
+coding agents (Anthropic's Claude, running as Claude Code), following the maintainer's
+written mission; the security review and its fixes were also done by AI agents. The
+maintainer made the release decisions. No human code review is recorded. Treat the
+recorded, reproducible gates, not the authorship, as the evidence for any claim, and rerun
+them before relying on a result.
+
 ## Limitations
 
 The most important ones: root causes are correlations, never proof; evidence provenance is
@@ -467,6 +588,8 @@ outputs, is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Proposals for later work (no dates, no commitments) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/adr/](docs/adr/) | Crates, evidence path and design decisions |
 | [docs/engineering/](docs/engineering/) | Internal contracts and verification records for maintainers |
+| [research/REPORT.md](https://github.com/Arshiaghaffari/runfoil/blob/main/research/REPORT.md) | Technical evaluation report: method, lab, accuracy, performance (in the repository, not in the archive) |
+| [SUPPORTING_EVIDENCE.md](https://github.com/Arshiaghaffari/runfoil/blob/main/SUPPORTING_EVIDENCE.md) | Problem, contributions, methodology, results, security findings, limits and AI-assisted engineering in one place (in the repository) |
 | [CHANGELOG.md](CHANGELOG.md) | Changes and migration notes |
 
 ## Contributing
@@ -477,6 +600,21 @@ inputs in issues, tests and fixtures. Contributions are licensed as described in
 [CONTRIBUTING.md](CONTRIBUTING.md#licensing).
 
 ## Security and privacy
+
+What Runfoil guarantees, by design and by test:
+
+* Redaction happens before evidence is written; the manifest digest covers only redacted
+  bytes, and the default outputs never contain I/O payloads or environment values.
+* Every analysis command verifies the evidence first and refuses altered or invalid
+  evidence (exit 3); `--allow-unverified` never overrides a mismatch.
+* Output files are created with mode `0600`, written atomically, and never replace an
+  existing file without `--force`.
+* No daemon, no network connections, no telemetry. Live capture runs as the invoking user,
+  needs no root and changes no host security setting.
+
+What it does not guarantee: who produced a piece of evidence (the digest is unkeyed); that
+redaction catches every secret (it is pattern-based); that evidence is free of sensitive
+paths, endpoints and program names. Details are in the documents below.
 
 * Reporting vulnerabilities and supported versions: [SECURITY.md](SECURITY.md). Report
   vulnerabilities privately through GitHub's private vulnerability reporting, never in a

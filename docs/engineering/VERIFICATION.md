@@ -17,6 +17,8 @@
   published as a public GitHub release from `main`; vulnerability reports go through
   GitHub's private vulnerability reporting (`SECURITY.md`); feedback through GitHub issues
   and Discussions. Still open: a contact for conduct reports in `CODE_OF_CONDUCT.md`.
+- **Publication pass:** history audit, CI fuzzing on Linux and a full CI repeat (rows 82 to
+  85): all pass.
 - **Next exact step:** the release procedure in `docs/engineering/RELEASING.md` (in the
   source repository; not packed into the archives).
 
@@ -187,6 +189,35 @@ overhead are measured on Linux. Residual risks and limits are in
 [LIMITATIONS.md](../LIMITATIONS.md) and [SECURITY_REVIEW.md](../security/SECURITY_REVIEW.md).
 Publishing is a maintainer decision: the maintainer chose to publish version 0.1.0 as a
 public GitHub release, from the tree recorded with the release.
+
+### Publication pass (2026-12-05)
+
+Before the repository was made public, the maintainer asked for a final publication pass:
+an audit of the whole history, the CI fuzz job on Linux (which runs only on the weekly
+schedule or on manual dispatch, and had not run on GitHub before), and the documentation for
+the public release. Run 47552079047 was dispatched manually on commit `671217d` of
+`release/0.1.0` (tree `9b8b3e44`) with `fuzz_seconds=300`, so it also repeated every other
+job. Against the Linux pass tree `df34bc29`, that commit changes in code paths only comments
+in `.github/workflows/ci.yml` and the text of `packaging/RELEASE_NOTES.md.in` (the archive's
+release notes); `crates/`, `fuzz/`, `scripts/`, `schemas/`, `fixtures/` and `Cargo.lock` are
+unchanged. The publication commit after it adds documentation and receipts only. CI receipts
+are in `docs/engineering/receipts/2026-12-05-publication/ci-47552079047/`.
+
+| # | Gate | Where | Expected | Actual | Status | Receipt |
+| --- | --- | --- | --- | --- | --- | --- |
+| 82 | CI fuzzing on Linux | run 47552079047, job `fuzz`: `nightly-2026-12-03` (rustc 1.102.0-nightly `064405c5f`), cargo-fuzz 0.13.2, AddressSanitizer build, 300 s per target (`-rss_limit_mb=2048`) | no crash, every replay exits 0 | fuzz library tests 10 passed; every committed seed and regression input replayed (83 runs over 7 corpora), all exit 0; executions per target: `baseline_parse` 4,894,389, `evidence_parse` 181,571, `fingerprint_parse` 9,737,160, `manifest_parse` 75,067, `pipeline` 8,653, `strace_import` 7,966; **14,904,806 in total, 0 crashes, 0 timeouts, 0 out-of-memory** | PASS | `ci-47552079047/fuzz.log` |
+| 83 | CI: every other job on commit `671217d` | run 47552079047 | all pass | tests 1145 passed, 0 failed with 1.99.1 and with the MSRV 1.88.0; coverage lines 95.52 %, regions 95.12 %, functions 93.80 %; `gnu` binaries `a1f246ab…`/`12ad2445…` and `musl` binaries `85e4e162…`/`9796b3c3…`, byte-identical to row 80; both archives 10 of 10 smoke steps with acceptance 61 passed, 0 failed; live gate 27 of 27 with the job-built binary and with each archive's binary; lab 15 pass, 0 fail, 0 blocked; audit (1617 advisories, 142 crates) and deny ok; secret scan 0 findings; 36 script tests OK; 762 links, 0 broken | PASS | `ci-47552079047/*.log` |
+| 84 | History audit before publication | this host, every commit of every branch (8 commits; `main`, `release/0.1.0`; no tags) | 0 findings | each commit tree: `scripts/secret-scan.py` with the allowlist and the maintainer's private e-mail address and the host names as forbidden literals, 0 findings; a pattern pass over all 542 distinct files found only synthetic or public values; commit messages, identities and pull request texts clean; nothing to revoke | PASS | [SECURITY_REVIEW.md](../security/SECURITY_REVIEW.md#6-secret-and-history-scan) |
+| 85 | Install commands of README and INSTALLATION | this host, the `aarch64-apple-darwin` archive of tree `9b8b3e44` | as documented | checksum file verifies; the archive unpacks to `runfoil-0.1.0-<target>/`; `bin/runfoil version` prints 0.1.0; `bin/runfoil-acceptance` 61 passed, 0 failed | PASS | none (the commands are in [INSTALLATION.md](../INSTALLATION.md#download-a-release-archive)) |
+
+The `audit` job log also shows a warning that `pin-project-lite` 0.2.17 is yanked: it comes
+from `cargo install --locked cargo-audit`, that is from the lock file of the audit tool
+itself, not from Runfoil's `Cargo.lock` (which does not contain the crate); the same line is
+in the earlier run's receipt.
+
+The verdict of the Linux pass stands for the publication commit: **LOCAL CANDIDATE
+VERIFIED**. The CI runs of the release commit itself, and the digests of the published
+archives, are recorded with the release, outside this file.
 
 ## Release gates
 

@@ -27,6 +27,33 @@ What works where:
 | `capture` | Linux, `strace`, and a host policy that permits `ptrace` (see [Live capture](#live-capture-requirements)). |
 | `doctor` | Only the binary. It reports why capture is or is not available and always exits 0. |
 
+## Download a release archive
+
+The GitHub release [`v0.1.0`](https://github.com/Arshiaghaffari/runfoil/releases/tag/v0.1.0)
+has one archive per target, each with a `.sha256` file and a package receipt
+`receipt-<target>.json`, plus `SHA256SUMS` over all archives and CycloneDX SBOMs:
+
+| Archive | Platform |
+| --- | --- |
+| `runfoil-0.1.0-x86_64-unknown-linux-musl.tar.gz` | Linux x86_64, statically linked (no glibc version requirement) |
+| `runfoil-0.1.0-x86_64-unknown-linux-gnu.tar.gz` | Linux x86_64, glibc |
+| `runfoil-0.1.0-aarch64-apple-darwin.tar.gz` | macOS arm64 (offline commands; no live capture) |
+
+```sh
+T=x86_64-unknown-linux-musl
+U=https://github.com/Arshiaghaffari/runfoil/releases/download/v0.1.0
+curl -fL -O "$U/runfoil-0.1.0-$T.tar.gz" -O "$U/runfoil-0.1.0-$T.tar.gz.sha256"
+shasum -a 256 -c "runfoil-0.1.0-$T.tar.gz.sha256"   # or: sha256sum -c
+mkdir runfoil && tar -xzf "runfoil-0.1.0-$T.tar.gz" -C runfoil
+cd "runfoil/runfoil-0.1.0-$T"
+bin/runfoil-acceptance --cli bin/runfoil --fixtures fixtures/acceptance --schemas schemas
+```
+
+The archive is not signed: the checksum shows that the download matches the published
+file, not who built it. To check the binaries themselves, rebuild them from the tag on the
+same kind of host and compare (see the candidate archive section below). Install the
+binary as described in [Install the binary](#install-the-binary).
+
 ## Prerequisites for building
 
 | Tool | Why | Notes |

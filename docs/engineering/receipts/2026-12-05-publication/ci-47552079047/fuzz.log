@@ -1,0 +1,67 @@
+# job: fuzz
+# workflow run: 47552079047
+# commit: 671217d
+# tree: 9b8b3e448c5d78957a1a6d07d877d8401b3f7cad
+# runner: GitHub-hosted ubuntu-24.04 (x86_64)
+# lines: result lines of the job log (timestamps removed; <checkout> is the runner checkout, ~ the runner home)
+
+##[group]Run rustup toolchain install "$FUZZ_TOOLCHAIN" --profile minimal
+rustc 1.102.0-nightly (064405c5f 2026-12-02)
+##[group]Run cargo "+$FUZZ_TOOLCHAIN" install --locked "cargo-fuzz@$CARGO_FUZZ_VERSION"
+cargo "+$FUZZ_TOOLCHAIN" install --locked "cargo-fuzz@$CARGO_FUZZ_VERSION"
+  Downloaded cargo-fuzz v0.13.2
+  Installing cargo-fuzz v0.13.2
+   Compiling cargo-fuzz v0.13.2
+  Installing ~/.cargo/bin/cargo-fuzz
+   Installed package `cargo-fuzz v0.13.2` (executable `cargo-fuzz`)
+##[group]Run cargo "+$FUZZ_TOOLCHAIN" fetch --locked
+##[group]Run cargo "+$FUZZ_TOOLCHAIN" test --locked --lib
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+##[group]Run cargo "+$FUZZ_TOOLCHAIN" fuzz build
+##[group]Run set -euo pipefail
+== replay baseline_parse seeds/baseline_parse
+#6	DONE   cov: 8506 ft: 10123 corp: 4/24Kb lim: 7351 exec/s: 0 rss: 58Mb
+Done 6 runs in 0 second(s)
+== replay evidence_parse seeds/evidence_parse
+#12	DONE   cov: 4789 ft: 9895 corp: 10/1598Kb lim: 1055244 exec/s: 0 rss: 73Mb
+Done 12 runs in 0 second(s)
+== replay evidence_parse regressions/evidence_parse
+#3	DONE   cov: 1721 ft: 2010 corp: 2/65Kb lim: 65582 exec/s: 0 rss: 44Mb
+Done 3 runs in 0 second(s)
+== replay fingerprint_parse seeds/fingerprint_parse
+#7	DONE   cov: 6167 ft: 6329 corp: 5/2802b lim: 867 exec/s: 0 rss: 53Mb
+Done 7 runs in 0 second(s)
+== replay manifest_parse seeds/manifest_parse
+#9	DONE   cov: 3413 ft: 3592 corp: 8/4710b lim: 685 exec/s: 0 rss: 53Mb
+Done 9 runs in 0 second(s)
+== replay pipeline seeds/strace_import
+#23	DONE   cov: 15417 ft: 31806 corp: 22/102Kb lim: 15192 exec/s: 0 rss: 98Mb
+Done 23 runs in 0 second(s)
+== replay strace_import seeds/strace_import
+#23	DONE   cov: 8424 ft: 17679 corp: 22/102Kb lim: 15192 exec/s: 0 rss: 102Mb
+Done 23 runs in 0 second(s)
+##[group]Run set -euo pipefail
+== fuzz baseline_parse for 300s
+#4894389	DONE   cov: 10470 ft: 19191 corp: 2108/3327Kb lim: 16384 exec/s: 16260 rss: 479Mb
+Done 4894389 runs in 301 second(s)
+stat::number_of_executed_units: 4894389
+== fuzz evidence_parse for 300s
+#181571	DONE   cov: 6528 ft: 17854 corp: 1129/24Mb lim: 131072 exec/s: 603 rss: 489Mb
+Done 181571 runs in 301 second(s)
+stat::number_of_executed_units: 181571
+== fuzz fingerprint_parse for 300s
+#9737160	DONE   cov: 7782 ft: 12921 corp: 2129/557Kb lim: 4096 exec/s: 32349 rss: 556Mb
+Done 9737160 runs in 301 second(s)
+stat::number_of_executed_units: 9737160
+== fuzz manifest_parse for 300s
+#75067	DONE   cov: 4375 ft: 5893 corp: 523/141Kb lim: 685 exec/s: 249 rss: 449Mb
+Done 75067 runs in 301 second(s)
+stat::number_of_executed_units: 75067
+== fuzz pipeline for 300s
+#8653	DONE   cov: 19702 ft: 73127 corp: 1957/12418Kb lim: 15192 exec/s: 28 rss: 551Mb
+Done 8653 runs in 301 second(s)
+stat::number_of_executed_units: 8653
+== fuzz strace_import for 300s
+#7966	DONE   cov: 10378 ft: 38102 corp: 1281/7202Kb lim: 15192 exec/s: 26 rss: 568Mb
+Done 7966 runs in 301 second(s)
+stat::number_of_executed_units: 7966

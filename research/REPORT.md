@@ -1032,6 +1032,7 @@ numbers below are copied from it and from the committed result files.
 | Benchmark, `--quick` (10,000 lines) | `import` median 0.383 s (25.6k events/s), `verify` 0.071 s | [summary.md](bench/results-linux-ci/summary.md) |
 | Live tracing overhead | `shell-io-loop` (20,000 iterations): 0.085 s direct, 7.593 s under `runfoil capture` (×89.5); the tracer's wall time was 2.152 s for 160,111 events, the rest is importing the trace and writing the bundle. `shell-exec-loop` (300 iterations): 0.090 s direct, 0.799 s captured (×8.85) | [summary.md](bench/results-linux-ci/summary.md#live-tracing-overhead) |
 | Reproducibility | The Linux binaries were byte-identical across three independent runner jobs. The same target built on macOS is not byte-identical to the Linux build | VERIFICATION.md |
+| Fuzzing (run 47552079047, later the same day) | 6 targets, 300 s each, AddressSanitizer: 14,904,806 executions, 0 crashes, 0 timeouts; every committed seed and regression input replayed with exit 0. The same run repeated every other job with the results above | VERIFICATION.md, row 82 |
 
 The runner is a shared 2-core virtual machine, so the timings are indicative only and not
 comparable with section 10. Still not evaluated: Linux arm64; other distributions, kernels,

@@ -1,0 +1,58 @@
+# job: live-gate
+# workflow run: 47552079047
+# commit: 671217d
+# tree: 9b8b3e448c5d78957a1a6d07d877d8401b3f7cad
+# runner: GitHub-hosted ubuntu-24.04 (x86_64)
+# lines: result lines of the job log (timestamps removed; <checkout> is the runner checkout, ~ the runner home)
+
+##[group]Run sudo apt-get update
+strace -- version 6.8
+##[group]Run channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+##[group]Run scripts/build-release.sh --target-dir target
+    Finished `release` profile [optimized] target(s) in 2m 19s
+build-release: runfoil sha256 a1f246ab6d496e9e1edce0aa18adff6e60e2fb9bbb16f2d042466d33327501e1
+build-release: runfoil-acceptance sha256 12ad2445b9738eb4e79480b6e059684bf53e5423520c22b64d4f624c2145c50d
+##[group]Run scripts/live-gate.sh ./target/release/runfoil
+  | runfoil 0.1.0 doctor
+  | platform          linux x86_64
+  | offline analysis  supported (import, verify, inspect, diagnose, report, export, graph, diff, fingerprint, baseline)
+  | live capture      READY
+  | tracer            /usr/bin/strace
+  | tracer version    strace -- version 6.8
+  | usable            yes; --kill-on-exit supported
+  | yama ptrace_scope 1
+  | seccomp mode      0
+  | notes
+  |   - Yama ptrace_scope 1: tracing is limited to descendants, which is sufficient because the tracer launches the program itself
+  |   - Runfoil only reads host policy (Yama, seccomp, SELinux, AppArmor, container settings); it never changes it
+  | host settings     not changed (doctor only reads them)
+PASS: doctor: exit 0
+PASS: true: runfoil exit = 0
+PASS: true: completion = child_exited
+PASS: true: child_exit.kind = exited
+PASS: true: child_exit.code = 0
+PASS: true: runfoil verify
+PASS: true: no spool directory left behind
+PASS: exit7: runfoil exit = 0
+PASS: exit7: completion = child_exited
+PASS: exit7: child_exit.kind = exited
+PASS: exit7: child_exit.code = 7
+PASS: exit7: runfoil verify
+PASS: exit7: no spool directory left behind
+PASS: timeout: runfoil exit = 4
+PASS: timeout: completion = timeout
+PASS: timeout: runfoil verify
+PASS: timeout: no leftover sleep processes from the capture group
+PASS: timeout: no spool directory left behind
+quit: background capture started through env with SIGINT and SIGQUIT at their default action
+PASS: quit: runfoil exit = 4
+PASS: quit: completion = interrupted
+PASS: quit: runfoil verify
+PASS: quit: no leftover sleep processes from the capture group
+PASS: quit: no spool directory left behind
+PASS: killed: the tracer died with Runfoil
+PASS: killed: no leftover sleep processes from the capture group
+PASS: after_kill: runfoil exit = 0
+PASS: after_kill (stale spool of the killed capture removed): no spool directory left behind
+SUMMARY: 27 passed, 0 failed
+RESULT: PASS
