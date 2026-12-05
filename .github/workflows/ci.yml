@@ -268,6 +268,35 @@ jobs:
           name: runfoil-candidate-x86_64-linux
           path: dist/
           if-no-files-found: error
+      # The static x86_64-unknown-linux-musl archive, built with the bundled rust-lld as on
+      # any other host (scripts/build-release.sh), packaged and smoke-tested here, where its
+      # binaries run. The printed digests can be compared with a build on another host.
+      - name: Static Linux x86_64 (musl) release build
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup target add --toolchain "$channel" x86_64-unknown-linux-musl
+          scripts/build-release.sh --target-dir target --target x86_64-unknown-linux-musl
+      - name: Package and smoke-test the musl archive
+        run: |
+          tree=$(git rev-parse 'HEAD^{tree}')
+          scripts/package.sh --target-dir target --target x86_64-unknown-linux-musl \
+            --out dist-musl --source-id "$tree"
+          scripts/smoke-archive.sh dist-musl
+      - name: Upload the musl receipt and checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runfoil-candidate-receipt-x86_64-linux-musl
+          path: |
+            dist-musl/receipt.json
+            dist-musl/*.tar.gz.sha256
+          if-no-files-found: error
+      - name: Upload the musl archive (only when a LICENSE grants redistribution)
+        if: steps.package.outputs.licensed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runfoil-candidate-x86_64-linux-musl
+          path: dist-musl/
+          if-no-files-found: error
 
   # Independent of release-candidate: the gate rebuilds the binary with the same script and
   # flags, so a docs or packaging failure there never hides the only live strace/ptrace run.
