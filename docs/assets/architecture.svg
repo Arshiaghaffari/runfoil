@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d">
+<title id="t">Runfoil architecture</title>
+<desc id="d">capture and import feed the strace parser, then redaction, then evidence.json and its manifest (the commit point). load_for_analysis reads once, verifies the same bytes and parses. Runtime reconstruction feeds graph, rules and diagnosis, and normalization (diff, fingerprint, baseline). All of them feed reports (text, Markdown, HTML, JSON) and the JSONL export.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#111a2e"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#1c2740"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6b86"/></marker></defs>
+<style>
+.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace} .s{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.e{fill:none;stroke:#5b6b86;stroke-width:1.4;stroke-dasharray:5 5;animation:flow 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.e{animation:none}}
+</style>
+<rect width="1280" height="640" rx="20" fill="url(#bg)"/>
+<rect width="1280" height="640" rx="20" fill="url(#dots)"/>
+<rect x=".5" y=".5" width="1279" height="639" rx="20" fill="none" stroke="#24304a"/>
+<text x="44" y="52" class="m" font-size="11" letter-spacing="2" fill="#5b6b86">1 · INGEST</text>
+<rect x="44" y="66" width="150" height="56" rx="10" fill="#0b1120" stroke="#24304a"/>
+<text x="119.0" y="91.0" class="m" font-size="14" font-weight="700" fill="#e6edf7" text-anchor="middle">capture</text>
+<text x="119.0" y="110.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">live, Linux</text>
+<rect x="44" y="136" width="150" height="56" rx="10" fill="#0b1120" stroke="#24304a"/>
+<text x="119.0" y="161.0" class="m" font-size="14" font-weight="700" fill="#e6edf7" text-anchor="middle">import</text>
+<text x="119.0" y="180.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">existing trace</text>
+<rect x="264" y="100" width="190" height="56" rx="10" fill="#0b1120" stroke="#24304a"/>
+<text x="359.0" y="125.0" class="m" font-size="14" font-weight="700" fill="#e6edf7" text-anchor="middle">strace parser</text>
+<text x="359.0" y="144.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">accounts for every line</text>
+<text x="359.0" y="173" class="m" font-size="11" fill="#5b6b86" text-anchor="middle">runfoil-strace</text>
+<rect x="524" y="100" width="170" height="56" rx="10" fill="#0b1120" stroke="#24304a"/>
+<text x="609.0" y="125.0" class="m" font-size="14" font-weight="700" fill="#e6edf7" text-anchor="middle">redaction</text>
+<text x="609.0" y="144.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">before anything is written</text>
+<rect x="764" y="100" width="200" height="56" rx="10" fill="#0b1120" stroke="#f5b942"/>
+<text x="864.0" y="125.0" class="m" font-size="14" font-weight="700" fill="#f5b942" text-anchor="middle">evidence.json</text>
+<text x="864.0" y="144.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">runfoil-evidence/1</text>
+<text x="876.0" y="173" class="m" font-size="11" fill="#5b6b86" text-anchor="start">runfoil-evidence</text>
+<rect x="1034" y="100" width="202" height="56" rx="10" fill="#0b1120" stroke="#f5b942"/>
+<text x="1135.0" y="125.0" class="m" font-size="14" font-weight="700" fill="#f5b942" text-anchor="middle">manifest</text>
+<text x="1135.0" y="144.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">SHA-256 · commit point</text>
+<path class="e" d="M194 94 C230 94, 228 118, 262 122" marker-end="url(#a)"/>
+<path class="e" d="M194 164 C230 164, 228 138, 262 134" marker-end="url(#a)"/>
+<path class="e" d="M454 128 H522" marker-end="url(#a)"/>
+<path class="e" d="M694 128 H762" marker-end="url(#a)"/>
+<path class="e" d="M964 128 H1032" marker-end="url(#a)"/>
+<text x="44" y="232" class="m" font-size="11" letter-spacing="2" fill="#5b6b86">2 · VERIFY</text>
+<rect x="390" y="246" width="500" height="56" rx="10" fill="#0b1120" stroke="#5eda9a"/>
+<text x="640.0" y="271.0" class="m" font-size="14" font-weight="700" fill="#5eda9a" text-anchor="middle">load_for_analysis</text>
+<text x="640.0" y="290.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">read once · verify the same bytes · parse</text>
+<path class="e" d="M864 156 V200 Q864 212 852 212 H652 Q640 212 640 224 V244" marker-end="url(#a)"/>
+<text x="910" y="270" class="s" font-size="12" fill="#94a3b8">altered or invalid evidence</text>
+<text x="910" y="288" class="s" font-size="12" fill="#94a3b8">is refused: <tspan class="m" fill="#ff7a85">exit code 3</tspan></text>
+<text x="44" y="354" class="m" font-size="11" letter-spacing="2" fill="#5b6b86">3 · DERIVE</text>
+<rect x="465" y="348" width="350" height="56" rx="10" fill="#0b1120" stroke="#24304a"/>
+<text x="640.0" y="373.0" class="m" font-size="14" font-weight="700" fill="#e6edf7" text-anchor="middle">runtime reconstruction</text>
+<text x="640.0" y="392.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">descriptors, directories, processes</text>
+<text x="835" y="381" class="m" font-size="11" fill="#5b6b86">runfoil-runtime</text>
+<path class="e" d="M640 302 V346" marker-end="url(#a)"/>
+<rect x="84" y="450" width="230" height="56" rx="10" fill="#0b1120" stroke="#24304a"/>
+<text x="199.0" y="475.0" class="m" font-size="14" font-weight="700" fill="#e6edf7" text-anchor="middle">graph</text>
+<text x="199.0" y="494.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">processes and resources</text>
+<rect x="374" y="450" width="250" height="56" rx="10" fill="#0b1120" stroke="#24304a"/>
+<text x="499.0" y="475.0" class="m" font-size="14" font-weight="700" fill="#e6edf7" text-anchor="middle">rules / diagnosis</text>
+<text x="499.0" y="494.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">15 rules · severity ≠ confidence</text>
+<text x="511.0" y="523" class="m" font-size="11" fill="#5b6b86" text-anchor="start">runfoil-analysis</text>
+<rect x="684" y="450" width="220" height="56" rx="10" fill="#0b1120" stroke="#24304a"/>
+<text x="794.0" y="475.0" class="m" font-size="14" font-weight="700" fill="#e6edf7" text-anchor="middle">normalization</text>
+<text x="794.0" y="494.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">PIDs, fds, times, temp names</text>
+<rect x="964" y="450" width="272" height="56" rx="10" fill="#0b1120" stroke="#24304a"/>
+<text x="1100.0" y="475.0" class="m" font-size="14" font-weight="700" fill="#e6edf7" text-anchor="middle">diff · fingerprint · baseline</text>
+<text x="1100.0" y="494.0" class="s" font-size="12" fill="#94a3b8" text-anchor="middle">compare runs by behavior</text>
+<text x="1100.0" y="523" class="m" font-size="11" fill="#5b6b86" text-anchor="middle">runfoil-compare</text>
+<path class="e" d="M640 404 V424 Q640 430 634 430 H205 Q199 430 199 436 V448" marker-end="url(#a)"/>
+<path class="e" d="M640 404 V424 Q640 430 634 430 H505 Q499 430 499 436 V448" marker-end="url(#a)"/>
+<path class="e" d="M640 404 V424 Q640 430 646 430 H788 Q794 430 794 436 V448" marker-end="url(#a)"/>
+<path class="e" d="M904 478 H962" marker-end="url(#a)"/>
+<text x="44" y="556" class="m" font-size="11" letter-spacing="2" fill="#5b6b86">4 · REPORT</text>
+<rect x="330" y="546" width="620" height="50" rx="10" fill="#0b1120" stroke="#6cc6ff"/>
+<text x="640.0" y="576.0" class="m" font-size="14" font-weight="700" fill="#6cc6ff" text-anchor="middle">reports: text · Markdown · HTML · JSON  │  export: JSONL</text>
+<text x="640" y="616" class="m" font-size="11" fill="#5b6b86" text-anchor="middle">runfoil-report · every statement cites event IDs</text>
+<path class="e" d="M199 506 V571 H328" marker-end="url(#a)"/>
+<path class="e" d="M499 506 V544" marker-end="url(#a)"/>
+<path class="e" d="M794 506 V544" marker-end="url(#a)"/>
+</svg>

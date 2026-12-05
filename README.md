@@ -1,6 +1,22 @@
-# Runfoil
+<h1 align="center">
+  <img src="docs/assets/banner.svg" alt="Runfoil: evidence-first Linux runtime diagnostics. strace in, redacted and verified evidence out; every finding cites the events and raw lines behind it." width="100%">
+</h1>
 
-[![CI](https://github.com/Arshiaghaffari/runfoil/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Arshiaghaffari/runfoil/actions/workflows/ci.yml?query=branch%3Amain)
+<p align="center">
+  <a href="https://github.com/Arshiaghaffari/runfoil/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI" src="https://github.com/Arshiaghaffari/runfoil/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Arshiaghaffari/runfoil/releases/tag/v0.1.0"><img alt="Release 0.1.0" src="https://img.shields.io/badge/release-0.1.0-f5b942"></a>
+  <a href="#license"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-5eda9a"></a>
+  <a href="#platforms-and-versions"><img alt="Minimum supported Rust version 1.88" src="https://img.shields.io/badge/MSRV-1.88-6cc6ff?logo=rust&logoColor=white"></a>
+  <a href="#platforms-and-versions"><img alt="Platforms: Linux x86_64, macOS arm64" src="https://img.shields.io/badge/platforms-Linux%20x86__64%20%C2%B7%20macOS%20arm64-94a3b8"></a>
+</p>
+
+<p align="center">
+  <a href="#install"><b>Install</b></a> ·
+  <a href="#five-minute-offline-investigation"><b>Five-minute investigation</b></a> ·
+  <a href="docs/CLI_REFERENCE.md"><b>CLI reference</b></a> ·
+  <a href="#architecture"><b>Architecture</b></a> ·
+  <a href="#limitations"><b>Limitations</b></a>
+</p>
 
 Runfoil is an evidence-first Linux runtime diagnostics and defensive investigation
 command-line tool. It turns `strace` output, either an existing trace file or a live capture
@@ -9,6 +25,11 @@ evidence before every analysis and derives findings, diagnoses, process and reso
 semantic diffs, behavioral fingerprints, explicit baselines, reports and a JSONL export.
 Every statement it makes cites the events, and through them the raw input lines, that
 support it.
+
+<p align="center">
+  <img src="docs/assets/demo.svg" alt="Animated terminal session: runfoil imports a synthetic strace file, verifies the evidence, diagnoses a missing configuration file citing events e11, e22 and e24, and diffs the failing run against a known-good run." width="100%">
+</p>
+<p align="center"><sub>Output recorded from a real run on the bundled synthetic fixtures; colored and shortened (<code>…</code>) for display. The full session is the <a href="#five-minute-offline-investigation">five-minute offline investigation</a>.</sub></p>
 
 * **Status:** 0.1.0, released on 2026-12-05 ([GitHub release `v0.1.0`](https://github.com/Arshiaghaffari/runfoil/releases/tag/v0.1.0),
   with archives for Linux x86_64 and macOS arm64).
@@ -76,6 +97,13 @@ Runfoil explains a trace; it does not decide whether a host is compromised.
 
 ## Architecture
 
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Runfoil architecture: capture and import feed the strace parser, redaction, evidence.json and its manifest; load_for_analysis verifies the evidence; runtime reconstruction feeds graph, rules and diagnosis, and normalization with diff, fingerprint and baseline; all of them feed the reports and the JSONL export." width="100%">
+</p>
+
+<details>
+<summary>The same diagram as text</summary>
+
 ```text
 capture ─┐
          ├─► strace parser ─► redaction ─► evidence.json ─► manifest (commit point)
@@ -92,6 +120,8 @@ import ──┘                                     │
                                                ▼
                          reports (text, Markdown, HTML, JSON) and JSONL export
 ```
+
+</details>
 
 Runfoil is one binary built from library crates: `runfoil-strace` (parsing, accounting,
 redaction), `runfoil-evidence` (manifest, commit protocol, verification), `runfoil-runtime`

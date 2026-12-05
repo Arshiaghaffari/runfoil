@@ -56,6 +56,8 @@ optional    docs/ACCEPTANCE.md
 optional    docs/ARCHITECTURE.md
 optional    docs/ROADMAP.md
 glob        docs/adr/*.md
+# Graphics that README.md embeds (banner, terminal session, architecture diagram).
+glob        docs/assets/*.svg
 optional    docs/security/THREAT_MODEL.md
 optional    docs/security/SECURITY_REVIEW.md
 # Engineering records that the packed documents link to. The link check of
