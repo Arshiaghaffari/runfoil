@@ -60,7 +60,7 @@ in `docs/engineering/receipts/2026-12-05-licensed/`.
 ## Linux and reproducibility pass (code tree `df34bc29`, 2026-12-05)
 
 The CI workflow ran on GitHub-hosted `ubuntu-24.04` x86_64 runners for the first time on
-2026-12-05, from a private GitHub repository. Code tree
+2026-12-05, from the GitHub repository (private at the time). Code tree
 `df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `852e272`, `Cargo.lock` unchanged,
 `57752efc…`); gate rows 63 to 81 in
 [VERIFICATION.md](VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05);

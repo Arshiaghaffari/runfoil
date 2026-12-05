@@ -6,8 +6,9 @@ supported platforms, prerequisites, building from source, the candidate archive,
 completions and the extra requirements of live capture.
 
 > **License:** MIT OR Apache-2.0, at your option ([LICENSE-MIT](../LICENSE-MIT),
-> [LICENSE-APACHE](../LICENSE-APACHE)). Runfoil 0.1.0 is released only as a GitHub
-> release of a private repository; build it from source or use a release archive.
+> [LICENSE-APACHE](../LICENSE-APACHE)). Runfoil 0.1.0 is published as the GitHub
+> release `v0.1.0`, with archives for Linux x86_64 (`gnu` and static `musl`) and macOS
+> arm64; or build it from source.
 
 ## Supported platforms
 

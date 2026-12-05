@@ -593,8 +593,8 @@ signalled. Later agents were instructed never to signal a PID they did not spawn
 1. Done on 2026-12-05: MIT OR Apache-2.0, declared in `Cargo.toml`, with the missing
    third-party notice texts supplied (section 5). The two jsonschema crates' text comes
    from their parent crate's release; no confirmation from their authors was sought.
-2. Add a private vulnerability reporting channel to [SECURITY.md](../../SECURITY.md); none
-   exists yet.
+2. Done on 2026-12-05: [SECURITY.md](../../SECURITY.md) names GitHub private vulnerability
+   reporting as the private channel, enabled when the repository was made public.
 3. Done on 2026-12-05: `scripts/live-gate.sh` and the archive smoke test ran on
    GitHub-hosted `ubuntu-24.04` x86_64 runners, with both licensed Linux archives
    ([VERIFICATION.md](../engineering/VERIFICATION.md#linux-and-reproducibility-pass-code-tree-df34bc29-2026-12-05)).

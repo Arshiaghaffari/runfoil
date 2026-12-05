@@ -10,13 +10,16 @@ Made by the maintainer on 2026-12-05:
 
 * License: MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`). The MIT copyright line
   names "The Runfoil Authors".
-* Form: a GitHub release inside the private repository. The repository stays private, so
-  only people with access to it can see the release.
+* Form: a public GitHub release. The repository, private until then, is made public
+  before the tag is pushed. (A first decision the same day, a release inside the private
+  repository, was replaced by this one before anything was tagged.)
 * Branching: `release/0.1.0` is merged into `main` with a pull request, and the tag is set
   on the resulting `main` commit.
+* Security reports: GitHub private vulnerability reporting, enabled in the repository
+  settings once the repository is public (`SECURITY.md`).
+* Feedback: GitHub issues and Discussions (Discussions enabled with the switch to public).
 
-Open, and required before a public release: a private vulnerability reporting channel in
-`SECURITY.md` and a contact for conduct reports in `CODE_OF_CONDUCT.md`.
+Open: a contact for conduct reports in `CODE_OF_CONDUCT.md`.
 
 ## Procedure
 

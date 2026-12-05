@@ -2,13 +2,10 @@
 
 ## Reporting a vulnerability
 
-**Maintainer action required (blocker for a public release):** no private reporting
-channel has been designated for this project yet, and this file deliberately names none.
-Version 0.1.0 is released only inside a private repository. Before a public release, the
-maintainer has to add one here (for example a dedicated security e-mail address or
-GitHub private vulnerability reporting). Until then there is no private channel. Please do
-not describe a suspected vulnerability in a public issue; at most, open an issue that asks
-for a private contact without giving details.
+Report a suspected vulnerability privately through GitHub's private vulnerability
+reporting: on the repository's **Security** tab, choose **Report a vulnerability**
+(<https://github.com/Arshiaghaffari/runfoil/security/advisories/new>). Only the maintainers can see the report and the discussion that follows. Do not
+describe a suspected vulnerability in a public issue, discussion or pull request.
 
 When reporting, include the Runfoil version (`runfoil version`), the command you ran, and a
 minimal benign input that reproduces the problem. Do not include real credentials, real

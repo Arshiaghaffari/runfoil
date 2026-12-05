@@ -8,8 +8,8 @@ semantic diffs, behavioral fingerprints, explicit baselines, reports and a JSONL
 Every statement it makes cites the events, and through them the raw input lines, that
 support it.
 
-* **Status:** 0.1.0, released on 2026-12-05 as a GitHub release of a private repository;
-  not publicly available.
+* **Status:** 0.1.0, released on 2026-12-05 (GitHub release `v0.1.0`, with archives for
+  Linux x86_64 and macOS arm64).
 * **License:** MIT OR Apache-2.0, at your option. See [License](#license).
 
 Contents: [What it does](#what-runfoil-does-and-does-not-do) ·
@@ -478,8 +478,9 @@ inputs in issues, tests and fixtures. Contributions are licensed as described in
 
 ## Security and privacy
 
-* Reporting vulnerabilities and supported versions: [SECURITY.md](SECURITY.md). No private
-  reporting channel has been designated yet; that is a maintainer action.
+* Reporting vulnerabilities and supported versions: [SECURITY.md](SECURITY.md). Report
+  vulnerabilities privately through GitHub's private vulnerability reporting, never in a
+  public issue.
 * Threat model: [docs/security/THREAT_MODEL.md](docs/security/THREAT_MODEL.md).
 * Privacy and redaction: [docs/PRIVACY.md](docs/PRIVACY.md). Evidence, baselines and reports
   can still contain paths, endpoints and program names from the traced run. Treat them as

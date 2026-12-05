@@ -20,9 +20,8 @@ fingerprints and baselines from verified evidence only.
 
 @LICENSE_STATUS@
 
-Other open maintainer actions recorded in this archive: `SECURITY.md` has no private
-vulnerability reporting channel yet, and `CODE_OF_CONDUCT.md` has no contact for conduct
-reports yet.
+Report vulnerabilities privately as described in `SECURITY.md`. An open maintainer action
+recorded in this archive: `CODE_OF_CONDUCT.md` has no contact for conduct reports yet.
 
 ## Contents
 

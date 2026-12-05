@@ -2,8 +2,8 @@
 
 ## Checkpoint (top)
 
-- **State:** release 0.1.0 prepared on branch `release/0.1.0` of the private GitHub
-  repository. Code tree `df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `852e272`): every
+- **State:** release 0.1.0 prepared on branch `release/0.1.0` and merged into `main`. Code
+  tree `df34bc29b7edcdaf17435e2810ec2108c8ae4611` (commit `852e272`): every
   local gate passes on macOS arm64, and the CI workflow passes every job on GitHub-hosted
   Linux x86_64 runners (run 47531918371), including the live capture gate with the binaries
   from both licensed Linux archives
@@ -12,11 +12,11 @@
   are closed: Linux x86_64 executed (rows 69 to 80), macOS binaries reproducible across build
   directories (row 67), hosted CI run (rows 68 to 80). Reproducibility holds per build-host
   type (row 81).
-- **Maintainer decisions:** made on 2026-12-05: license MIT OR Apache-2.0; release 0.1.0 as
-  a GitHub release inside the private repository, merged into `main` first. Still open, and
-  required before a public release: a private vulnerability reporting channel in
-  `SECURITY.md` and a conduct contact in `CODE_OF_CONDUCT.md`. The MIT copyright line names
-  "The Runfoil Authors".
+- **Maintainer decisions:** made on 2026-12-05: license MIT OR Apache-2.0, with the MIT
+  copyright line naming "The Runfoil Authors"; the repository is made public and 0.1.0 is
+  published as a public GitHub release from `main`; vulnerability reports go through
+  GitHub's private vulnerability reporting (`SECURITY.md`); feedback through GitHub issues
+  and Discussions. Still open: a contact for conduct reports in `CODE_OF_CONDUCT.md`.
 - **Next exact step:** the release procedure in `docs/engineering/RELEASING.md` (in the
   source repository; not packed into the archives).
 
@@ -125,8 +125,8 @@ was uploaded. Sources and digests: `packaging/third-party-licenses/README.md`.
 
 ### Linux and reproducibility pass (code tree `df34bc29`, 2026-12-05)
 
-The repository was pushed to a private GitHub repository on 2026-12-05 with the
-maintainer's authorization, and the CI workflow (`.github/workflows/ci.yml`) ran on
+The repository was pushed to GitHub on 2026-12-05 with the maintainer's authorization
+(private at first), and the CI workflow (`.github/workflows/ci.yml`) ran on
 GitHub-hosted `ubuntu-24.04` x86_64 runners (Ubuntu 24.04.5 LTS, kernel 7.0.0-1018-aws, 2
 cores, strace 6.8 from the distribution, Yama `ptrace_scope` 1). The first runs found three
 Linux-only failures, fixed on branch `release/0.1.0`:
@@ -185,8 +185,8 @@ high or medium finding open (20 low or info findings are open as accepted risks,
 [SECURITY_REVIEW.md](../security/SECURITY_REVIEW.md) section 3.6). Lab results and live tracing
 overhead are measured on Linux. Residual risks and limits are in
 [LIMITATIONS.md](../LIMITATIONS.md) and [SECURITY_REVIEW.md](../security/SECURITY_REVIEW.md).
-Publishing is a maintainer decision: version 0.1.0 is released as a GitHub release of the
-private repository, from the tree recorded with the release.
+Publishing is a maintainer decision: the maintainer chose to publish version 0.1.0 as a
+public GitHub release, from the tree recorded with the release.
 
 ## Release gates
 
